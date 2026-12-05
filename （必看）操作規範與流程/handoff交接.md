@@ -58,12 +58,15 @@
 
 | 範圍 | 本輪結果 |
 | --- | --- |
-| 分支及交付 | 沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 的 `feature/fictio-v1-product`。新增[工作區與私人模板](https://github.com/changmonica02/ORDO-FICTIO/commit/6d79f3865be911f151344aa79b1031a10d343119)、[背景同步與錯誤處理](https://github.com/changmonica02/ORDO-FICTIO/commit/9e5c5c699a864f1464d1caa4f0b86747ba9603dd)、[編輯器開啟修正](https://github.com/changmonica02/ORDO-FICTIO/commit/56101f033f86f0ba6a5de0bfd1651ffd3d8b67f8)。[最新 Actions](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47471910497) 成功。[產品 Preview](https://ordo-fictio-9se3dv0c7-lalala16.vercel.app/) READY；既有 Vercel 專案無法直接從私有 GitHub 來源建置，已以上述提交的來源檔建置，僅覆寫該次部署的 Drive 預覽開關。 |
-| 工作區及儲存 | 已交付響應式導覽、首頁最近作品、類型清單搜尋及排序、私人角色卡模板結構保存與建卡、獨立垃圾桶入口。背景重新讀取保留編輯時看見的版本，避免遠端修改被靜默覆蓋；已補連線、容量、授權與限流錯誤提示。以實際部署檔及模擬 Drive 執行 Chromium 390px／1440px 測試，通過導覽、衝突、模板去除私人內容、建卡、刪除／還原及水平溢出檢查。現有地圖生成測試通過。作品完整複製、世界觀與地圖融合、範本多分類、原始素材與作品垃圾桶連動仍待處理。 |
-| ORDO、Google 與公開分享 | FICTIO Supabase 確認 ACTIVE_HEALTHY、0 張 public 表、遷移清單為空；NEXUS 連線先取得 59 筆遷移，連線可見組織切至 FICTIO 後，NEXUS catalog 查詢遭拒。隔離 PostgreSQL 驗證既有公開資料 SQL 草案的匿名讀取、更新、撤權、禁止直接讀寫；圖片欄位使用虛擬參照，未套用遠端。跨專案 Auth 方案仍需隔離驗證既有 UUID、Google subject、RLS／RPC、管理員與獨立工作階段；Preview Google OAuth 來源、測試帳號、Picker、Drive 真實持續綁定、跨裝置及公開原圖尚未驗收。PR #1 的使用者 Drive／Picker 實測留作歷史證據。 |
-| NEXUS 唯讀盤點及演練 | 確認 `main` 與 [Vercel 正式部署](https://nexus-7ufl6h984-lalala16.vercel.app/) 對應 `0b946681f2916e0d471463fe42fd14e7c986538b`，目前未知適用且獲授權的寫入分支。保留 NexusApp／WorkspacePane 共用殼層、工作區儲存與同步、附件及字典管理員機制。角色／小說／創作模板專屬介面與型別按依賴移交；世界地圖儲存重構，原 `worldMapRepository` 同時使用 workspace owner、附件與二進位同步；創作模板五張表及 `creation_template_*` RPC 候選退場，保留共用 `is_dictionary_admin`。隔離 PostgreSQL 用合成資料驗證 UUID、Google subject、管理員、非創作資料及 RLS，回滾恢復創作表與資料並移除臨時映射；POC 身分快照比較 7 項通過。尚無真實隔離 NEXUS 專案的完整 catalog、資料／部署／OAuth 移轉與回復演練。正式 NEXUS 無變更。 |
+| 分支、提交與 CI | 沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 與 `feature/fictio-v1-product`，最新提交為 [45782db](https://github.com/changmonica02/ORDO-FICTIO/commit/45782db3842f496c4a336c0c7b0f77d1619c8d24)。該提交 push run [47476818795](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476818795) 及 PR run [47476822830](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476822830) 均成功。期間兩個中間提交曾分別因語法錯誤及測試替身缺少 Drive file ID 失敗，均已修正；以最新兩組成功結果為準。PR 仍為 Draft，未合併。 |
+| 創作項目複製 | 新增完整子樹複製：產生新穩定 ID、保留內容、重映射副本內引用並保留外部引用；複製工作逐項寫入 Drive，部分失敗時嘗試刪除已建立的副本版本並提示清理失敗。新增單元測試涵蓋 ID 與引用映射，且最新 CI 通過。此為程式與 CI 驗證，尚未用真實 Drive 帳號驗收。 |
+| 工作區及生命週期 | 延續先前響應式導覽、搜尋排序、私人模板、垃圾桶入口、背景同步版本保護及錯誤提示。改名、一般建立、刪除／還原已有介面或模擬 Drive 測試紀錄；本輪未完成真實 Drive 的角色卡、世界觀、小說、資源庫和素材全生命週期驗收。共用素材引用保護、FICTIO 垃圾桶清空後移至 Drive 原生垃圾桶、永久清除及跨裝置寫入仍待實作或驗收，不得視為完成。 |
+| 中央帳號與資料庫 | FICTIO Supabase 為 ACTIVE_HEALTHY，但 `public` 目前 0 張資料表、遷移清單為空、測得 auth.users 為 0；尚無中央帳號、RLS、公開分享或產品資料層。Vercel `ordo-fictio-poc` 專案目前沒有環境變數，Preview 顯示中央 ORDO 帳號未啟用。NEXUS main 為 `0b946681`，正式部署仍對應該提交。本輪未建立第三個 Supabase 專案、未套用任何遠端遷移，也未修改 NEXUS。 |
+| Google OAuth 與 Drive | 透過目前 Preview 點選「連結 Google Drive」後，頁面回報「Google 授權視窗已關閉或無法開啟」，因此無法進入真實 Google OAuth／Picker；沒有實際 ORDO 與 Drive 綁定、上傳、重開、權限變更或公開圖片驗收。先前 Chromium 模擬 Drive 結果僅屬模擬服務測試。需使用者在可完成 Google OAuth 的瀏覽器工作階段協助授權後，才能繼續真實服務驗收。 |
+| NEXUS 唯讀拆分稽核 | 針對 main `0b946681` 靜態核對創作頁面型別與路由分派、角色卡／小說／資源庫程式、共享 `StorageAdapter`、世界地圖儲存對 workspace owner／attachments／binaries／同步的依賴，以及相關遷移。確認 `pages`、附件、二進位、工作區同步與管理員判定 `is_dictionary_admin()` 是共用依賴；角色卡、小說及五張創作模板資料表與 `creation_template_*` RPC 為創作專屬候選。帳號刪除 migration `20260929_account_deletion.sql` 僅新增 opt-in 的 `delete_own_account`，套用時不會刪除資料，帳號刪除透過 auth.users 外鍵 cascade；不得把它與創作資料清除混為一談。唯讀盤點仍未完整覆蓋所有路由、RLS、環境變數與部署依賴，且沒有在隔離真實 NEXUS 環境做完整拆分／回滾演練；不宣稱稽核完成。 |
+| Preview 與部署 | Vercel 私有 GitHub 來源部署問題仍未解決；現存 READY Preview 對應舊提交 `56101f0`，不是本輪最新 `45782db`，故不得當作最新版本部署或驗收證據。未更新正式網域或切換正式環境。 |
 
-**判定**　Ready for Development：是。拆分基礎就緒／Ready for Split／Ready for Production：否。下一輪優先在有授權的隔離專案確認中央身分及權限方案，驗證產品 Preview 的 Google OAuth 與 Picker，再完成真實雙裝置、公開原圖、撤權及非創作資料回歸。分支及 PR 沿用原設定。
+**判定**　Ready for Development：是（既有產品分支、CI 可持續交付）。拆分基礎就緒：否；Ready for Split：否；Ready for Production：否。主要缺口為中央身分與產品資料層、真實 OAuth／Drive、完整生命週期與公開圖片驗收、最新提交 Preview，以及 NEXUS 完整依賴稽核及隔離拆分／回滾演練。
 
 ### 前序接續基準
 - POC PR #1 的獨有規格及工程資料尚待完整性核對；不得刪除仍需驗證的 POC 文件與程式。
