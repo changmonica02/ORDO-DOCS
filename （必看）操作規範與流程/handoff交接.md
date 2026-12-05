@@ -54,6 +54,21 @@
 
 ## FICTIO
 
+### 2026-12-05 公開發布、Drive 綁定與拆分演練
+
+| 範圍 | 已完成及證據 |
+| --- | --- |
+| 產品分支 | [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) head `939e885`。公開角色卡介面可發布、讀取、更新及撤權，文字讀取共用角色卡閱讀元件，匿名內容包含經驗證的引用圖片。圖片替換寫入同一個 Drive 版本。私人來源以 Drive 已儲存的版本檔案為準，公開資料層保留最小快照。發布涉及的實際能力仍以隔離與真人驗收結果區分。 |
+| 權限處理 | 一次只允許一個 FICTIO 分享流程持有資料庫租約，快照寫入比對世代。逐檔記錄既有、FICTIO 建立及來源待確認的權限。發布失敗清理確認由 FICTIO 建立且無引用的權限；撤權先關閉公開網址，再依全域引用查核清理。權限建立回應遺失而無法判定來源時，保留紀錄並提示由原 Drive 帳號檢查，避免誤撤他人權限。Drive 規格另有角色素材資料夾整體公開條款，本次僅接通經確認的逐檔引用，尚未涵蓋整個衣櫃及素材資料夾。 |
+| 帳號與工作區 | FICTIO 使用中央 Google 與既有電子郵件登入，工作階段鍵獨立，採本產品範圍登出；重新登入原中央 UUID 才可取回同分頁的 Drive 連結。FICTIO schema 綁定一個中央 UUID 與一個 Drive 身分。儲存前保留 Drive 檔案識別碼，支援斷線及回應遺失後重試；素材資料夾以作品 ID 辨識並支援進出 FICTIO 垃圾桶與重試。Preview 缺少寫入服務金鑰，中央 UUID／Drive 的真實綁定尚待驗收。 |
+| Migration | 使用者已授權，僅套用至 ORDO-FICTIO `nfhhrrszncltxiuwyxty`。遠端版本 `20261205060934 public_character_cards`，分支 Migration 與 rollback 檔名已對齊版本。順序為資料表與初始租約列、啟用 RLS 及撤銷直接權限、匿名唯讀 RPC、伺服器管理 RPC。遠端五張資料表均啟用 RLS。使用公開金鑰測得匿名讀取不存在快照 HTTP 200／null、直接查表與管理 RPC HTTP 401／42501。讀取 RPC 公開執行之安全顧問提醒符合匿名產品入口設計，管理 RPC 限 service_role。 |
+| 回滾與測試 | CI 包含新 PostgreSQL 隔離測試，涵蓋 Drive 綁定隔離、擁有者隔離、過期世代、共用引用、匿名存取及清除重套。遠端回滾先停止發布寫入、匯出快照／權限／引用／Drive 綁定，再依既有紀錄撤回無引用且確認由 FICTIO 建立的權限，保留來源不明的權限待處理；其後才以回滾 SQL 移除 RPC 與資料表。遠端回滾未執行。 |
+| CI 與部署 | [PR CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47487541062)、[push CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47487536970) 均通過。固定 Preview READY 部署 `dpl_B8rCEJDpCVoF3FuGFJGtHnN9EpVE` 已回讀對應 `939e885`。未切換 Production。Vercel GitHub 安裝顯示受限制，連結同一專案回報 `repo_not_found`；本次以上傳指定提交檔案建置。 |
+| NEXUS 唯讀查核與演練 | 查得共用 `pages` 以 `kind`、`creative_type` 表達創作分類，小說章節為 `novel_chapter`。`attachment_ids` 與 `primary_attachment_id` 為共用引用，`workspaceSync.ts` 仍依賴 `attachments`、`binaries`、tombstones 及 `apply_workspace_operations`；字典管理員及 OAuth 保留。沿用 NEXUS 既有 PostgreSQL 測試資料與 Migration，範本資料層隔離拆除／交易回滾 6 項斷言通過，工作區 7 項斷言通過，涵蓋同一附件仍被筆記引用、其他帳號資料保留、舊裝置重放拒絕、還原後資料一致。此結果涵蓋隔離樣本，尚欠全量正式 schema 及資料備份還原證據。 |
+| 獨立登出阻礙 | NEXUS `AccountButton.tsx` 及 `AccountSettingsRow.tsx` 現行呼叫 `auth.signOut()`，預設全域撤銷；使用同一中央 Auth 時，NEXUS 登出仍會影響 FICTIO 的權杖更新。原任務限制 NEXUS 程式及正式環境唯讀，須另外取得 NEXUS 變更授權。 |
+| 外部設定與人工驗收 | 固定 Preview 確認尚無 `FICTIO_SUPABASE_SERVICE_ROLE_KEY`，未登入發布測試回傳 503，使用者表示稍後設定。金鑰限 Preview 後須重新部署並驗收雙帳號、UUID、Drive 綁定、資料隔離、含圖匿名發布／同步／替換／撤權、共用圖、跨裝置草稿、其他創作類型。沿用先前已通過的七項。NEXUS 遠端最終依賴與帳號權限查核須集中切換 Supabase 組織。 |
+| 尚未達成 | 拆分基礎就緒尚未達成。兩產品登出隔離、真實 Drive 發布與撤權、創作資源庫公開基礎及管理員流程、素材資料夾整體公開與完整非創作回歸仍有缺口。 |
+
 ### 2026-12-05 拆分基礎工程續作
 
 | 範圍 | 實際證據與接續事項 |
