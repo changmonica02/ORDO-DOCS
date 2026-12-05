@@ -19,6 +19,6 @@
 
 - [ORDO 生態系規格](../ORDO/生態系規格.md)
 - [共用歷史](../HISTORY.md)
-- [共用交接](../HANDOFF.md)
+- [共用交接](../（必看）操作規範與流程/handoff交接.md)
 - [原始來源](../SOURCES.md)
-- [文件管理規範](../DOCUMENTATION.md)
+- [文件管理規範](../（必看）操作規範與流程/docs文件規範.md)

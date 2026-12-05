@@ -3,7 +3,12 @@
 所有產品的歷史集中於本文件，依日期由新到舊、按產品標示。2026-12-01 以前原有歷史主要源自 NEXUS（包含日後移交 FICTIO 的創作功能）；新增跨產品紀錄另標示產品。日期採台灣時間；沒有可靠日期的舊紀錄不推定日期。
 
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
-> 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](HANDOFF.md)。歷史設定不代表目前仍適用。
+> 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
+
+## 2026-12-05｜文件管理｜必看操作規範與流程
+
+- 使用者指定根目錄新增「（必看）操作規範與流程」，集中 docs文件規範、ai實作準則、handoff交接。原 DOCUMENTATION.md、ORDO/工程規範.md、HANDOFF.md 分別搬移整合，保留有效規範與交接內容；HISTORY、SOURCES 保留根目錄。
+- 原文固定來源：[DOCUMENTATION](https://github.com/changmonica02/ORDO-DOCS/blob/51bc6f8f74d7940bbd057d9ba2a86f90efc65c02/DOCUMENTATION.md)、[工程規範](https://github.com/changmonica02/ORDO-DOCS/blob/51bc6f8f74d7940bbd057d9ba2a86f90efc65c02/ORDO/工程規範.md)、[HANDOFF](https://github.com/changmonica02/ORDO-DOCS/blob/51bc6f8f74d7940bbd057d9ba2a86f90efc65c02/HANDOFF.md)。未變更產品規格決策、帳號文件拆分或產品程式。
 
 ## 2026-12-05｜Desktop Companion｜正式規格整合
 
