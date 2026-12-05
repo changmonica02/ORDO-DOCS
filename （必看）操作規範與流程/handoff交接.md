@@ -58,7 +58,7 @@
 
 Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audience、期限與 UUID，並向中央 Auth 核對使用者。公開角色卡 SQL 草案改用中央 UUID，將發布、更新與撤權限制於伺服器 RPC。隔離 PostgreSQL 已通過匿名唯讀、跨擁有者拒絕及回滾重套，合成權杖驗證通過 10 項檢查。遠端 Migration、固定 Preview 更新、真實中央登入及公開圖片仍待驗收。
 
-原帳號客戶端 `b38a4ba` 的 PR CI 47484021512 通過。較新提交的 PR CI 47484366596 已啟動。Vercel 已設定 Preview 中央 Auth 可公開金鑰，固定網址仍指向前序已驗收部署。NEXUS Dashboard 的 Auth 返回白名單尚待唯讀確認。發布端點尚待產品介面、Drive 圖片權限生命週期與伺服器金鑰整合。資料庫執行順序為資料表、RLS 與直接權限撤銷、匿名讀取 RPC、伺服器寫入 RPC；回滾先停用寫入並備份已發布資料，再移除 RPC 與資料表。本輪沒有執行遠端 Migration。
+使用者於 NEXUS Auth URL Configuration 加入 `https://ordo-fictio-test.vercel.app/`，確認兩筆 Redirect URLs 且保留既有規則。Vercel 以固定提交 `3aa4c81` 的 86 個 Git blob 建置，部署 `dpl_FKTT4xMAZwis1RQL4dMXpMiwrua4` 為 READY，固定別名已回讀確認。首頁及應用程式 HTTP 200，帳號程式包含中央 Auth 來源；公開卡端點 GET 回應 405。PR CI 47484366596 通過。真實中央登入、Drive 圖片權限及公開流程仍待驗收。未執行遠端 Migration。 發布端點待產品介面、Drive 圖片權限生命週期及伺服器金鑰整合。資料庫執行順序為資料表、RLS 與直接權限撤銷、匿名讀取 RPC、伺服器寫入 RPC。回滾先停用寫入並備份已發布資料，再移除 RPC 與資料表。
 
 ### 2026-12-05 真實服務整合驗收
 
