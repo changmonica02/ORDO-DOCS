@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜ORDO × FICTIO｜公開角色卡與授權 Migration
+
+Draft PR #2 已接通公開角色卡、原卡更新、逐檔權限、共用參照、撤權補償與 Drive 身分綁定。工作區新增可重試的 Drive 版本識別與素材資料夾生命週期。使用者授權後，FICTIO 專案登錄 `20261205060934 public_character_cards`，匿名讀取 RPC 與管理 RPC 隔離已由遠端 HTTP 驗證。產品提交 `939e885` 的 push／PR CI 通過，固定 Preview `dpl_B8rCEJDpCVoF3FuGFJGtHnN9EpVE` 已回讀。Preview 寫入金鑰仍待設定。NEXUS 原有範本及工作區隔離拆分／回滾演練通過，現行 NEXUS 全域登出仍影響共享 Auth，NEXUS 程式及正式環境保持唯讀。拆分基礎就緒尚未達成。
+
 ## 2026-12-05｜FICTIO｜Drive 容錯與素材引用保護
 
 Draft PR #2 提交 `98fa351` 加入 Drive 暫時性讀取錯誤的退避重試；`3e89f0c` 補上兩個垃圾桶入口的作品版本引用查核。既有八項 Drive 與模型測試通過，另外以模擬回應確認五種重試與錯誤情境。PR CI 47485782374 與 push CI 47485778202 通過；固定 Preview 已回讀對應 `3e89f0c`。GitHub 來源部署仍回報 `incorrect_git_source_info`，這次以指定提交的檔案建置 Preview。公開角色卡 SQL 草案重新通過隔離驗證與回滾重套，遠端仍無 Migration。完整公開流程、中央帳號人工驗收及拆分演練尚待完成。
