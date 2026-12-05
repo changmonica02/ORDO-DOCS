@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜固定 Preview 與服務設定
+
+固定測試網址已指向 Vercel READY 的產品提交 `45782db`，Preview 已設定 Supabase 可公開金鑰。Google OAuth、Picker 與中央帳號仍待設定，Supabase 遷移未套用。詳見工程交接。
+
 ## 2026-12-05｜FICTIO｜創作工作區與拆分前驗證
 
 在既有 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 交付響應式導覽、清單搜尋與排序、私人角色卡模板、獨立垃圾桶入口，以及背景同步的編輯版本保護。最新[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/56101f033f86f0ba6a5de0bfd1651ffd3d8b67f8)通過 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47471910497)，瀏覽器以模擬 Drive 驗證工作區流程；隔離 PostgreSQL 演練身分映射、RLS、交易回滾與匿名讀取草案。真實跨產品身分、Drive 與公開原圖仍待驗收，拆分基礎未就緒。
