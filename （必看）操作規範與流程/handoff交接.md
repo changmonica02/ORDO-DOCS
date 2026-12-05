@@ -54,26 +54,33 @@
 
 ## FICTIO
 
-### 2026-12-05 真實服務環境
+### 2026-12-05 真實服務整合驗收
 
-- 固定 Preview 為 [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/)，已回讀別名指向 READY 部署 `dpl_Dshh33nGjDs9ryGUfihyYSLSi1Wq`，提交 `45782db`。來源為 GitHub 固定提交的 85 個檔案，逐檔核對 blob SHA 後交給 Vercel 建置，沿用 `npm ci`、`npm run build`、`dist`；PR CI 47476822830 通過。GitHub 自動部署整合仍未確認，下一次手動部署須重指別名。
-- Preview 已設定 `FICTIO_SUPABASE_PUBLISHABLE_KEY`，仍缺限制來源的 `FICTIO_PICKER_KEY`。`FICTIO_DRIVE_PREVIEW` 未開啟，現行程式依此開關提供測試入口。Google Cloud 專案編號 160395590924 的既有 Drive OAuth 用戶端須允許固定站的 JavaScript 來源，啟用 Drive API 和 Picker API。Drive 採 GIS popup，無需新增 redirect URI。ORDO 登入另需核對中央 Google provider，現行 FICTIO callback 為 `https://nfhhrrszncltxiuwyxty.supabase.co/auth/v1/callback`，Supabase 須允許固定測試站返回網址；現行客戶端直接使用 FICTIO Auth，尚不能承接既有 NEXUS UUID。
-- FICTIO Supabase public 仍無資料表、遷移紀錄為空，安全性顧問未回報項目。唯一產品 SQL 在 `supabase/drafts/public_character_cards.sql`，順序為資料表、RLS 和撤銷直接權限、唯讀 RPC、授予 anon/authenticated 執行。草案無安全發布寫入途徑，owner_id 外鍵依賴本專案 auth.users，須先釐清中央主體及刪除生命週期。回滾順序為先移除 RPC，再移除資料表；有資料時先備份並驗證回復。本輪未套用，尚未提出執行授權。
-- 真實帳號、Drive、跨工作階段與公開驗收待續。Ready for Development：是。拆分基礎就緒、Ready for Split、Ready for Production：否。
+- **產品基準**：沿用 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO) 的 `feature/fictio-v1-product`、[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新產品提交仍為 [45782db](https://github.com/changmonica02/ORDO-FICTIO/commit/45782db3842f496c4a336c0c7b0f77d1619c8d24)。最新 PR CI [47476822830](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476822830) 通過；PR 未合併。
+- **Preview 部署**：沿用 Vercel 專案 `ordo-fictio-poc`，已將固定網址 [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_7R8riDHoEBje7tv8AECRwvm1upsf`，建置來源為既有產品提交 `45782db` 的重部署。回讀確認固定別名正確、首頁 HTTP 200、應用程式載入 `FICTIO_DRIVE_PREVIEW`。Preview-only 的 `FICTIO_SUPABASE_PUBLISHABLE_KEY`、`FICTIO_PICKER_KEY` 及 `FICTIO_DRIVE_PREVIEW=1` 已設定；未動 Production。Vercel 專案沒有連結 GitHub 儲存庫，因此沿用已核對提交來源重部署；自動部署整合仍未建立。
+- **中央帳號**：FICTIO 現行 `product/account.mjs` 直接使用 FICTIO Supabase Auth，沒有承接 NEXUS 中央 UUID。FICTIO Google provider 不可取代中央帳號整合。ORDO/NEXUS 的既有 UUID、Google provider、管理員權限、JWT 簽章／信任設定與工作階段關係尚未能以遠端 Supabase 查證；本輪查詢 NEXUS 專案 `ekwljqtenrmrijlmscnv` 遭拒。不得以 email 合併帳號或重新註冊替代。Drive OAuth 應與帳號登入分開授權。
+- **FICTIO 資料庫**：專案 `nfhhrrszncltxiuwyxty` 狀態 ACTIVE_HEALTHY；`public` 為 0 張資料表、0 筆 migration、0 個 Edge Functions，未套用任何 migration。現存 `supabase/drafts/public_character_cards.sql` 的 `owner_id` 參照本專案 `auth.users`，尚未解決中央 UUID／跨專案 JWT 信任，且缺少安全發布寫入流程；不得直接套用。待修正或確認 schema、RLS、撤權與刪除生命週期，完成隔離資料庫驗證、執行順序、資料保護與回滾演練後，再提出遠端 migration 執行授權。
+- **Google OAuth 與 Drive**：固定 Preview 的應用程式可載入，已點擊「連結 Google Drive」進入人工授權流程；尚未完成 Google 帳號選擇、Drive scope 同意或回呼，故 `origin_mismatch` 是否排除、Picker、上傳、保存／重開及真實 Drive 權限均未驗收。續作需使用隔離測試帳號，由使用者在瀏覽器選帳號並同意 `drive.appdata`、`drive.file`；不在對話提供密碼或私密憑證。設定完成不得記為功能通過。
+- **公開角色卡**：公開資料模型、匿名唯讀與圖片存取、更新及撤權尚未建立／驗收；尚無真實含圖片角色卡的匿名瀏覽及撤權證據，也未驗證私人素材隔離。
+- **NEXUS 唯讀依賴稽核**：只檢閱 `main` 的靜態程式與已讀 migration，基準 `0b946681`；確認 Supabase Auth session、Google OAuth、`delete_own_account` RPC、以 `auth.users` 綁定的 owner/RLS、共用 `StorageAdapter`、workspace/study `SyncEngine`、pages/attachments/binaries，以及 `is_dictionary_admin()` 等共用依賴；小說沿用 pages；creation template 表與 `creation_template_*` RPC 為創作專屬候選。未修改 NEXUS。因 NEXUS Supabase 權限遭拒，遠端 provider、資料表/RLS、使用者／管理員資料無法查證；完整路由與 OAuth／部署依賴盤點及隔離拆分、回滾演練尚未完成。不得刪除 NEXUS 創作功能、正式帳號、非創作資料、共用資源或 Drive 原始素材。
+- **真實端對端驗收**：目前只確認固定 Preview 可開啟並載入設定；Google OAuth/Drive、角色卡／世界觀／小說／資源庫、複製、素材生命週期、跨工作階段衝突／草稿保護、失敗重試，以及公開角色卡均未用真實服務完成驗收。自動化 CI 成功與模擬 Drive 不替代真實驗收。
 
-### 2026-12-05 實作及驗收
-
-| 範圍 | 本輪結果 |
+| 項目 | 判定 |
 | --- | --- |
-| 分支、提交與 CI | 沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 與 `feature/fictio-v1-product`，最新提交為 [45782db](https://github.com/changmonica02/ORDO-FICTIO/commit/45782db3842f496c4a336c0c7b0f77d1619c8d24)。該提交 push run [47476818795](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476818795) 及 PR run [47476822830](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476822830) 均成功。期間兩個中間提交曾分別因語法錯誤及測試替身缺少 Drive file ID 失敗，均已修正；以最新兩組成功結果為準。PR 仍為 Draft，未合併。 |
-| 創作項目複製 | 新增完整子樹複製：產生新穩定 ID、保留內容、重映射副本內引用並保留外部引用；複製工作逐項寫入 Drive，部分失敗時嘗試刪除已建立的副本版本並提示清理失敗。新增單元測試涵蓋 ID 與引用映射，且最新 CI 通過。此為程式與 CI 驗證，尚未用真實 Drive 帳號驗收。 |
-| 工作區及生命週期 | 延續先前響應式導覽、搜尋排序、私人模板、垃圾桶入口、背景同步版本保護及錯誤提示。改名、一般建立、刪除／還原已有介面或模擬 Drive 測試紀錄；本輪未完成真實 Drive 的角色卡、世界觀、小說、資源庫和素材全生命週期驗收。共用素材引用保護、FICTIO 垃圾桶清空後移至 Drive 原生垃圾桶、永久清除及跨裝置寫入仍待實作或驗收，不得視為完成。 |
-| 中央帳號與資料庫 | FICTIO Supabase 為 ACTIVE_HEALTHY，但 `public` 目前 0 張資料表、遷移清單為空、測得 auth.users 為 0；尚無中央帳號、RLS、公開分享或產品資料層。Vercel `ordo-fictio-poc` 專案目前沒有環境變數，Preview 顯示中央 ORDO 帳號未啟用。NEXUS main 為 `0b946681`，正式部署仍對應該提交。本輪未建立第三個 Supabase 專案、未套用任何遠端遷移，也未修改 NEXUS。 |
-| Google OAuth 與 Drive | 透過目前 Preview 點選「連結 Google Drive」後，頁面回報「Google 授權視窗已關閉或無法開啟」，因此無法進入真實 Google OAuth／Picker；沒有實際 ORDO 與 Drive 綁定、上傳、重開、權限變更或公開圖片驗收。先前 Chromium 模擬 Drive 結果僅屬模擬服務測試。需使用者在可完成 Google OAuth 的瀏覽器工作階段協助授權後，才能繼續真實服務驗收。 |
-| NEXUS 唯讀拆分稽核 | 針對 main `0b946681` 靜態核對創作頁面型別與路由分派、角色卡／小說／資源庫程式、共享 `StorageAdapter`、世界地圖儲存對 workspace owner／attachments／binaries／同步的依賴，以及相關遷移。確認 `pages`、附件、二進位、工作區同步與管理員判定 `is_dictionary_admin()` 是共用依賴；角色卡、小說及五張創作模板資料表與 `creation_template_*` RPC 為創作專屬候選。帳號刪除 migration `20260929_account_deletion.sql` 僅新增 opt-in 的 `delete_own_account`，套用時不會刪除資料，帳號刪除透過 auth.users 外鍵 cascade；不得把它與創作資料清除混為一談。唯讀盤點仍未完整覆蓋所有路由、RLS、環境變數與部署依賴，且沒有在隔離真實 NEXUS 環境做完整拆分／回滾演練；不宣稱稽核完成。 |
-| Preview 與部署 | Vercel 私有 GitHub 來源部署問題仍未解決；現存 READY Preview 對應舊提交 `56101f0`，不是本輪最新 `45782db`，故不得當作最新版本部署或驗收證據。未更新正式網域或切換正式環境。 |
+| Ready for Development | 是；既有產品分支與 CI 可繼續交付 |
+| 拆分基礎就緒 | 否；中央身分、資料模型與安全公開流程、真實 Drive 和拆分回滾證據不足 |
+| Ready for Split | 否 |
+| Ready for Production | 否 |
 
-**判定**　Ready for Development：是（既有產品分支、CI 可持續交付）。拆分基礎就緒：否；Ready for Split：否；Ready for Production：否。主要缺口為中央身分與產品資料層、真實 OAuth／Drive、完整生命週期與公開圖片驗收、最新提交 Preview，以及 NEXUS 完整依賴稽核及隔離拆分／回滾演練。
+### 2026-12-05 本輪實作與驗收紀錄
+
+| 範圍 | 結果 |
+| --- | --- |
+| 產品功能 | 最新提交含完整作品子樹複製：新 ID、內部引用重映射、部分失敗清理；測試與 CI 通過。沒有真實 Drive 複製驗收。 |
+| GitHub／Vercel | Vercel 專案未連結 GitHub；以既有提交來源重部署，固定 Preview 別名已核對。未切換 Production，未改變部署保護。 |
+| 環境變數 | Picker 金鑰設定後已重部署；Preview 的公開 Supabase key、Picker key 與 Drive 測試入口均已由建置載入證據確認。 |
+| 帳號、資料庫、分享 | 尚無中央 UUID 承接、跨專案 JWT 信任、FICTIO 遠端 schema、安全發布流程或匿名公開角色卡驗收；沒有執行遠端 migration。 |
+| 人工接續 | 需使用者在固定 Preview 完成隔離 Google 測試帳號選擇及 Drive 權限同意。另需恢復對既有 NEXUS Supabase 專案的唯讀查詢權限，才能查證中央 Auth 並完成拆分依賴／回滾驗收。 |
 
 ### 前序接續基準
 - POC PR #1 的獨有規格及工程資料尚待完整性核對；不得刪除仍需驗證的 POC 文件與程式。

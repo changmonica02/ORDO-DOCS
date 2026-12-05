@@ -7,7 +7,7 @@
 
 ## 2026-12-05｜FICTIO｜固定 Preview 與服務設定
 
-固定測試網址已指向 Vercel READY 的產品提交 `45782db`，Preview 已設定 Supabase 可公開金鑰。Google OAuth、Picker 與中央帳號仍待設定，Supabase 遷移未套用。詳見工程交接。
+沿用 Vercel 專案 `ordo-fictio-poc`，以既有產品提交 `45782db` 重部署至 READY，並確認固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向新部署。Preview-only Supabase publishable key、Picker key 與 `FICTIO_DRIVE_PREVIEW=1` 已載入建置；Production 未變更。Vercel 尚未連結 GitHub 儲存庫，故本次採既有提交來源重部署。OAuth／Drive 實際授權與 Picker 尚待隔離帳號人工同意；設定及部署不代表 E2E 通過。FICTIO Supabase 仍無 schema，未執行遠端 migration。NEXUS Supabase 唯讀查詢遭拒，中央 Auth 與遠端權限尚待查證。拆分基礎、Ready for Split、Ready for Production 均否，詳見 [工程交接](（必看）操作規範與流程/handoff交接.md)。
 
 ## 2026-12-05｜FICTIO｜創作工作區與拆分前驗證
 
