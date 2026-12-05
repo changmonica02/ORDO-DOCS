@@ -54,12 +54,18 @@
 
 ## FICTIO
 
+### 2026-12-05 中央帳號與公開資料層進度
+
+Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audience、期限與 UUID，並向中央 Auth 核對使用者。公開角色卡 SQL 草案改用中央 UUID，將發布、更新與撤權限制於伺服器 RPC。隔離 PostgreSQL 已通過匿名唯讀、跨擁有者拒絕及回滾重套，合成權杖驗證通過 10 項檢查。遠端 Migration、固定 Preview 更新、真實中央登入及公開圖片仍待驗收。
+
+原帳號客戶端 `b38a4ba` 的 PR CI 47484021512 通過。較新提交的 PR CI 47484366596 已啟動。Vercel 已設定 Preview 中央 Auth 可公開金鑰，固定網址仍指向前序已驗收部署。NEXUS Dashboard 的 Auth 返回白名單尚待唯讀確認。發布端點尚待產品介面、Drive 圖片權限生命週期與伺服器金鑰整合。資料庫執行順序為資料表、RLS 與直接權限撤銷、匿名讀取 RPC、伺服器寫入 RPC；回滾先停用寫入並備份已發布資料，再移除 RPC 與資料表。本輪沒有執行遠端 Migration。
+
 ### 2026-12-05 真實服務整合驗收
 
 - **產品基準**：沿用 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO) 的 `feature/fictio-v1-product`、[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新產品提交仍為 [45782db](https://github.com/changmonica02/ORDO-FICTIO/commit/45782db3842f496c4a336c0c7b0f77d1619c8d24)。最新 PR CI [47476822830](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476822830) 通過；PR 未合併。
 - **Preview 部署**：沿用 Vercel 專案 `ordo-fictio-poc`，已將固定網址 [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_7R8riDHoEBje7tv8AECRwvm1upsf`，建置來源為既有產品提交 `45782db` 的重部署。回讀確認固定別名正確、首頁 HTTP 200、應用程式載入 `FICTIO_DRIVE_PREVIEW`。Preview-only 的 `FICTIO_SUPABASE_PUBLISHABLE_KEY`、`FICTIO_PICKER_KEY` 及 `FICTIO_DRIVE_PREVIEW=1` 已設定；未動 Production。Vercel 專案沒有連結 GitHub 儲存庫，因此沿用已核對提交來源重部署；自動部署整合仍未建立。
 - **中央帳號**：已由 NEXUS 唯讀查核確認 Google 與 email 啟用、既有 Google identities 與 ES256 公開 JWKS。切回 ORDO-FICTIO 後，產品 Draft PR #2 提交 `b38a4ba` 將帳號客戶端改指向 NEXUS Auth，採 PKCE、FICTIO 專屬 session 儲存鍵及 local sign-out，匿名公開讀取仍由 FICTIO Supabase 處理。啟用 Preview 前需確認 NEXUS Auth 的固定 Preview 返回網址及設定 `FICTIO_ORDO_SUPABASE_PUBLISHABLE_KEY`。仍待用隔離帳號比對原 UUID、獨立工作階段、撤權及資料層的跨專案 JWT 驗證。
-- **FICTIO 資料庫**：專案 `nfhhrrszncltxiuwyxty` 狀態 ACTIVE_HEALTHY；`public` 為 0 張資料表、0 筆 migration、0 個 Edge Functions，未套用任何 migration。現存 `supabase/drafts/public_character_cards.sql` 的 `owner_id` 參照本專案 `auth.users`，尚未解決中央 UUID／跨專案 JWT 信任，且缺少安全發布寫入流程；不得直接套用。待修正或確認 schema、RLS、撤權與刪除生命週期，完成隔離資料庫驗證、執行順序、資料保護與回滾演練後，再提出遠端 migration 執行授權。
+- **FICTIO 資料庫**：專案 `nfhhrrszncltxiuwyxty` 狀態 ACTIVE_HEALTHY；`public` 為 0 張資料表、0 筆 migration、0 個 Edge Functions，未套用任何 migration。`supabase/drafts/public_character_cards.sql` 已改為中央 UUID 與限制伺服器寫入，仍須另行取得遠端執行授權。待修正或確認 schema、RLS、撤權與刪除生命週期，完成隔離資料庫驗證、執行順序、資料保護與回滾演練後，再提出遠端 migration 執行授權。
 - **Google OAuth 與 Drive**：2026-12-05 使用者在外部 Chrome 的固定 Preview，以既有 Google 測試帳號完成真實 Drive OAuth 授權。FICTIO 顯示 Drive 已連結及帳號名稱，未出現 `origin_mismatch`。人工 OAuth 初步驗收通過，證據範圍限該外部 Chrome 工作階段。沿用既有 Google Cloud 設定。Picker 取消及 Drive 重新授權仍待獨立驗收。
 - **公開角色卡**：公開資料模型、匿名唯讀與圖片存取、更新及撤權尚未建立／驗收；尚無真實含圖片角色卡的匿名瀏覽及撤權證據，也未驗證私人素材隔離。
 - **NEXUS 唯讀依賴稽核**：切換組織後查得 59 筆遠端 Migration，包含 `20261016062716 creation_template_library`。`pages`、`attachments`、`binaries` 及工作區 tombstones／receipts 有連到 `auth.users` 的擁有者外鍵；前三者的 RLS 含 `auth.uid()` 擁有者條件。五張創作模板表已存在，範本 SELECT 政策依擁有者、發布狀態或 `is_dictionary_admin()` 判定；四張模板相關表直接連到 `auth.users` 的外鍵未設定級聯刪除，帳號刪除路徑需另外驗證。此次僅唯讀，隔離拆分／回滾與真實跨專案登入尚待演練。
