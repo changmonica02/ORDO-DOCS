@@ -5,6 +5,12 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](HANDOFF.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜ORDO-DOCS、FICTIO｜世界觀規格及根目錄調整
+
+- 使用者確認世界觀與世界地圖是同一功能，屬同一編輯器。兩份主規格合併至 FICTIO/規格/世界觀.md，保留既有功能要求；地圖補充及研究暫不另行整併。
+- 使用者採用根目錄管理方案：原始來源.md、文件規範.md 分別搬移為 SOURCES.md、DOCUMENTATION.md；精簡 SQL 來源索引、更新產品索引及交接。整理前基準 [fb07f56](https://github.com/changmonica02/ORDO-DOCS/commit/fb07f56f54937de43ed04c08ee752a71e99d88bf)。
+- 本次僅調整中央文件庫，不變更產品程式、資料庫、部署或其他尚未確認的文件架構。
+
 ## 2026-12-05｜ORDO、NEXUS、FICTIO、Desktop Companion｜文件集中與 Life V3 合併
 
 ### NEXUS

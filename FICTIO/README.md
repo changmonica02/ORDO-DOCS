@@ -5,8 +5,7 @@
 ### 規格
 
 - [Google Drive.md](%E8%A6%8F%E6%A0%BC/Google%20Drive.md)
-- [世界地圖.md](%E8%A6%8F%E6%A0%BC/%E4%B8%96%E7%95%8C%E5%9C%B0%E5%9C%96.md)
-- [世界觀.md](%E8%A6%8F%E6%A0%BC/%E4%B8%96%E7%95%8C%E8%A7%80.md)
+- [世界觀（含世界地圖與同一編輯器）](%E8%A6%8F%E6%A0%BC/%E4%B8%96%E7%95%8C%E8%A7%80.md)
 - [創作資源庫.md](%E8%A6%8F%E6%A0%BC/%E5%89%B5%E4%BD%9C%E8%B3%87%E6%BA%90%E5%BA%AB.md)
 - [地圖補充/ecosystem-and-height-session.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/ecosystem-and-height-session.md)
 - [地圖補充/map-editor.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/map-editor.md)
@@ -36,4 +35,4 @@
 - [ORDO 生態系規格](../ORDO/生態系規格.md)
 - [共用歷史](../HISTORY.md)
 - [共用交接](../HANDOFF.md)
-- [原始來源及附屬資產](../管理/原始來源.md)
+- [原始來源及附屬資產](../SOURCES.md)
