@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜公開圖片權限檢查
+
+產品 Draft PR #2 `16e8163` 新增角色卡的 Drive 圖片權限檢查，逐檔讀取即時資訊及逐頁查詢權限，區分既有公開、可提出分享、不可分享，拒絕資料夾與垃圾桶檔案。ORDO 登出保留 Drive 連結。三項隔離圖片權限檢查與 PR CI 47485155964 通過，固定 Preview 已指向 READY 部署 `dpl_4Dki259QoGxcQi4dymKQjrPWw4K2`。尚無 Drive 權限建立、共用引用追蹤、補償撤權、公開圖片匿名實測或產品端完整發布流程；遠端 Migration 未套用，未提出執行授權。
+
 ## 2026-12-05｜FICTIO｜中央 Auth 固定 Preview 部署
 
 使用者於 NEXUS Auth URL Configuration 加入 `https://ordo-fictio-test.vercel.app/`，確認兩筆 Redirect URLs 且保留既有規則。Vercel 以固定提交 `3aa4c81` 的 86 個 Git blob 建置，部署 `dpl_FKTT4xMAZwis1RQL4dMXpMiwrua4` 為 READY，固定別名已回讀確認。首頁及應用程式 HTTP 200，帳號程式包含中央 Auth 來源；公開卡端點 GET 回應 405。PR CI 47484366596 通過。真實中央登入、Drive 圖片權限及公開流程仍待驗收。未執行遠端 Migration。
