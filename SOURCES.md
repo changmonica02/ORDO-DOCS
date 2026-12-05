@@ -69,3 +69,7 @@
 
 - [整合前固定目錄](https://github.com/changmonica02/ORDO-DOCS/tree/51bc6f8f74d7940bbd057d9ba2a86f90efc65c02)；原 DOCUMENTATION.md、HANDOFF.md 及 ORDO/工程規範.md 由此版本查閱。
 - 現行管理入口：[docs文件規範](（必看）操作規範與流程/docs文件規範.md)、[ai實作準則](（必看）操作規範與流程/ai實作準則.md)、[handoff交接](（必看）操作規範與流程/handoff交接.md)。
+
+### NEXUS 生活規格整合來源
+
+[重整前完整生活文件](https://github.com/changmonica02/ORDO-DOCS/blob/d0302b562a45ba8100bbf11be001155c243330fc/NEXUS/規格/生活.md)（八份來源原文、歷史實作、遷移、截圖及補充契約；原文內附固定來源與 Blob SHA）。現行正式規格見 [生活](NEXUS/規格/生活.md)，實際狀態見 [handoff交接](（必看）操作規範與流程/handoff交接.md)。
