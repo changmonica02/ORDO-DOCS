@@ -54,6 +54,12 @@
 
 ## FICTIO
 
+### 2026-12-05｜最新素材歸屬決策與工作模式中斷接續
+
+- 正式需求已更新至 [Google Drive](../FICTIO/規格/Google%20Drive.md)、[角色卡](../FICTIO/規格/角色卡.md) 與 [產品規格](../FICTIO/規格/產品規格.md)。素材依 Drive 實際資料夾歸屬，每個角色／世界觀獨立綁定；禁止跨作品原檔引用，外部選圖改為匯入獨立檔案。FICTIO 分享狀態與使用者自行設定的 Drive 共用獨立，公開頁只展示角色卡內容；沿用原規格的角色專屬資料夾唯讀分享及僅撤銷 FICTIO 自建權限。
+- 最新唯讀查核 Draft PR #2 head `fa9b76b3041a2cf27cd5e6782b9df886a1b8a718`。現行 `product/drive.mjs` 使用共用創作素材根與按需建立作品資料夾；`product/app.mjs` 仍可 Picker 直接引用外部圖並跨作品移動；`api/public-character-card.js` 仍逐檔權限管理。須在完整角色卡移交前收斂資料夾分類、專屬綁定、外部匯入、移出失效、垃圾桶及發布／撤權流程。先驗證資料夾權限繼承、匿名圖片讀取、外部既有權限與失敗補償；只有確認舊引用及權限紀錄安全處置後，才退場跨作品引用計數與逐檔協調，不直接刪除既有權限紀錄或已套用 Migration。保留同作品內引用、穩定 ID、所有權驗證及資料保護。
+- 使用者已回報新版 `FICTIO_SUPABASE_SECRET_KEY` 設於既有 Vercel 專案的 Preview Secret，Production 未設定，原四筆環境變數保留。工作模式於重新部署與測試流程中因額度中斷；畫面顯示已進入產品模組及資料庫測試步驟，但沒有最終結果。接續先查核實際部署、提交與測試證據，不重複要求金鑰、不輸出憑證。此次僅更新 ORDO-DOCS，未修改產品程式、Migration、金鑰或部署；Ready for Split／Production 仍未達成。原有拆分及功能移交目標不變。
+
 ### 2026-12-05｜Preview 伺服器金鑰與後續生態系稽核
 
 FICTIO 後端優先使用此產品專案的新版 Supabase Secret Key，變數為 `FICTIO_SUPABASE_SECRET_KEY`，僅由 Vercel Preview 伺服器讀取。提交 `ab7717a` 以 apikey 標頭呼叫 FICTIO 資料服務，另外驗證中央使用者工作階段。缺少伺服器設定時，Drive 綁定及解除綁定會回報服務未就緒。新增的測試涵蓋新版金鑰優先順序、環境限制與誤填公開金鑰。環境盤點當下仍缺少特權變數；設定及重新部署後須以真實帳號驗證。
