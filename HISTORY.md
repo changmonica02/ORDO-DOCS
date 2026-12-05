@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜外部 Chrome Drive OAuth 初步驗收
+
+使用者在固定 Preview 以既有 Google 測試帳號完成真實 Drive OAuth 授權。FICTIO 顯示 Drive 已連結及帳號名稱，未出現 `origin_mismatch`。證據範圍限使用者的外部 Chrome 工作階段。Picker、真實 Drive 讀寫與完整端對端驗收仍待完成。沿用既有 Google Cloud 設定。
+
 ## 2026-12-05｜FICTIO｜固定 Preview 與服務設定
 
 沿用 Vercel 專案 `ordo-fictio-poc`，以既有產品提交 `45782db` 重部署至 READY，並確認固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向新部署。Preview-only Supabase publishable key、Picker key 與 `FICTIO_DRIVE_PREVIEW=1` 已載入建置；Production 未變更。Vercel 尚未連結 GitHub 儲存庫，故本次採既有提交來源重部署。OAuth／Drive 實際授權與 Picker 尚待隔離帳號人工同意；設定及部署不代表 E2E 通過。FICTIO Supabase 仍無 schema，未執行遠端 migration。NEXUS Supabase 唯讀查詢遭拒，中央 Auth 與遠端權限尚待查證。拆分基礎、Ready for Split、Ready for Production 均否，詳見 [工程交接](（必看）操作規範與流程/handoff交接.md)。
