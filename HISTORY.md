@@ -5,6 +5,14 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜角色三模式、小說工作區與素材分區
+
+產品 PR #2 分支提交 `5183fba` 完成角色三模式編輯器接線、NEXUS 元件排序／尺寸控制、共用閱讀渲染、私人範本清除與新角色識別碼、穩定欄位 ID 及安全公式解析。公式支援角色欄位、分數、統計列與公式互引，遇到循環或非法輸入顯示錯誤且不改寫資料。統計表加入自訂欄標題與加總。另加入小說單篇正文轉章節工作區、章節排序與閱讀偏好，以及 Drive 角色／世界素材根與分類垃圾桶，保留舊目錄存取。
+
+[Actions #83](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47544488823) build 與 41 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app) 指向 READY 部署 `dpl_5EAirWfz1UnSupKaqtXYq9CQ8wHq`，來源 `5183fba`；首頁與主程式 HTTP 200。未修改 Production 或套用遠端 Migration。
+
+世界觀區塊／地圖內嵌、投稿資源庫、照片與套裝圖互動、觸控拖曳及真實 Google Drive／匿名公開驗收仍待完成；Ready for Split 與 Ready for Production 未達成。
+
 ## 2026-12-05｜FICTIO 作品圖片匯入與 Preview 復核
 
 FICTIO 產品分支與固定 Preview 已核對為 [9f4da56](https://github.com/changmonica02/ORDO-FICTIO/commit/9f4da56efdc2697305a522cf5e5af9fa82a7d052)。[CI #51](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47536957324) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app) 部署為 `dpl_9Ebr2ESdpywnd68kVxs9DYsTnBv1`。作品編輯頁從 Picker 加入或替換圖片時，外部來源會複製到作品資料夾，直接位於該資料夾的圖片沿用原檔。Drive 圖片隔離測試五項通過，含副本及同資料夾重用。真實 Drive 帳號發布、讀取與撤權仍待驗收，先前七項驗收沿用。
