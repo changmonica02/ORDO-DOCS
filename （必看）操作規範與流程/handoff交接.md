@@ -54,6 +54,17 @@
 
 ## FICTIO
 
+### 2026-12-05 拆分基礎工程續作
+
+| 範圍 | 實際證據與接續事項 |
+| --- | --- |
+| 已實作 | Draft PR #2 的 `98fa351` 對 Drive 讀取的暫時性網路錯誤、限流和伺服器錯誤加入有限退避，避免自動重送寫入。`3e89f0c` 在圖片移入 FICTIO 或 Drive 垃圾桶前重新讀取作品版本，保護仍被未刪除分支引用的圖片。跨裝置同時新增引用與移動素材仍需協調。 |
+| CI 與 Preview | `3e89f0c` 的 [PR CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47485782374) 與 [push CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47485778202) 均通過。固定 Preview 已指向 READY 部署 `dpl_3ZBkhhGLVe5jcfxtLiGsh5v4hkjN`，回讀確認提交相符。GitHub 來源部署回報 `incorrect_git_source_info`，沿用基準部署的未變更檔案及指定提交的兩個變更檔案建置。自動部署未恢復。 |
+| 資料庫隔離 | 本次唯讀確認 FICTIO 專案 public 無資料表、Migration 清單為空。既有 SQL 草案於隔離 PostgreSQL 通過 11 項斷言，涵蓋擁有者隔離、匿名唯讀、更新撤權，以及移除 RPC／資料表後重套。草案尚欠完整圖片權限生命週期，尚未形成最終 Migration 或提出遠端執行授權。 |
+| NEXUS 唯讀稽核 | NEXUS 的範本資料層透過 `creation_template_mutate`，範本政策依賴公共字典的 `is_dictionary_admin()`。同步引擎讀取工作區 tombstones 與 binaries；健康紀錄 Migration 亦擴充 tombstone 類型，這些共用依賴需保留。地圖入口涉及 WorldMapManager、WorldMapCreator、WorldMapSyncStatus 和建置腳本。完整附件引用稽核、隔離拆分及備份還原演練仍待完成。 |
+| 真實驗收 | 沿用前次七項通過。仍待中央既有 UUID、跨產品登出、權限與不同帳號隔離、Picker 取消與重新授權、雙裝置衝突與斷線、其他作品類型及含圖角色卡的發布、同步、撤權與匿名讀取。 |
+| 拆分基礎就緒 | 尚未達成。公開發布與 Drive 權限建立、共用引用、補償及重試仍待實作；中央帳號整合、其他工作區與 NEXUS 演練仍有缺口。Supabase 目前授權 ORDO-FICTIO，下一次需要 NEXUS 遠端資料時再集中切換。 |
+
 ### 2026-12-05 公開圖片權限檢查與 Preview
 
 產品 Draft PR #2 `16e8163` 新增角色卡的 Drive 圖片權限檢查，逐檔讀取即時資訊及逐頁查詢權限，區分既有公開、可提出分享、不可分享，拒絕資料夾與垃圾桶檔案。ORDO 登出保留 Drive 連結。三項隔離圖片權限檢查與 PR CI 47485155964 通過，固定 Preview 已指向 READY 部署 `dpl_4Dki259QoGxcQi4dymKQjrPWw4K2`。尚無 Drive 權限建立、共用引用追蹤、補償撤權、公開圖片匿名實測或產品端完整發布流程；遠端 Migration 未套用，未提出執行授權。
