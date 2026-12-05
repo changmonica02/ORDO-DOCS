@@ -5,13 +5,14 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
-## 2026-12-05｜FICTIO｜角色三模式、小說工作區與素材分區
+## 2026-12-05｜FICTIO｜創作編輯器與素材結構續作
 
-產品 PR #2 分支提交 `5183fba` 完成角色三模式編輯器接線、NEXUS 元件排序／尺寸控制、共用閱讀渲染、私人範本清除與新角色識別碼、穩定欄位 ID 及安全公式解析。公式支援角色欄位、分數、統計列與公式互引，遇到循環或非法輸入顯示錯誤且不改寫資料。統計表加入自訂欄標題與加總。另加入小說單篇正文轉章節工作區、章節排序與閱讀偏好，以及 Drive 角色／世界素材根與分類垃圾桶，保留舊目錄存取。
+在 Draft PR #2 分支接續三批整合：`bc21b9a` 將世界觀資料接入角色卡共用區塊工作區並保留舊來源；`9722cb3` 新增可編排地圖區塊，多個區塊透過同一地圖專案 ID 顯示；`e90b275` 加回 300ms 觸控長按拖曳、直接拖曳元件寬高及響應式三欄排列。編輯器沿用共用資料存取介面，地圖不形成第二套作品資料儲存。另由 `1451e93`／`166d0fc` 建立並測試角色素材資料夾下的「衣櫃／插圖／雜圖」，以穩定資料夾 ID 重用既有分類。
 
-[Actions #83](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47544488823) build 與 41 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app) 指向 READY 部署 `dpl_5EAirWfz1UnSupKaqtXYq9CQ8wHq`，來源 `5183fba`；首頁與主程式 HTTP 200。未修改 Production 或套用遠端 Migration。
+最終產品 head 為 [`166d0fc`](https://github.com/changmonica02/ORDO-FICTIO/commit/166d0fcc373c7582d32fcf59d2f12fb72671737c)。[Actions #95](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47576747274) 建置與 44 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_CBzBDsvoWnqLDd9ZgXzaRoaWWrgJ`，來源為 `166d0fc`，首頁與主程式 HTTP 200。Production 未變更，未執行遠端 Migration。
 
-世界觀區塊／地圖內嵌、投稿資源庫、照片與套裝圖互動、觸控拖曳及真實 Google Drive／匿名公開驗收仍待完成；Ready for Split 與 Ready for Production 未達成。
+尚待完成角色照片與套裝圖片互動、欄位定義／值資料模型全面拆分、正式世界地圖工具及創作資源庫；真實 Drive、雙裝置、公開匿名圖片與跨產品帳號驗收尚未執行。Ready for Split 與 Ready for Production 未達成。
+
 
 ## 2026-12-05｜FICTIO 作品圖片匯入與 Preview 復核
 
