@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜中央 Auth 固定 Preview 部署
+
+使用者於 NEXUS Auth URL Configuration 加入 `https://ordo-fictio-test.vercel.app/`，確認兩筆 Redirect URLs 且保留既有規則。Vercel 以固定提交 `3aa4c81` 的 86 個 Git blob 建置，部署 `dpl_FKTT4xMAZwis1RQL4dMXpMiwrua4` 為 READY，固定別名已回讀確認。首頁及應用程式 HTTP 200，帳號程式包含中央 Auth 來源；公開卡端點 GET 回應 405。PR CI 47484366596 通過。真實中央登入、Drive 圖片權限及公開流程仍待驗收。未執行遠端 Migration。
+
 ## 2026-12-05｜FICTIO｜中央 Auth 與公開角色卡資料層
 
 Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audience、期限與 UUID，並向中央 Auth 核對使用者。公開角色卡 SQL 草案改用中央 UUID，將發布、更新與撤權限制於伺服器 RPC。隔離 PostgreSQL 已通過匿名唯讀、跨擁有者拒絕及回滾重套，合成權杖驗證通過 10 項檢查。遠端 Migration、固定 Preview 更新、真實中央登入及公開圖片仍待驗收。
