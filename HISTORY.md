@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜外部 Chrome 真實 Drive 人工驗收
+
+使用者在固定 Preview 及既有 Google 測試帳號回報七項通過：Picker 選圖、角色卡儲存、重新整理後資料保留、素材上傳、重新開啟後資料讀取、作品複製及垃圾桶還原。此為真實服務人工驗收，範圍限該外部 Chrome 工作階段所回報的操作。其他流程仍待驗收。
+
 ## 2026-12-05｜FICTIO｜外部 Chrome Drive OAuth 初步驗收
 
 使用者在固定 Preview 以既有 Google 測試帳號完成真實 Drive OAuth 授權。FICTIO 顯示 Drive 已連結及帳號名稱，未出現 `origin_mismatch`。證據範圍限使用者的外部 Chrome 工作階段。Picker、真實 Drive 讀寫與完整端對端驗收仍待完成。沿用既有 Google Cloud 設定。
