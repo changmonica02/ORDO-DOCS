@@ -54,6 +54,13 @@
 
 ## FICTIO
 
+### 2026-12-05 真實服務環境
+
+- 固定 Preview 為 [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/)，已回讀別名指向 READY 部署 `dpl_Dshh33nGjDs9ryGUfihyYSLSi1Wq`，提交 `45782db`。來源為 GitHub 固定提交的 85 個檔案，逐檔核對 blob SHA 後交給 Vercel 建置，沿用 `npm ci`、`npm run build`、`dist`；PR CI 47476822830 通過。GitHub 自動部署整合仍未確認，下一次手動部署須重指別名。
+- Preview 已設定 `FICTIO_SUPABASE_PUBLISHABLE_KEY`，仍缺限制來源的 `FICTIO_PICKER_KEY`。`FICTIO_DRIVE_PREVIEW` 未開啟，現行程式依此開關提供測試入口。Google Cloud 專案編號 160395590924 的既有 Drive OAuth 用戶端須允許固定站的 JavaScript 來源，啟用 Drive API 和 Picker API。Drive 採 GIS popup，無需新增 redirect URI。ORDO 登入另需核對中央 Google provider，現行 FICTIO callback 為 `https://nfhhrrszncltxiuwyxty.supabase.co/auth/v1/callback`，Supabase 須允許固定測試站返回網址；現行客戶端直接使用 FICTIO Auth，尚不能承接既有 NEXUS UUID。
+- FICTIO Supabase public 仍無資料表、遷移紀錄為空，安全性顧問未回報項目。唯一產品 SQL 在 `supabase/drafts/public_character_cards.sql`，順序為資料表、RLS 和撤銷直接權限、唯讀 RPC、授予 anon/authenticated 執行。草案無安全發布寫入途徑，owner_id 外鍵依賴本專案 auth.users，須先釐清中央主體及刪除生命週期。回滾順序為先移除 RPC，再移除資料表；有資料時先備份並驗證回復。本輪未套用，尚未提出執行授權。
+- 真實帳號、Drive、跨工作階段與公開驗收待續。Ready for Development：是。拆分基礎就緒、Ready for Split、Ready for Production：否。
+
 ### 2026-12-05 實作及驗收
 
 | 範圍 | 本輪結果 |
