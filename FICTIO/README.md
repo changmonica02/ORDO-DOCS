@@ -1,38 +1,24 @@
 # FICTIO
 
-## 產品文件
+獨立創作管理產品。世界觀與世界地圖屬同一編輯器；正式規格按產品功能維護，不另設地圖補充或歷史研究資料夾。
 
-### 規格
+## 規格
 
-- [Google Drive.md](%E8%A6%8F%E6%A0%BC/Google%20Drive.md)
-- [世界觀（含世界地圖與同一編輯器）](%E8%A6%8F%E6%A0%BC/%E4%B8%96%E7%95%8C%E8%A7%80.md)
-- [創作資源庫.md](%E8%A6%8F%E6%A0%BC/%E5%89%B5%E4%BD%9C%E8%B3%87%E6%BA%90%E5%BA%AB.md)
-- [地圖補充/ecosystem-and-height-session.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/ecosystem-and-height-session.md)
-- [地圖補充/map-editor.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/map-editor.md)
-- [地圖補充/map-overview-river-editing.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/map-overview-river-editing.md)
-- [地圖補充/river-batch-editing.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/river-batch-editing.md)
-- [地圖補充/terrain-foundation.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/terrain-foundation.md)
-- [地圖補充/world-simulation.md](%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/world-simulation.md)
-- [小說.md](%E8%A6%8F%E6%A0%BC/%E5%B0%8F%E8%AA%AA.md)
-- [產品規格.md](%E8%A6%8F%E6%A0%BC/%E7%94%A2%E5%93%81%E8%A6%8F%E6%A0%BC.md)
-- [角色卡.md](%E8%A6%8F%E6%A0%BC/%E8%A7%92%E8%89%B2%E5%8D%A1.md)
+- [產品規格](規格/產品規格.md)：產品定位、工作區及共用原則。
+- [Google Drive](規格/Google%20Drive.md)：雲端儲存、素材、同步、公開權限及資料保護。
+- [角色卡](規格/角色卡.md)：通用元件、版面、公式、衣櫃與閱讀。
+- [世界觀](規格/世界觀.md)：完整世界觀及同一世界地圖編輯器、地理生成、編輯與驗收。
+- [小說](規格/小說.md)：作品、章節、正文及閱讀排版。
+- [創作資源庫](規格/創作資源庫.md)：範本、投稿、版本及下載。
 
+## 授權
 
-### 研究
-
-- [AZGAAR-PORT-NOTES.md](%E7%A0%94%E7%A9%B6/AZGAAR-PORT-NOTES.md)
-- [CONTINENTS-FIRST-V2.md](%E7%A0%94%E7%A9%B6/CONTINENTS-FIRST-V2.md)
-- [PLATE-SEAFLOOR-NOTES.md](%E7%A0%94%E7%A9%B6/PLATE-SEAFLOOR-NOTES.md)
-- [TECTONIC-PLATES-NOTES.md](%E7%A0%94%E7%A9%B6/TECTONIC-PLATES-NOTES.md)
-
-### 授權
-
-- [FICTIO-azgaar-template-LICENSE.txt](%E6%8E%88%E6%AC%8A/FICTIO-azgaar-template-LICENSE.txt)
-- [NEXUS-azgaar-template-LICENSE.txt](%E6%8E%88%E6%AC%8A/NEXUS-azgaar-template-LICENSE.txt)
+- [Azgaar-LICENSE.txt](授權/Azgaar-LICENSE.txt)：原 NEXUS 與 FICTIO 地形範本共用之完整 MIT 授權。原程式及商品依法隨附的授權不受本集中庫合併影響。
 
 ## 共用文件
 
 - [ORDO 生態系規格](../ORDO/生態系規格.md)
 - [共用歷史](../HISTORY.md)
 - [共用交接](../HANDOFF.md)
-- [原始來源及附屬資產](../SOURCES.md)
+- [原始來源](../SOURCES.md)
+- [文件管理規範](../DOCUMENTATION.md)

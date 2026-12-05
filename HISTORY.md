@@ -5,6 +5,28 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](HANDOFF.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜正式規格整合
+
+- 使用者完整採用 FICTIO 八份文件方案。六份地圖補充與四份研究退場：有效產品要求按世界觀編輯器、地形、自然環境、水文、人文、保存及驗收歸類；原型、參數、實作與歷史驗收以本節及固定來源追溯，不升格成新需求。兩份 Azgaar 授權 Blob 完全相同，合併原文；原程式庫授權不變。
+- 角色卡新版三模式及舊測試資料不遷移優先；保留原奇幻、現代等功能能力，不要求舊格式；D&D／CoC 使用通用公式與元件而非特權表單。各功能文件明確權責，FICTIO 正式 Drive 保存優先於舊 NEXUS 離線創作描述。
+
+### 地圖原有工程及研究紀錄（發生於 NEXUS 開發期，非此次 FICTIO 驗收）
+
+| 原文件固定來源 | 歷史成果、限制與決策 |
+| --- | --- |
+| [世界推演改良](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/world-simulation.md) | 2026-11-20 指示不保留舊演算法雙版本；大陸面積份額、陸緣島群、洋流及海溫、預覽重用與進度改良；140 項測試及建置通過，1 項舊 lint 警告。非地球物理或外觀驗收。 |
+| [基礎地形](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/terrain-foundation.md) | 36,002 格穩定 ID、1 公尺高度、快照 v2 拒絕舊格式、岸線共用、平地排水及河網；種子42 高度種類 60→2950、同高 24.16%→0.27%、河流 733→1070（全球顯示244）；186 項測試及建置通過，資料繪圖非實機視覺驗收。 |
+| [編輯器](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/map-editor.md) | 原始基準5b59dcc；工具與顯示、七筆刷、生成與儲存、77 項測試及建置通過；Chromium socket 受阻；原河流表單、海岸入口與舊 Azgaar 依賴狀態非現況，後續向量編輯取代舊座標表單。 |
+| [總覽與河道](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/map-overview-river-editing.md) | 單一地表、總覽、雙欄圖層、向量編輯；21+12+9+52 項測試、型別建置及種子42 瀏覽器操作，353 河流；完整 Worker VM 曾 SIGKILL／heap 不足；PR #223 補測試、修高度截斷、岸線種子與測試記憶體、正式結果等待。 |
+| [河流批次](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/river-batch-editing.md) | 跨河連續修改、整批儲存、取消、草稿恢復及失敗重試；happy-dom 不等於真實觸控驗收。 |
+| [生態與高度](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/ecosystem-and-height-session.md) | 潛在棲地、補水濕地、接縫與高度交易；種子42 1,036,800 像素中1超過門檻，700組接縫中17超過門檻，23種棲地；52項測試、型別及清單通過，Chromium及完整重型VM當時未完成；CI另揭露填色效能並修正。 |
+| [Azgaar 移植](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/AZGAAR-PORT-NOTES.md) | 九模板、群聚與重疊、軟限制改硬限制；6–8大陸與4–6提案、18/55/35及12%等均為歷史試驗值，不能覆寫現行規格；未正式驗收。 |
+| [大陸優先 V2](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/CONTINENTS-FIRST-V2.md) | 隔離原型先大陸後島群；不同世界類型面積預算、嚴格重疊、島群數量及失敗策略，未接入正式 Worker；取消25/32/45%目標僅原型，不當成現行決策。 |
+| [板塊海底](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/PLATE-SEAFLOOR-NOTES.md) | 原型大陸棚、坡、深海、洋中脊、海溝、海山；250/850 km與100公尺高度單位為舊實驗值；僅新建套用，未完成完整地質史。 |
+| [球面板塊](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/TECTONIC-PLATES-NOTES.md) | 6–12主板塊、地殼、局部邊界、圖層；v1衍生資料、不修改高度，微板塊與人工修改未完成。 |
+
+原文包含完整命令、參考連結、限制及測試細節，保留於上述固定提交；不得將舊測試數量視為 FICTIO 目前通過結果。本輪未修改程式或環境。
+
 ## 2026-12-05｜ORDO-DOCS、FICTIO｜世界觀規格及根目錄調整
 
 - 使用者確認世界觀與世界地圖是同一功能，屬同一編輯器。兩份主規格合併至 FICTIO/規格/世界觀.md，保留既有功能要求；地圖補充及研究暫不另行整併。

@@ -50,3 +50,11 @@
 
 - [初次集中提交](https://github.com/changmonica02/ORDO-DOCS/commit/63d01280a628506d776e2c532a06428b1966724d)
 - [本次整理前完整來源索引](https://github.com/changmonica02/ORDO-DOCS/blob/fb07f56f54937de43ed04c08ee752a71e99d88bf/管理/原始來源.md)
+
+### FICTIO 世界觀整合來源
+
+- [整合前完整 FICTIO 目錄](https://github.com/changmonica02/ORDO-DOCS/tree/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO)
+- [六份地圖補充原文](https://github.com/changmonica02/ORDO-DOCS/tree/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/規格/地圖補充)
+- [四份研究原文](https://github.com/changmonica02/ORDO-DOCS/tree/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/研究)
+- [兩份相同 Azgaar 授權原文](https://github.com/changmonica02/ORDO-DOCS/tree/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/授權)
+- 歷史成果與各份原文逐項入口見 [HISTORY](HISTORY.md)。
