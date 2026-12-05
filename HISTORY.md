@@ -5,6 +5,15 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](HANDOFF.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜Desktop Companion｜正式規格整合
+
+- 使用者完整採用五份正式規格方案：產品、Creator Studio、Player、角色套件、Live2D 製作；PSD 歸入 Studio，Player 從既有需求獨立，四份授權原文不變。總數維持十份。未新增商城、帳號歸屬、養成細節或新平台功能。
+- [原產品規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/%E7%94%A2%E5%93%81%E8%A6%8F%E6%A0%BC.md) 的初版九分頁與 V2 尚未實作文字為歷史狀態；2026-12-02 五工作區方向優先。Tauri 2 為桌面優先技術選型，Android/iOS 優先研究 Tauri 並保留其他轉接方案，M0 為網頁與 Windows 技術驗收，非固定未來技術架構要求。
+- [原 Studio V2](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/Creator%20Studio%20V2%20%E8%A6%8F%E6%A0%BC.md) 的歷史優先序為 P0 基礎框架與回歸、P1 角色動畫反應、P2 系統測試發布。第二輪已記錄引用往返恢復選取、搜尋與捲動；各類反應維持既有執行資料；動畫時間軸及影格屬性、局部狀態覆寫、真實測試紀錄及發布回讀定位已有操作入口，實機觸控、刪除來源、規則一致性、逐項復原原因及底層錯誤定位仍須核對最新程式。
+- [原 PSD 規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/PSD%20%E5%8C%AF%E5%85%A5%E8%88%87%E6%9B%B4%E6%96%B0.md)：選用 MIT ag-psd 34.2.3（TypeScript、圖層 ID、群組、像素、記憶體限制），比較 PSD.js（CoffeeScript／Browserify）；原始參考 [ag-psd](https://github.com/Agamnentzar/ag-psd)、[PSD.js](https://github.com/meltingice/psd.js)。ImageMagick 6 原創 64×64 Body/Eye 分層測試涵蓋 Chromium 匯入、預覽、組裝、更新與商品。原紀錄列 Photoshop、Clip Studio Paint、Procreate、愛筆思、Krita 未驗收；既有交接另記 GIMP 3.0.4 通過。不得由舊結果推定最新版本或其他軟體通過。
+- 獨立歷史商品 Goodnight Otter 1.0.0（2026-12-01），來源提交 [05cc3d3](https://github.com/changmonica02/desktop-companion/commit/05cc3d3858bebdb24dc574409fb903bba7c2e3bf)，Blob b5521563495147772869aa888b1687a9e17b217d；原 Player 載入與效能測試直接讀取舊檔。從歷史專案修改、儲存、重開及匯出新品的完整證據仍須核對。
+- [原角色套件](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/%E8%A7%92%E8%89%B2%E5%A5%97%E4%BB%B6%E8%A6%8F%E6%A0%BC.md) 的候選目錄非現行 Sprite PETPACK1；維持 version:1 及 PETPACK1 相容契約，Live2D 候選封裝未定案。[原 Live2D 製作草案](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/Live2D%E8%A3%BD%E4%BD%9C%E8%A6%8F%E6%A0%BC.md) 參數、容量與合作條款維持草案。本次不修改產品程式、不重跑歷史測試、不變更授權原文。
+
 ## 2026-12-05｜FICTIO｜正式規格整合
 
 - 使用者完整採用 FICTIO 八份文件方案。六份地圖補充與四份研究退場：有效產品要求按世界觀編輯器、地形、自然環境、水文、人文、保存及驗收歸類；原型、參數、實作與歷史驗收以本節及固定來源追溯，不升格成新需求。兩份 Azgaar 授權 Blob 完全相同，合併原文；原程式庫授權不變。

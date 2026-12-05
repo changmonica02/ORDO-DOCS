@@ -16,7 +16,7 @@
 ### 接續基準
 - 文件庫 [ORDO-DOCS](https://github.com/changmonica02/ORDO-DOCS) main；整理前基準 c358b84ff26a95b5a151ed78e551bf598cff4ce4。產品規格見各產品索引；跨產品決策見 [生態系規格](ORDO/生態系規格.md)、[拆分與遷移](ORDO/產品拆分與遷移.md)。
 - 已集中原始文字文件、分離字典與學習、統一歷史與交接、移除 13 份獨立驗收文件並將有效條款納入正式規格。FICTIO 完整整合後全庫現有 36 份；91 份附屬資產僅保留來源連結。
-- FICTIO 已整合為八份文件，地圖補充及研究已歸入 [世界觀](FICTIO/規格/世界觀.md)、歷史與來源；仍須整理 Creator Studio 與 Player 規格、生活內部章節，全面排除文件中的技術架構、工程狀態及重複歷史，核對需求與相對連結。管理文件已移至根目錄 [SOURCES](SOURCES.md) 與 [DOCUMENTATION](DOCUMENTATION.md)。其他架構建議尚未確認或執行。已獲授權先移除確認收錄的重複規格及歷史截圖；其餘待完整性與依賴稽核後處理。
+- FICTIO 已整合為八份文件，地圖補充及研究已歸入 [世界觀](FICTIO/規格/世界觀.md)、歷史與來源；Desktop Companion 已完成 Creator Studio／Player 分離及 PSD 整合；仍須整理生活內部章節，全面排除文件中的技術架構、工程狀態及重複歷史，核對需求與相對連結。管理文件已移至根目錄 [SOURCES](SOURCES.md) 與 [DOCUMENTATION](DOCUMENTATION.md)。其他架構建議尚未確認或執行。已獲授權先移除確認收錄的重複規格及歷史截圖；其餘待完整性與依賴稽核後處理。
 - 保留既有 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊創作測試資料可捨棄，但正式拆分及清理尚未放行；先確認 FICTIO 完整功能、帳號、資料安全及遷移復原演練。不得直接切換正式環境。
 
 <a id="nexus"></a>
@@ -83,7 +83,7 @@
 ### 接續基準
 - [儲存庫](https://github.com/changmonica02/desktop-companion)，分支 feature/m0-technical-foundation，[Draft PR #1](https://github.com/changmonica02/desktop-companion/pull/1)，產品功能基準 a5c90aea146ffe702a4da6cbb979f2b5fe7ae471；文件清理後 head 075606c932b5b77f8d29fcfd7b71493ae21bed01，未合併。
 - 使用者已停止前一輪工程；僅在重新授權接續時進行實作。Preview 曾受 Vercel 登入保護，線上操作驗收未完成。
-- 規格見 [桌寵索引](Desktop-Companion/README.md)。Creator Studio 與 Player 界線、既有專案及商品相容性不得因工作區重構而破壞。
+- 規格見 [桌寵索引](Desktop-Companion/README.md)。[Creator Studio](Desktop-Companion/規格/Creator%20Studio.md) 與 [Player](Desktop-Companion/規格/Player.md) 規格已分離，PSD 已整合；既有專案及商品相容性不得因工作區重構而破壞。
 
 ### 已交付
 - 五工作區、左右面板及獨立發布視窗；素材／圖層搜尋、畫布拖曳、父子元件調整、旋轉中心、物理掛點、關鍵影格、逐格動畫、反應與狀態測試、引用往返、復原及發布錯誤定位。
@@ -102,6 +102,7 @@
 | P2 商品 | 多筆錯誤、警告及其定位 |
 
 ### 驗收與阻礙
+- 原 Studio 第二輪待核對：多層引用跳轉後刪除來源、各類規則命名／停用／試播、逐格圖片排序觸控、獨立型態及養成引擎（未定案不擴充）、效果結束與取消復原原因、特殊變換及底層商品錯誤位置。確認歷史專案修改→儲存→重開→新品封裝完整證據；既有相容載入不等同完整流程通過。
 - 原 PR 記錄 PSD 階段 31 項單元測試、型別、建置、Chromium 專案重載／商品封裝／Player 載入通過；GIMP 3.0.4 實際分層輸出已驗證。不得據此宣稱最新面板調整或所有繪圖軟體皆已驗收。
 - 先核對最新提交與 Preview，完成桌面、實體平板的拖曳、收合、掛點、影格、返回來源、虛擬鍵盤與捲動。Photoshop、Clip Studio Paint、Procreate、愛筆思、Krita 實際輸出仍待逐項查證。
 - Windows Player 安裝及升級同識別碼商品、全域鍵盤、音訊、透明區域穿透、狀態復原及長時間資源量測仍待實機驗收。已有 30／60 FPS 短時量測不等於長期通過。

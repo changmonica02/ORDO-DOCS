@@ -58,3 +58,9 @@
 - [四份研究原文](https://github.com/changmonica02/ORDO-DOCS/tree/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/研究)
 - [兩份相同 Azgaar 授權原文](https://github.com/changmonica02/ORDO-DOCS/tree/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/授權)
 - 歷史成果與各份原文逐項入口見 [HISTORY](HISTORY.md)。
+
+### Desktop Companion 規格整合來源
+
+- [整合前完整目錄](https://github.com/changmonica02/ORDO-DOCS/tree/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion)
+- [原 Creator Studio V2 規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/Creator%20Studio%20V2%20%E8%A6%8F%E6%A0%BC.md)、[原 PSD 匯入與更新](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/PSD%20%E5%8C%AF%E5%85%A5%E8%88%87%E6%9B%B4%E6%96%B0.md)、[原產品規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/%E7%94%A2%E5%93%81%E8%A6%8F%E6%A0%BC.md)、[原角色套件規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/%E8%A7%92%E8%89%B2%E5%A5%97%E4%BB%B6%E8%A6%8F%E6%A0%BC.md)、[原 Live2D 製作規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/Live2D%E8%A3%BD%E4%BD%9C%E8%A6%8F%E6%A0%BC.md)。
+- 授權原文未更動；歷史選型、驗收及舊商品來源見 [HISTORY](HISTORY.md)。
