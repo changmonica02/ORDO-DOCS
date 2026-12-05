@@ -42,6 +42,6 @@
 ## 共用文件
 
 - [ORDO 生態系規格](../ORDO/生態系規格.md)
-- [共用歷史](../ORDO/HISTORY.md)
-- [共用交接](../ORDO/HANDOFF.md)
+- [共用歷史](../HISTORY.md)
+- [共用交接](../HANDOFF.md)
 - [原始來源及附屬資產](../管理/原始來源.md)

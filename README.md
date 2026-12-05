@@ -5,8 +5,8 @@ ORDO 生態系文件集中庫。按產品與功能分類；歷史及工程交接
 ## 共用文件
 
 - [ORDO](ORDO/README.md)
-- [共用歷史](ORDO/HISTORY.md)
-- [共用交接](ORDO/HANDOFF.md)
+- [共用歷史](HISTORY.md)
+- [共用交接](HANDOFF.md)
 
 ## 產品
 
