@@ -54,6 +54,10 @@
 
 ## FICTIO
 
+### 2026-12-05 公開圖片權限檢查與 Preview
+
+產品 Draft PR #2 `16e8163` 新增角色卡的 Drive 圖片權限檢查，逐檔讀取即時資訊及逐頁查詢權限，區分既有公開、可提出分享、不可分享，拒絕資料夾與垃圾桶檔案。ORDO 登出保留 Drive 連結。三項隔離圖片權限檢查與 PR CI 47485155964 通過，固定 Preview 已指向 READY 部署 `dpl_4Dki259QoGxcQi4dymKQjrPWw4K2`。尚無 Drive 權限建立、共用引用追蹤、補償撤權、公開圖片匿名實測或產品端完整發布流程；遠端 Migration 未套用，未提出執行授權。
+
 ### 2026-12-05 中央帳號與公開資料層進度
 
 Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audience、期限與 UUID，並向中央 Auth 核對使用者。公開角色卡 SQL 草案改用中央 UUID，將發布、更新與撤權限制於伺服器 RPC。隔離 PostgreSQL 已通過匿名唯讀、跨擁有者拒絕及回滾重套，合成權杖驗證通過 10 項檢查。遠端 Migration、固定 Preview 更新、真實中央登入及公開圖片仍待驗收。
