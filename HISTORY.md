@@ -12,6 +12,7 @@
 - 使用者調整合併條件：取消登入 Preview 後的人工驗收作為必要條件；手機、平板、桌面及真實帳號操作延至實際使用。最新提交的必要自動化檢查通過，人工驗收為略過／延後，不能寫成通過；正式部署不是由合併結果推定。
 
 ### ORDO-DOCS｜集中管理
+- 第一批原產品文件退場：NEXUS main [0b94668](https://github.com/changmonica02/Nexus/commit/0b946681f2916e0d471463fe42fd14e7c986538b) 移除 55 份歷史 PNG 與 19 份已集中規格／研究文件；Desktop Companion Draft PR #1 [075606c](https://github.com/changmonica02/desktop-companion/commit/075606c932b5b77f8d29fcfd7b71493ae21bed01) 移除七份歷史 JPG 與五份完全相同的產品規格；FICTIO Draft PR #2 [917b8e5](https://github.com/changmonica02/ORDO-FICTIO/commit/917b8e5136692a7ff5937513151de94494c133eb) 移除三份已集中產品規格。合計 89 份（62 份截圖、27 份文字文件）；三庫 README 更新集中規格入口。保留授權、正式 SQL、驗證 SQL、測試素材與未核對文件；FICTIO、Desktop Companion 的 main 與 POC 分支未另行更動，不代表已全面退場。
 - 建立獨立私人文件庫。以 NEXUS 5982df3、FICTIO 65b358c、Desktop Companion a5c90ae 為原始來源基準，集中 62 份原始 Markdown／TXT 文件並建立來源索引；當時原文通過 Git Blob 核對。另有 91 份附屬資產僅保留固定來源連結，未實體集中。[原始集中提交 63d0128](https://github.com/changmonica02/ORDO-DOCS/commit/63d01280a628506d776e2c532a06428b1966724d)
 - 使用者取消重新摘要及重寫規格的方案，移除先前重寫的 44 份文件，改以保留原文、按功能合併與章節歸類為原則；新舊衝突依最新明確決策，未定案提案不升格。[84476e8](https://github.com/changmonica02/ORDO-DOCS/commit/84476e83b1ac97051d463515b2d1a8a372e7562c)
 - 完整合併八份生活文件，統一共用歷史；其後統一工程交接並移除獨立技術架構文件。使用者要求整個集中庫均不保留技術架構，而非僅取消架構檔名；正式產品規格與工程狀態分離。[a497670](https://github.com/changmonica02/ORDO-DOCS/commit/a497670729280baed2631045ebf55b0e4dfc9f58)／[38ac447](https://github.com/changmonica02/ORDO-DOCS/commit/38ac44799cdfecf41487d34cbb1df09d9bbb50e3)

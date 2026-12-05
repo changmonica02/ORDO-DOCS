@@ -16,7 +16,7 @@
 ### 接續基準
 - 文件庫 [ORDO-DOCS](https://github.com/changmonica02/ORDO-DOCS) main；整理前基準 c358b84ff26a95b5a151ed78e551bf598cff4ce4。產品規格見各產品索引；跨產品決策見 [生態系規格](ORDO/生態系規格.md)、[拆分與遷移](ORDO/產品拆分與遷移.md)。
 - 已集中原始文字文件、分離字典與學習、統一歷史與交接、移除 13 份獨立驗收文件並將有效條款納入正式規格。依前次基準及變更計算現有 48 份；91 份附屬資產僅保留來源連結。
-- 仍須整合地圖補充及研究、Creator Studio 與 Player 規格、生活內部章節，全面排除文件中的技術架構、工程狀態及重複歷史，核對需求與相對連結。管理文件移至根目錄等架構建議尚未執行或另行定案。未完成前不清理原產品庫文件。
+- 仍須整合地圖補充及研究、Creator Studio 與 Player 規格、生活內部章節，全面排除文件中的技術架構、工程狀態及重複歷史，核對需求與相對連結。管理文件移至根目錄等架構建議尚未執行或另行定案。已獲授權先移除確認收錄的重複規格及歷史截圖；其餘待完整性與依賴稽核後處理。
 - 保留既有 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊創作測試資料可捨棄，但正式拆分及清理尚未放行；先確認 FICTIO 完整功能、帳號、資料安全及遷移復原演練。不得直接切換正式環境。
 
 <a id="nexus"></a>
@@ -24,7 +24,7 @@
 ## NEXUS
 
 ### 接續基準與交付
-- [儲存庫](https://github.com/changmonica02/Nexus)；Life V3 [PR #244](https://github.com/changmonica02/Nexus/pull/244) 已合併，合併提交 5982df3de06c342b51ad65294a60a3e537ae5131。前序 #241、#242、#243 均已合併，不重啟舊分支或舊功能凍結。此處為已核對的合併基準，不宣稱其後沒有新提交。
+- [儲存庫](https://github.com/changmonica02/Nexus)；Life V3 [PR #244](https://github.com/changmonica02/Nexus/pull/244) 已合併，合併提交 5982df3de06c342b51ad65294a60a3e537ae5131。前序 #241、#242、#243 均已合併，不重啟舊分支或舊功能凍結。合併後文件清理提交 0b946681f2916e0d471463fe42fd14e7c986538b 已確認為 main；產品程式未更動。
 - V3 已交付四入口生活導覽、共用標題切換與表單、行動版財務操作、自訂共同分攤、週期取消／刪除、結算撤銷及部分頁內草稿與返回狀態保存。最新 PR 補上日曆焦點、字典版本、地圖草稿衝突及財務偏好整合。正式要求見 [生活](NEXUS/規格/生活.md#life-part-8)、[產品規格](NEXUS/規格/產品規格.md)。
 - #241 的忘記卡英文例句、複習紀錄排序與到期篩選、學習首頁統計已交付。字典、學習、筆記及其他非創作功能持續保留。
 
@@ -52,7 +52,8 @@
 ## FICTIO
 
 ### 接續基準
-- [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)；產品分支 feature/fictio-v1-product，[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，head 65b358c48101b4fded97f77d7b60602c776840b3。
+- POC PR #1 的獨有規格及工程資料尚待完整性核對；不得刪除仍需驗證的 POC 文件與程式。
+- [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)；產品分支 feature/fictio-v1-product，[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，產品功能基準 65b358c48101b4fded97f77d7b60602c776840b3；文件清理後 head 917b8e5136692a7ff5937513151de94494c133eb。
 - [Draft POC PR #1](https://github.com/changmonica02/ORDO-FICTIO/pull/1)，head 43f95f97688271afa8a68ee376f479798aeda4a4；使用者 Google Drive 與 Picker 實測已記錄於該分支。兩筆 PR 均未合併。
 - [產品 Preview](https://ordo-fictio-9r6acad81-lalala16.vercel.app/)；[產品 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47306143950) 五項測試通過，已驗證首頁、帳號設定、角色卡入口及未授權狀態。此為 PR 記載之證據，本次未重跑。
 - Ready for Development：是；Ready for Split／Ready for Production：否。前置專案存取曾受阻後恢復；完整跨產品帳號及真實 Drive 驗收未完成。
@@ -79,7 +80,7 @@
 ## Desktop Companion
 
 ### 接續基準
-- [儲存庫](https://github.com/changmonica02/desktop-companion)，分支 feature/m0-technical-foundation，[Draft PR #1](https://github.com/changmonica02/desktop-companion/pull/1)，head a5c90aea146ffe702a4da6cbb979f2b5fe7ae471，未合併。
+- [儲存庫](https://github.com/changmonica02/desktop-companion)，分支 feature/m0-technical-foundation，[Draft PR #1](https://github.com/changmonica02/desktop-companion/pull/1)，產品功能基準 a5c90aea146ffe702a4da6cbb979f2b5fe7ae471；文件清理後 head 075606c932b5b77f8d29fcfd7b71493ae21bed01，未合併。
 - 使用者已停止前一輪工程；僅在重新授權接續時進行實作。Preview 曾受 Vercel 登入保護，線上操作驗收未完成。
 - 規格見 [桌寵索引](Desktop-Companion/README.md)。Creator Studio 與 Player 界線、既有專案及商品相容性不得因工作區重構而破壞。
 
