@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO｜創作工作區與拆分前驗證
+
+在既有 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 交付響應式導覽、清單搜尋與排序、私人角色卡模板、獨立垃圾桶入口，以及背景同步的編輯版本保護。最新[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/56101f033f86f0ba6a5de0bfd1651ffd3d8b67f8)通過 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47471910497)，瀏覽器以模擬 Drive 驗證工作區流程；隔離 PostgreSQL 演練身分映射、RLS、交易回滾與匿名讀取草案。真實跨產品身分、Drive 與公開原圖仍待驗收，拆分基礎未就緒。
+
 ## 2026-12-05｜NEXUS｜生活規格依功能重整
 
 原八份生活原文、工程紀錄、畫面與補充契約完整固定於 [整理前生活文件](https://github.com/changmonica02/ORDO-DOCS/blob/d0302b562a45ba8100bbf11be001155c243330fc/NEXUS/規格/生活.md)，保留其原始來源及 Blob SHA。新版依今日、共用操作、行事曆、任務、財務、健康、清單、整合及驗收分類，不另建文件。最新四入口、共同分攤自訂金額、方案內穩定識別、生活自訂圖示退場、健康四入口及簡化生理紀錄優先於舊方案；重量訓練逐組紀錄依後續明確要求保留。全站標題與浮動標籤移入產品共用規格。舊總覽日期選取、財務同頁週期管理與舊健康六入口為歷史，不重新採用。
