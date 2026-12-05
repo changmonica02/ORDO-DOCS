@@ -126,15 +126,17 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 | Ready for Split | 否 |
 | Ready for Production | 否 |
 
-### 2026-12-05 本輪實作與驗收紀錄
+### 2026-12-05｜編輯器資料介面與角色卡區塊移植
 
 | 範圍 | 結果 |
 | --- | --- |
-| 產品功能 | 最新提交含完整作品子樹複製：新 ID、內部引用重映射、部分失敗清理；測試與 CI 通過。沒有真實 Drive 複製驗收。 |
-| GitHub／Vercel | Vercel 專案未連結 GitHub；以既有提交來源重部署，固定 Preview 別名已核對。未切換 Production，未改變部署保護。 |
-| 環境變數 | Picker 金鑰設定後已重部署；Preview 的公開 Supabase key、Picker key 與 Drive 測試入口均已由建置載入證據確認。 |
-| 帳號、資料庫、分享 | 尚無中央 UUID 承接、跨專案 JWT 信任、FICTIO 遠端 schema、安全發布流程或匿名公開角色卡驗收；沒有執行遠端 migration。 |
-| 人工接續 | NEXUS 遠端唯讀查核已取得本階段資料庫及公開 Auth 設定證據，可切回 ORDO-FICTIO 接續實作與隔離驗證。個別測試使用者 UUID 對照、Auth 管理端工作階段設定與實際撤權仍待查證。 |
+| 產品分支 | Draft PR #2 的 `feature/fictio-v1-product` head 為 [`815c56f`](https://github.com/changmonica02/ORDO-FICTIO/commit/815c56fa9bddd6edae9f36712ec2aac9e5e50957)。沿用既有分支與 PR，未建立新分支或 PR。 |
+| 共用資料介面 | 新增 FICTIO 創作資料介面，將作品版本、素材讀取／管理與分享操作從應用程式呼叫分開；已將現有工作區呼叫改接該介面，供後續元件共用。介面目前仍由 Google Drive adapter 實作。 |
+| 角色卡移植 | 移植 NEXUS 區塊資料格式、穩定識別碼、舊欄位惰性轉換、區塊搬移／排序、組件尺寸驗證，以及包含文字、分數、評分、偏向、統計、關係、色票、相冊、連結與音樂等類型的閱讀渲染。舊角色標題、正文與欄位保留，轉換不改寫來源資料。外部連結限絕對 HTTP／HTTPS 網址。 |
+| 測試與 CI | [GitHub Actions #68](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47541012340) 的建置及 30 項測試通過；曾發現並修正尺寸驗證語法與 URL 驗證測試問題，最終執行結果通過。 |
+| Preview | 固定 Preview `ordo-fictio-test.vercel.app` 指向 READY 部署 [`dpl_UiDEj8S8U5xQ97XtjcS95Trsnnom`](https://ordo-fictio-test.vercel.app)，來源標記為 `815c56f`；首頁與主程式 HTTP 200。Vercel 尚未連結私有 GitHub 儲存庫，故以核對後的分支檔案部署。Production 未變更。 |
+| 尚待完成 | 本次未移植 `CharacterBlockWorkspace` 的完整編輯／閱讀／版面三模式互動、元件編輯器、拖曳排序與尺寸調整、公式、表格、範本套用與儲存；世界觀、地圖、小說及創作資源庫的既有元件移植仍待接續。角色卡目前的編輯表單尚未改接新區塊格式，閱讀渲染移植不等同完整編輯器完成。 |
+| 其他基礎驗收 | 中央 UUID、跨產品 JWT 信任、FICTIO 遠端 schema、真實 Drive 雙帳號／雙裝置、公開角色卡及匿名圖片讀取仍未完成；本輪未執行遠端 Migration。Ready for Split／Production 仍未達成。 |
 
 ### 前序接續基準
 - POC PR #1 的獨有規格及工程資料尚待完整性核對；不得刪除仍需驗證的 POC 文件與程式。
