@@ -60,10 +60,10 @@
 - **Preview 部署**：沿用 Vercel 專案 `ordo-fictio-poc`，已將固定網址 [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_7R8riDHoEBje7tv8AECRwvm1upsf`，建置來源為既有產品提交 `45782db` 的重部署。回讀確認固定別名正確、首頁 HTTP 200、應用程式載入 `FICTIO_DRIVE_PREVIEW`。Preview-only 的 `FICTIO_SUPABASE_PUBLISHABLE_KEY`、`FICTIO_PICKER_KEY` 及 `FICTIO_DRIVE_PREVIEW=1` 已設定；未動 Production。Vercel 專案沒有連結 GitHub 儲存庫，因此沿用已核對提交來源重部署；自動部署整合仍未建立。
 - **中央帳號**：FICTIO 現行 `product/account.mjs` 直接使用 FICTIO Supabase Auth，沒有承接 NEXUS 中央 UUID。FICTIO Google provider 不可取代中央帳號整合。ORDO/NEXUS 的既有 UUID、Google provider、管理員權限、JWT 簽章／信任設定與工作階段關係尚未能以遠端 Supabase 查證；本輪查詢 NEXUS 專案 `ekwljqtenrmrijlmscnv` 遭拒。不得以 email 合併帳號或重新註冊替代。Drive OAuth 應與帳號登入分開授權。
 - **FICTIO 資料庫**：專案 `nfhhrrszncltxiuwyxty` 狀態 ACTIVE_HEALTHY；`public` 為 0 張資料表、0 筆 migration、0 個 Edge Functions，未套用任何 migration。現存 `supabase/drafts/public_character_cards.sql` 的 `owner_id` 參照本專案 `auth.users`，尚未解決中央 UUID／跨專案 JWT 信任，且缺少安全發布寫入流程；不得直接套用。待修正或確認 schema、RLS、撤權與刪除生命週期，完成隔離資料庫驗證、執行順序、資料保護與回滾演練後，再提出遠端 migration 執行授權。
-- **Google OAuth 與 Drive**：2026-12-05 使用者在外部 Chrome 的固定 Preview，以既有 Google 測試帳號完成真實 Drive OAuth 授權。FICTIO 顯示 Drive 已連結及帳號名稱，未出現 `origin_mismatch`。人工 OAuth 初步驗收通過，證據範圍限該外部 Chrome 工作階段。沿用既有 Google Cloud 設定。Picker 選圖及取消、Drive 讀寫及重新授權仍待驗收。
+- **Google OAuth 與 Drive**：2026-12-05 使用者在外部 Chrome 的固定 Preview，以既有 Google 測試帳號完成真實 Drive OAuth 授權。FICTIO 顯示 Drive 已連結及帳號名稱，未出現 `origin_mismatch`。人工 OAuth 初步驗收通過，證據範圍限該外部 Chrome 工作階段。沿用既有 Google Cloud 設定。Picker 取消及 Drive 重新授權仍待獨立驗收。
 - **公開角色卡**：公開資料模型、匿名唯讀與圖片存取、更新及撤權尚未建立／驗收；尚無真實含圖片角色卡的匿名瀏覽及撤權證據，也未驗證私人素材隔離。
 - **NEXUS 唯讀依賴稽核**：只檢閱 `main` 的靜態程式與已讀 migration，基準 `0b946681`；確認 Supabase Auth session、Google OAuth、`delete_own_account` RPC、以 `auth.users` 綁定的 owner/RLS、共用 `StorageAdapter`、workspace/study `SyncEngine`、pages/attachments/binaries，以及 `is_dictionary_admin()` 等共用依賴；小說沿用 pages；creation template 表與 `creation_template_*` RPC 為創作專屬候選。未修改 NEXUS。因 NEXUS Supabase 權限遭拒，遠端 provider、資料表/RLS、使用者／管理員資料無法查證；完整路由與 OAuth／部署依賴盤點及隔離拆分、回滾演練尚未完成。不得刪除 NEXUS 創作功能、正式帳號、非創作資料、共用資源或 Drive 原始素材。
-- **真實端對端驗收**：外部 Chrome 的 Drive OAuth 初步通過。Picker、角色卡／世界觀／小說／資源庫、複製、素材生命週期、跨工作階段衝突／草稿保護、失敗重試及公開角色卡仍待真實服務驗收。
+- **真實端對端驗收**：使用者於外部 Chrome 固定 Preview 及既有 Google 測試帳號回報七項通過：Picker 選圖、角色卡儲存、重新整理後資料保留、素材上傳、重新開啟後資料讀取、作品複製及垃圾桶還原。待驗收項目包括 Picker 取消、世界觀／小說／資源庫、複製引用與失敗清理、素材替換及連動、跨工作階段衝突／草稿保護、失敗重試與公開角色卡。
 
 | 項目 | 判定 |
 | --- | --- |
@@ -80,7 +80,7 @@
 | GitHub／Vercel | Vercel 專案未連結 GitHub；以既有提交來源重部署，固定 Preview 別名已核對。未切換 Production，未改變部署保護。 |
 | 環境變數 | Picker 金鑰設定後已重部署；Preview 的公開 Supabase key、Picker key 與 Drive 測試入口均已由建置載入證據確認。 |
 | 帳號、資料庫、分享 | 尚無中央 UUID 承接、跨專案 JWT 信任、FICTIO 遠端 schema、安全發布流程或匿名公開角色卡驗收；沒有執行遠端 migration。 |
-| 人工接續 | 沿用外部 Chrome 固定 Preview，以素材管理的「用 Google Picker 授權既有圖片」測試取消及選圖，再用測試作品與圖片驗證寫入、重新整理與重開後讀回、複製、素材及垃圾桶。中央 Auth 與拆分回滾仍需既有 NEXUS Supabase 專案的唯讀查證。 |
+| 人工接續 | 後續 Drive 人工驗收集中使用同一外部 Chrome 固定 Preview。Supabase 重新查詢僅列出 ORDO-FICTIO 組織與專案；以 NEXUS 專案 ID 直接讀取專案、資料表、Migration 均遭拒。需讓既有連線取得 NEXUS 專案唯讀存取，以查證中央 Auth 及拆分依賴。 |
 
 ### 前序接續基準
 - POC PR #1 的獨有規格及工程資料尚待完整性核對；不得刪除仍需驗證的 POC 文件與程式。
