@@ -625,3 +625,10 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 
 ---
 
+## 2026-12-05｜FICTIO 編輯器資料介面與角色卡區塊移植
+
+在既有 FICTIO Draft PR #2 分支完成共用創作資料存取介面，將現有應用程式的版本儲存、素材讀取與管理、發布呼叫改由資料介面轉接 Google Drive adapter。移植 NEXUS 角色卡區塊資料核心，加入舊欄位惰性轉換、穩定識別碼、區塊排序／搬移與尺寸驗證；角色卡閱讀器可呈現多種既有元件類型，外部連結限制為 HTTP／HTTPS。來源資料不因閱讀轉換而寫回。
+
+產品提交：[`815c56f`](https://github.com/changmonica02/ORDO-FICTIO/commit/815c56fa9bddd6edae9f36712ec2aac9e5e50957)。GitHub Actions #68 建置與 30 項測試通過。固定 Preview `ordo-fictio-test.vercel.app` 已重新部署並回讀 HTTP 200；未切換 Production。
+
+本次未完成完整角色卡三模式與元件編輯介面，也未移植世界觀、地圖、小說及創作資源庫的完整編輯器元件。中央帳號與真實 Drive／公開分享驗收及拆分準備仍待完成；詳細接續狀態見 [handoff交接](./（必看）操作規範與流程/handoff交接.md)。
