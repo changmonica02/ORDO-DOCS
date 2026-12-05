@@ -13,10 +13,6 @@
 - [簡報.md](%E8%A6%8F%E6%A0%BC/%E7%B0%A1%E5%A0%B1.md)
 - [製譜.md](%E8%A6%8F%E6%A0%BC/%E8%A3%BD%E8%AD%9C.md)
 
-### 驗收
-
-- [生活發布/acceptance.md](%E9%A9%97%E6%94%B6/%E7%94%9F%E6%B4%BB%E7%99%BC%E5%B8%83/acceptance.md)
-- [生活發布/freeze.md](%E9%A9%97%E6%94%B6/%E7%94%9F%E6%B4%BB%E7%99%BC%E5%B8%83/freeze.md)
 
 ## 共用文件
 
