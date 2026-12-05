@@ -54,6 +54,12 @@
 
 ## FICTIO
 
+### 2026-12-05｜中斷後復核
+
+FICTIO 產品分支與固定 Preview 已核對為 [9f4da56](https://github.com/changmonica02/ORDO-FICTIO/commit/9f4da56efdc2697305a522cf5e5af9fa82a7d052)。[CI #51](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47536957324) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app) 部署為 `dpl_9Ebr2ESdpywnd68kVxs9DYsTnBv1`。作品編輯頁從 Picker 加入或替換圖片時，外部來源會複製到作品資料夾，直接位於該資料夾的圖片沿用原檔。Drive 圖片隔離測試五項通過，含副本及同資料夾重用。真實 Drive 帳號發布、讀取與撤權仍待驗收，先前七項驗收沿用。
+
+角色卡來源入口為 NEXUS 的 `CharacterProfileView` 與 `CharacterBlockWorkspace`，小說入口為 `NovelReaderView`。仍待接通 FICTIO 資料層、處理子資料夾與移出後的引用，並驗證資料夾權限繼承。既有逐檔紀錄繼續保留。
+
 ### 2026-12-05｜最新素材歸屬決策與工作模式中斷接續
 
 - 正式需求已更新至 [Google Drive](../FICTIO/規格/Google%20Drive.md)、[角色卡](../FICTIO/規格/角色卡.md) 與 [產品規格](../FICTIO/規格/產品規格.md)。素材依 Drive 實際資料夾歸屬，每個角色／世界觀獨立綁定；禁止跨作品原檔引用，外部選圖改為匯入獨立檔案。FICTIO 分享狀態與使用者自行設定的 Drive 共用獨立，公開頁只展示角色卡內容；沿用原規格的角色專屬資料夾唯讀分享及僅撤銷 FICTIO 自建權限。

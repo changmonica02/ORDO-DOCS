@@ -5,6 +5,10 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-05｜FICTIO 作品圖片匯入與 Preview 復核
+
+FICTIO 產品分支與固定 Preview 已核對為 [9f4da56](https://github.com/changmonica02/ORDO-FICTIO/commit/9f4da56efdc2697305a522cf5e5af9fa82a7d052)。[CI #51](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47536957324) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app) 部署為 `dpl_9Ebr2ESdpywnd68kVxs9DYsTnBv1`。作品編輯頁從 Picker 加入或替換圖片時，外部來源會複製到作品資料夾，直接位於該資料夾的圖片沿用原檔。Drive 圖片隔離測試五項通過，含副本及同資料夾重用。真實 Drive 帳號發布、讀取與撤權仍待驗收，先前七項驗收沿用。
+
 ## 2026-12-05｜FICTIO｜素材歸屬與分享責任收斂
 
 使用者確認以 Google Drive 實際資料夾作為素材歸屬依據，作品使用專屬素材資料夾，不跨作品共用原始圖片；外部圖片匯入為獨立檔案。Drive 自行共用與 FICTIO 角色卡私人／公開狀態各自獨立，公開頁依角色卡閱讀內容展示，不額外展示其他 Drive 檔案。沿用既定角色資料夾唯讀分享及保護使用者既有權限的要求。此次更新正式規格及集中交接，未實作或驗收新規則。
