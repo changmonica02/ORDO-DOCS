@@ -1,6 +1,6 @@
 # handoff 交接 — ORDO 共用工程
 
-更新：2026-12-05（台灣時間）。本文件僅記錄接續基準、交付範圍、剩餘工作、驗收證據及限制。產品要求以各產品正式規格為準；過往決策與成果見 [HISTORY](../HISTORY.md)。舊交接全文可由 [整理前固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/c358b84ff26a95b5a151ed78e551bf598cff4ce4/HANDOFF.md) 查閱，不另建立副本。接續前重新核對遠端分支、PR 與實際環境；本次文件整理未操作產品程式、資料庫或部署。
+更新：2026-12-05（台灣時間）。本文件僅記錄接續基準、交付範圍、剩餘工作、驗收證據及限制。產品要求以各產品正式規格為準；過往決策與成果見 [HISTORY](../HISTORY.md)。舊交接全文可由 [整理前固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/c358b84ff26a95b5a151ed78e551bf598cff4ce4/HANDOFF.md) 查閱，不另建立副本。接續前重新核對遠端分支、PR 與實際環境。
 
 ## 操作前必讀
 
@@ -58,7 +58,18 @@
 
 ## FICTIO
 
-### 接續基準
+### 2026-12-05 實作及驗收
+
+| 範圍 | 本輪結果 |
+| --- | --- |
+| 分支及交付 | 沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 的 `feature/fictio-v1-product`。新增[工作區與私人模板](https://github.com/changmonica02/ORDO-FICTIO/commit/6d79f3865be911f151344aa79b1031a10d343119)、[背景同步與錯誤處理](https://github.com/changmonica02/ORDO-FICTIO/commit/9e5c5c699a864f1464d1caa4f0b86747ba9603dd)、[編輯器開啟修正](https://github.com/changmonica02/ORDO-FICTIO/commit/56101f033f86f0ba6a5de0bfd1651ffd3d8b67f8)。[最新 Actions](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47471910497) 成功。[產品 Preview](https://ordo-fictio-9se3dv0c7-lalala16.vercel.app/) READY；既有 Vercel 專案無法直接從私有 GitHub 來源建置，已以上述提交的來源檔建置，僅覆寫該次部署的 Drive 預覽開關。 |
+| 工作區及儲存 | 已交付響應式導覽、首頁最近作品、類型清單搜尋及排序、私人角色卡模板結構保存與建卡、獨立垃圾桶入口。背景重新讀取保留編輯時看見的版本，避免遠端修改被靜默覆蓋；已補連線、容量、授權與限流錯誤提示。以實際部署檔及模擬 Drive 執行 Chromium 390px／1440px 測試，通過導覽、衝突、模板去除私人內容、建卡、刪除／還原及水平溢出檢查。現有地圖生成測試通過。作品完整複製、世界觀與地圖融合、範本多分類、原始素材與作品垃圾桶連動仍待處理。 |
+| ORDO、Google 與公開分享 | FICTIO Supabase 確認 ACTIVE_HEALTHY、0 張 public 表、遷移清單為空；NEXUS 連線先取得 59 筆遷移，連線可見組織切至 FICTIO 後，NEXUS catalog 查詢遭拒。隔離 PostgreSQL 驗證既有公開資料 SQL 草案的匿名讀取、更新、撤權、禁止直接讀寫；圖片欄位使用虛擬參照，未套用遠端。跨專案 Auth 方案仍需隔離驗證既有 UUID、Google subject、RLS／RPC、管理員與獨立工作階段；Preview Google OAuth 來源、測試帳號、Picker、Drive 真實持續綁定、跨裝置及公開原圖尚未驗收。PR #1 的使用者 Drive／Picker 實測留作歷史證據。 |
+| NEXUS 唯讀盤點及演練 | 確認 `main` 與 [Vercel 正式部署](https://nexus-7ufl6h984-lalala16.vercel.app/) 對應 `0b946681f2916e0d471463fe42fd14e7c986538b`，目前未知適用且獲授權的寫入分支。保留 NexusApp／WorkspacePane 共用殼層、工作區儲存與同步、附件及字典管理員機制。角色／小說／創作模板專屬介面與型別按依賴移交；世界地圖儲存重構，原 `worldMapRepository` 同時使用 workspace owner、附件與二進位同步；創作模板五張表及 `creation_template_*` RPC 候選退場，保留共用 `is_dictionary_admin`。隔離 PostgreSQL 用合成資料驗證 UUID、Google subject、管理員、非創作資料及 RLS，回滾恢復創作表與資料並移除臨時映射；POC 身分快照比較 7 項通過。尚無真實隔離 NEXUS 專案的完整 catalog、資料／部署／OAuth 移轉與回復演練。正式 NEXUS 無變更。 |
+
+**判定**　Ready for Development：是。拆分基礎就緒／Ready for Split／Ready for Production：否。下一輪優先在有授權的隔離專案確認中央身分及權限方案，驗證產品 Preview 的 Google OAuth 與 Picker，再完成真實雙裝置、公開原圖、撤權及非創作資料回歸。分支及 PR 沿用原設定。
+
+### 前序接續基準
 - POC PR #1 的獨有規格及工程資料尚待完整性核對；不得刪除仍需驗證的 POC 文件與程式。
 - [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)；產品分支 feature/fictio-v1-product，[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，產品功能基準 65b358c48101b4fded97f77d7b60602c776840b3；文件清理後 head 917b8e5136692a7ff5937513151de94494c133eb。
 - [Draft POC PR #1](https://github.com/changmonica02/ORDO-FICTIO/pull/1)，head 43f95f97688271afa8a68ee376f479798aeda4a4；使用者 Google Drive 與 Picker 實測已記錄於該分支。兩筆 PR 均未合併。
@@ -74,7 +85,7 @@
 | 素材 | 上傳、多選、拖曳、搜尋、原圖讀取、改名、移動及復原入口 | 外部新增及授權、資料夾管理、引用保護、FICTIO 自訂垃圾桶與項目連動；目前刪除項目僅標記狀態，只有 FICTIO 建立的圖片可移動或送入垃圾桶 |
 | 帳號與分享 | 帳號介接、匿名公開入口草案 | 中央帳號正式綁定、既有 Google 身分與權限、完整公開角色卡與圖片、撤權及匿名隔離 |
 
-### 下一輪目標｜ORDO × FICTIO 獨立產品基礎框架與 NEXUS 拆分準備
+### 階段目標｜ORDO × FICTIO 獨立產品基礎框架與 NEXUS 拆分準備
 
 直接接續 `feature/fictio-v1-product` 與 Draft PR #2，不新建分支或 PR，不另建驗證台。PR #1 僅作既有技術成果參考，必要且已核對的能力整合進正式產品。本輪目標為「拆分基礎就緒」（足以開始移交創作程式），並非 Ready for Split 或 Ready for Production；後兩者仍須依正式拆分規格完成既有創作功能移交、獨立驗收與回滾演練。
 
