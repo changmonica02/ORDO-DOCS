@@ -9,6 +9,12 @@
 
 在既有 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 交付響應式導覽、清單搜尋與排序、私人角色卡模板、獨立垃圾桶入口，以及背景同步的編輯版本保護。最新[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/56101f033f86f0ba6a5de0bfd1651ffd3d8b67f8)通過 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47471910497)，瀏覽器以模擬 Drive 驗證工作區流程；隔離 PostgreSQL 演練身分映射、RLS、交易回滾與匿名讀取草案。真實跨產品身分、Drive 與公開原圖仍待驗收，拆分基礎未就緒。
 
+
+
+## 2026-12-05｜FICTIO｜完整作品複製與驗收狀態更新
+
+沿用 Draft PR #2，在 `feature/fictio-v1-product` 新增完整作品子樹複製：副本使用新 ID、保留內容、重映射副本內引用，並在 Drive 寫入部分失敗時清理已建立版本。最新提交 [45782db](https://github.com/changmonica02/ORDO-FICTIO/commit/45782db3842f496c4a336c0c7b0f77d1619c8d24) 的 push 與 PR Actions 均通過（run [47476818795](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476818795)、[47476822830](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476822830)）。真實 OAuth 仍被 Preview 的授權視窗錯誤阻擋；FICTIO Supabase 尚無 public 資料表或遷移，Vercel 無環境變數，最新 Preview 尚未部署。NEXUS 維持唯讀；完整依賴盤點與隔離拆分／回滾演練未完成。拆分基礎就緒、Ready for Split、Ready for Production 均否。詳見當前 [handoff](%EF%BC%88%E5%BF%85%E7%9C%8B%EF%BC%89%E6%93%8D%E4%BD%9C%E8%A6%8F%E7%AF%84%E8%88%87%E6%B5%81%E7%A8%8B/handoff%E4%BA%A4%E6%8E%A5.md)。
+
 ## 2026-12-05｜NEXUS｜生活規格依功能重整
 
 原八份生活原文、工程紀錄、畫面與補充契約完整固定於 [整理前生活文件](https://github.com/changmonica02/ORDO-DOCS/blob/d0302b562a45ba8100bbf11be001155c243330fc/NEXUS/規格/生活.md)，保留其原始來源及 Blob SHA。新版依今日、共用操作、行事曆、任務、財務、健康、清單、整合及驗收分類，不另建文件。最新四入口、共同分攤自訂金額、方案內穩定識別、生活自訂圖示退場、健康四入口及簡化生理紀錄優先於舊方案；重量訓練逐組紀錄依後續明確要求保留。全站標題與浮動標籤移入產品共用規格。舊總覽日期選取、財務同頁週期管理與舊健康六入口為歷史，不重新採用。
