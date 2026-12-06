@@ -54,21 +54,20 @@
 
 ## FICTIO
 
-### 2026-12-06｜欄位資料分離、小說封面與創作編輯器接續
+### 2026-12-06｜角色資料、地圖與小說功能接續
 
-產品分支 `feature/fictio-v1-product` 的 Draft PR #2 仍為開啟中的 Draft，head 為 [`a1e1fe7`](https://github.com/changmonica02/ORDO-FICTIO/commit/a1e1fe7fee5421b39895372b5e55bb3bfff4f9b4)。沿用既有分支與 PR，未建立新分支；Production 未變更，未執行遠端 Migration。
+產品分支 `feature/fictio-v1-product` 與 Draft PR #2 沿用既有成果，最新 head 為 [`1d16a73`](https://github.com/changmonica02/ORDO-FICTIO/commit/1d16a73e5b1894ab9d0aa421b7e34757585fbdc8)。PR 保持開啟 Draft，未新建分支。Production 未變更，未執行遠端 Migration。
 
 | 範圍 | 最新狀態 |
 | --- | --- |
-| 共用編輯器 | 角色卡與世界觀沿用共用區塊／元件引擎及 dataAccess adapter；保留舊正文、舊欄位的惰性整理。世界觀地圖區塊可引用同一地圖專案。角色版面支援觸控排序、拖曳尺寸、分頁與響應式排列。 |
-| 欄位資料格式 V2 | 一般欄位元件改存穩定欄位 ID 參照；欄位定義（名稱／型別）存於 `fieldDefinitions`，角色實際值存於 `fieldValues`。使用模式改值，版面模式改欄位名稱。公式以穩定欄位 ID 讀取分離值；模板快照清空欄位值，建立角色時重建欄位 ID 並重接公式。此輪完成一般欄位元件的第一段拆分；統計／雷達／自訂表格等具值元件及完整表格欄列定義仍待轉換與驗收，不能視為整體欄位／值分離已完成。 |
-| 角色卡雷達圖 | 閱讀器以 SVG 繪製實際能力值、網格、軸線與標籤，並提供可讀數值與圖形輔助標籤。 |
-| 小說封面與總覽 | Drive 新增「小說素材」根目錄及依作品穩定 ID 建立的小說資料夾；支援素材移入垃圾桶及還原。可上傳 PNG、JPEG、WebP 封面（上限 3 MB），總覽顯示封面、簡介、章節數及正文總字數。 |
-| 角色素材 | 依作品資料夾管理衣櫃／插圖／雜圖，衣櫃可瀏覽套裝、匯入 Picker 圖片及重新命名；角色照片與相冊經共用素材介面讀取。模板不攜帶私人素材 ID 或套裝選擇。 |
-| CI | [Push #130](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47610751198) 與 [PR #131](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47610755412) 均通過；建置與測試步驟成功。 |
-| 固定 Preview | [固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_BVdwyZb99YnzetrqRR9w5X54M9GE`，metadata 來源提交 `a1e1fe7fee5421b39895372b5e55bb3bfff4f9b4`。固定主機回讀為同一部署，首頁及 `/app.mjs` HTTP 200。Vercel Git 來源部署仍回報 repository not found；此部署以核對過的 86 個提交檔案建立，後續須修復 Git 連結與自動部署。 |
+| 角色卡資料格式 | 一般欄位、統計／雷達、自訂表格及其他具值元件的定義與角色實際值已分離；使用穩定 ID、型別／單位、自訂表格欄列結構及數值加總。公式採安全白名單語法，能跨元件／分頁引用，並處理循環與無效參照。私人模板會清除角色值並重建識別碼。此批次完成資料層移植，不等於所有角色編輯器功能已完成。 |
+| 世界地圖 | 已交付 Worker 預覽快取、預覽與完整生成分流、陸地比例、六種樣式、海陸／地形／河湖顯示偏好、快照匯入／匯出、球面高度編輯工具，以及月份氣候（溫度／降水／Köppen）、等高線與板塊邊界圖層。正式規格的球體／網格、標註及人文政治等完整功能仍待實作及驗收。 |
+| 小說 | 正文工具列提供安全解析的標題／粗體／斜體；章節選取更新網址歷史，支援瀏覽器上一頁與深連結。完整列表管理及真實 Drive 工作流程尚未驗收。 |
+| GitHub Actions | Push run [47616283896](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47616283896) 與 PR run [47616288227](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47616288227) 均成功；建置與測試通過。本機定向測試 27 項通過，`node --check` 通過。 |
+| 固定 Preview | [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 已指向 READY 部署 `dpl_8ERjv29oimtwkxCy1LPqxpm23Ky2`，metadata 來源提交 `1d16a73`。首頁、主程式與 Worker 回應 HTTP 200；瀏覽器首頁可開啟。地圖等創作路由要求連結 Google Drive，本輪沒有授予 Google OAuth 權限，因此不列為真實帳號端對端驗收。Vercel Git 來源部署仍回報 repository not found，目前使用核對提交檔案直接部署；需修復 Git 連結以恢復自動部署。 |
+| Supabase／創作資源庫 | 已確認遠端目前有 Drive 連結與公開角色卡相關資料表，沒有創作資源庫 schema。沒有執行遠端 Migration。創作資源庫投稿、版本、管理資料介接仍待實作；遠端 Migration 必須依操作規範先完成 schema、RLS、回復驗證並取得明確授權。 |
 
-仍待完成：所有元件的欄位定義／值分離、公式與自訂表格完整語義、既有角色元件全面移植與驗收、完整世界地圖工具與檢視、小說列表管理、創作資源庫投稿與管理。真實 Google Drive 雙裝置、匿名公開圖片、跨產品帳號及權限流程尚未實測；依使用者指示，這些人工驗收不阻擋可自主執行的工程。Ready for Split 與 Ready for Production 均未達成。
+仍待完成：完整角色卡編輯功能與既有元件能力驗收、正式規格中的完整世界地圖、小說列表管理、創作資源庫投稿／版本／管理、真實 Google Drive 雙裝置／匿名公開圖片及跨產品帳號驗收。Ready for Split 與 Ready for Production 均未達成。登入、OAuth 授權與需使用者帳號的人工驗收不阻擋其餘可自主工程。
 
 ### 2026-12-05｜中斷後復核
 
