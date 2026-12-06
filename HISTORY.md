@@ -2,9 +2,9 @@
 
 ## 2026-12-06｜FICTIO｜角色資料、地圖與小說功能接續
 
-沿用 Draft PR #2 的 `feature/fictio-v1-product` 分支，產品 head 推進至 [`574027e`](https://github.com/changmonica02/ORDO-FICTIO/commit/574027eae155bc4dd3102e138200d567dd8e9e0e)。角色卡資料層已完成一般欄位及其他具值元件的定義／實際值分離，補上穩定識別、數值欄位與單位、自訂表格欄列及安全公式處理。世界地圖新增預覽／生成流程、地圖顯示偏好、快照匯入匯出、球面高度編輯、月份氣候、等高線、板塊邊界及可保存的平移／縮放視角。小說正文加入安全標題、粗體、斜體工具列及章節瀏覽歷史。
+沿用 Draft PR #2 的 `feature/fictio-v1-product` 分支，產品 head 推進至 [`6dc3ee3`](https://github.com/changmonica02/ORDO-FICTIO/commit/6dc3ee3a9733e2441d4ba7b1aa0fd731a7ec406d)。角色卡資料層已完成一般欄位及其他具值元件的定義／實際值分離，補上穩定識別、數值欄位與單位、自訂表格欄列及安全公式處理。世界地圖新增預覽／生成流程、地圖顯示偏好、快照匯入匯出、球面高度編輯、月份氣候、等高線、板塊邊界、可保存的平移／縮放視角及完整溫度、降雨、Köppen 氣候圖例。小說正文加入安全標題、粗體、斜體工具列及章節瀏覽歷史。
 
-GitHub Actions push 與 PR runs [47617322033](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47617322033)、[47617327092](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47617327092) 均通過；本機正式建置成功，29 項測試通過。固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_9AWyFqmt8EsVgkG2bmGcqXrFzukw`，來源提交 `574027e`。Vercel Git 來源仍未連結，採核對提交檔案直接部署。創作路由需連結 Google Drive，未在本次瀏覽器檢查中授權。Supabase 尚無創作資源庫 schema，未執行遠端 Migration；Production 未變更。完整地圖、小說管理、資源庫與真實帳號端對端驗收仍待完成，Ready for Split／Ready for Production 未達成。
+GitHub Actions push 與 PR runs [47618136835](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47618136835)、[47618142045](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47618142045) 均通過；本機正式建置成功，30 項測試通過。固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_CaALmyoxyjYXPHVh52VjGNhTdd9L`，來源提交 `6dc3ee3`；首頁、主程式與樣式 HTTP 200。Vercel Git 來源仍未連結，採核對提交檔案直接部署。創作路由需連結 Google Drive，未在本次瀏覽器檢查中授權。Supabase 尚無創作資源庫 schema，未執行遠端 Migration；Production 未變更。完整地圖、小說管理、資源庫與真實帳號端對端驗收仍待完成，Ready for Split／Ready for Production 未達成。
 
 ## 2026-12-06｜FICTIO｜角色素材相冊與模板隱私
 
