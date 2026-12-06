@@ -54,6 +54,30 @@
 
 ## FICTIO
 
+### 2026-12-06｜資源庫遠端遷移、角色模板與公開閱讀
+
+沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新提交 [f4097ad](https://github.com/changmonica02/ORDO-FICTIO/commit/f4097adc83402d6a134c9fec0c9d11d3f5a84d8f)。前一輪 `88dcdad` 的 Push #168 與 PR #169 均已通過。[Push #172](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47647996515) 與 [PR #173](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47648001419) 查核時執行中。[固定 Preview](https://ordo-fictio-test.vercel.app/) 已回讀對應此提交的 READY 部署 `dpl_68u9iLKP47VdryLP9eqymtnBwpd1`，首頁與資源庫端點均回應 HTTP 200。Preview 以指定提交檔案部署，正式環境未切換。
+
+依本輪授權，資源庫 Migration 已套用至獨立 Supabase 專案 ORDO-FICTIO `nfhhrrszncltxiuwyxty`，遠端登錄 `20261206120509 fictio_resource_library`。分支內 Migration 與 rollback 檔案名稱已對齊，內容沿用經驗證的 SQL。套用前重跑隔離驗證及回滾重套，確認六張表及目標函式皆尚未存在。套用後六張表均啟用 RLS，匿名與已登入角色無直接讀表權，管理 RPC 限服務端角色，資源清單 RPC 只回傳公開目錄。既有角色卡、Drive 綁定及分享鎖筆數維持 0／0／1。遠端交易測過初次發布、草稿隔離、發布新版、重複下載計數、下架與交易回滾，無測試資料殘留。未修改 NEXUS、ORDO 中央帳號或其他產品資料。
+
+- 資源草稿可用相同的通用版面編輯器編輯分頁、區塊、元件、公式與欄位，支援延遲自動儲存、修訂號競爭檢查、重試及同分頁草稿保留。結構編輯與舊有發布、捨棄操作分開。
+- 從有發布來源的私人模板建立角色卡時記錄穩定識別、來源版本與基準。可手動套用同來源新版本，保留角色值及自訂名稱、尺寸和移動。已移除或型別不相容的元件移入可編輯的「保留內容」區塊，舊作品可由版本紀錄還原。既有未記錄來源對應的角色卡保持原資料。
+- 修正角色卡共同閱讀器載入既有元件時缺少素材資料。公開快照包含分頁、元件、可見值及用到的圖片，排除未引用素材和私人模板基準。發布前逐檔核對角色專屬資料夾的祖先階層。
+- 地圖提供河流清單、定位、名稱與備註，透過既有地圖 Worker 驗證後寫入，同時保留可重開的地圖版本。
+
+本機正式建置與 80 項測試通過。匿名瀏覽器確認公開創作資源可載入且目前沒有投稿。此瀏覽器沒有 ORDO 登入及 Drive 授權。FICTIO 遠端沒有可用的公開角色卡、Drive 綁定或資源庫管理員資料。資料庫顧問提示已啟用 RLS 而未開放直接查表，以及兩個公開唯讀 SECURITY DEFINER RPC 的刻意公開設計。
+
+| 規格範圍 | 已驗證或已實作 | 差距與待驗收 |
+| --- | --- | --- |
+| 產品工作區、小說 | 角色卡、世界觀、小說與模板分開入口，小說總覽與章節流程已有前輪模擬證據。 | 使用真實帳號對所有路由、章節同步、刪除／還原及裝置返回完成驗收。 |
+| 角色卡及模板 | 既有通用元件、三種模式、公式、表格及本輪有來源的模板更新。 | 原 NEXUS 元件細節與扳手編輯流程尚未完整對照、DnD／CoC 與既有奇幻現代版型及欄位綁定仍待補齊；舊角色卡缺來源對應時無法套用新版。 |
+| 創作資源庫 | 遠端 schema 與匿名目錄可用。可建立、編輯草稿並自動儲存，資料層已驗證版本隔離。 | 實際登入投稿、跨裝置衝突、下載重試與管理員作業待驗收；檢舉者歷程、完整結構預覽仍有缺口。 |
+| 世界觀與地圖 | 可使用既有地圖 Worker 生成及重算環境，查閱、定位與編輯河流名稱備註。 | 球體／網格模式、獨立海岸工具、河流新增與向量批次儲存、人文圖層與實機觸控待完成；高解析區域與附屬空間依規格的待確認範圍處理。 |
+| Drive 和匿名分享 | 公開閱讀使用同一個角色元件渲染，已驗證異作品圖片在變更權限前遭拒。 | 現行仍以逐檔權限管理，待改為角色資料夾權限繼承與精確撤銷；完整衣櫃匿名展示、真實含圖發布／撤權、跨裝置衝突與備份復原待驗收。 |
+| ORDO、NEXUS、部署 | 已核對 FICTIO 資料庫目標，Preview 對應產品提交。 | 須以指定測試帳號核對同一 ORDO UUID、跨產品登入／獨立登出與撤銷、非創作回歸、隔離拆分回滾及 Vercel Git 自動部署。 |
+
+Ready for Split 與 Ready for Production 尚未達成。真實 Drive、匿名含圖與中央帳號驗收需在 Preview 提供已登入且已授權的測試工作階段。正式切換及跨產品結構修改依各輪授權處理。
+
 ### 2026-12-06｜中斷續作、資源庫及創作流程
 
 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 保持 Draft，分支 `feature/fictio-v1-product` 目前為 [88dcdad](https://github.com/changmonica02/ORDO-FICTIO/commit/88dcdad3d9391faef70df18834b1b023fc68965e)。上一輪 [a2abdc2](https://github.com/changmonica02/ORDO-FICTIO/commit/a2abdc28927ed60bda8a34dd9f5c2451a38376b5) 已提交與部署，[Push #158](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47632412736)、[PR #159](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47632419062) 均成功。查核時 PR 與交接文字仍指向 `6dc3ee3`，本節為接續基準。

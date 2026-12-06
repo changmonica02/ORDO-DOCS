@@ -1,5 +1,9 @@
 # ORDO — 共用歷史與決策紀錄
 
+## 2026-12-06｜FICTIO｜資源庫遷移與角色模板更新
+
+[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [f4097ad](https://github.com/changmonica02/ORDO-FICTIO/commit/f4097adc83402d6a134c9fec0c9d11d3f5a84d8f)。FICTIO 專屬資料庫完成 `20261206120509 fictio_resource_library`，Preview 資源庫由 HTTP 503 恢復至 200。交付資源草稿版面編輯及自動儲存、角色卡手動更新原模板、公開完整角色版面與圖片資料夾歸屬檢查，以及地圖河流名稱、備註與定位。80 項本機測試通過。真實帳號驗收與拆分狀態見共用工程交接。
+
 ## 2026-12-06｜FICTIO｜中斷續作、資源庫及創作流程
 
 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [88dcdad](https://github.com/changmonica02/ORDO-FICTIO/commit/88dcdad3d9391faef70df18834b1b023fc68965e)。補上小說手機目錄與章節導航、世界地圖生態／洋流／環境重算、公開資源固定連結與檢舉管理，並修正 Drive 工作區與垃圾桶操作。本機 73 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 部署 READY，首頁 HTTP 200；資源庫 Migration 以隔離測試及回滾重套驗證，尚未套用至遠端。詳見共用工程交接。
