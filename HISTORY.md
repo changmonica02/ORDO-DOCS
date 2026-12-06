@@ -7,11 +7,11 @@
 
 ## 2026-12-05｜FICTIO｜創作編輯器與素材結構續作
 
-在 Draft PR #2 分支接續三批整合：`bc21b9a` 將世界觀資料接入角色卡共用區塊工作區並保留舊來源；`9722cb3` 新增可編排地圖區塊，多個區塊透過同一地圖專案 ID 顯示；`e90b275` 加回 300ms 觸控長按拖曳、直接拖曳元件寬高及響應式三欄排列。編輯器沿用共用資料存取介面，地圖不形成第二套作品資料儲存。另由 `1451e93`／`166d0fc` 建立並測試角色素材資料夾下的「衣櫃／插圖／雜圖」，以穩定資料夾 ID 重用既有分類。
+Draft PR #2 分支持續完成世界觀共用區塊編輯器、可編排並共用單一地圖專案的地圖區塊，以及角色版面觸控長按移動、直接拖曳尺寸與響應式三欄配置。角色 Drive 專屬資料夾會按穩定 ID 建立「衣櫃／插圖／雜圖」。最新提交 [`34389bd`](https://github.com/changmonica02/ORDO-FICTIO/commit/34389bdb82d57bea8a6f56844b93d55babe68842) 新增衣櫃套裝瀏覽、套裝切換、圖片預覽及將 Picker 圖片匯入指定套裝；選取的套裝資料夾 ID 隨角色資料儲存，私人模板不攜帶此狀態。編輯器仍透過共用資料存取介面讀寫。
 
-最終產品 head 為 [`166d0fc`](https://github.com/changmonica02/ORDO-FICTIO/commit/166d0fcc373c7582d32fcf59d2f12fb72671737c)。[Actions #95](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47576747274) 建置與 44 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_CBzBDsvoWnqLDd9ZgXzaRoaWWrgJ`，來源為 `166d0fc`，首頁與主程式 HTTP 200。Production 未變更，未執行遠端 Migration。
+[Actions #97](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47591081946) 的建置與 45 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_BKANLTXy3vFjnajZ2TQs5yRBLRPY`，來源 `34389bd`；首頁與主程式 HTTP 200。Production 未變更，未執行遠端 Migration。
 
-尚待完成角色照片與套裝圖片互動、欄位定義／值資料模型全面拆分、正式世界地圖工具及創作資源庫；真實 Drive、雙裝置、公開匿名圖片與跨產品帳號驗收尚未執行。Ready for Split 與 Ready for Production 未達成。
+角色基本資料照片、欄位定義／值資料模型全面拆分、完整世界地圖工具與視圖、創作資源庫投稿／版本／管理、真實 Drive／雙裝置／匿名公開及跨產品帳號驗收仍待完成。Ready for Split 與 Ready for Production 未達成。
 
 
 ## 2026-12-05｜FICTIO 作品圖片匯入與 Preview 復核

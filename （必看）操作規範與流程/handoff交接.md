@@ -130,16 +130,16 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 
 | 範圍 | 實際結果與驗收 |
 | --- | --- |
-| 產品分支 | Draft PR #2 的 `feature/fictio-v1-product` head 為 [`166d0fc`](https://github.com/changmonica02/ORDO-FICTIO/commit/166d0fcc373c7582d32fcf59d2f12fb72671737c)。沿用既有分支及 PR，未合併。 |
+| 產品分支 | Draft PR #2 的 `feature/fictio-v1-product` head 為 [`34389bd`](https://github.com/changmonica02/ORDO-FICTIO/commit/34389bdb82d57bea8a6f56844b93d55babe68842)。沿用既有分支及 PR，未合併。 |
 | 共用資料介面 | 結構化創作版本、素材讀寫與分享仍由 domain-facing data access adapter 呼叫，Google Drive 為目前來源；角色、世界觀及地圖編輯器不各自直接串接 Drive。 |
-| 角色卡元件 | 保留使用／閱讀／版面三模式、原有通用元件、穩定欄位 ID、安全公式及自訂統計表；調整為響應式網格，標準元件可同列最多三個，窄畫面自動堆疊。版面設計增加 300ms 觸控長按的區塊／元件拖曳，以及右下角直接拖曳調整寬高；原有鍵盤移動控制仍可用。 |
-| 世界觀與地圖 | 舊正文與欄位惰性轉為共用區塊資料並保留舊來源。世界觀可使用相同三模式編輯器；地圖成為可編排的大型區塊，多區塊可指向同一個世界地圖專案 ID，讀者直接在世界觀內檢視，編輯時可開啟既有地圖工作區。資料仍透過共用版本介面保存。 |
+| 角色卡元件 | 保留使用／閱讀／版面三模式、原有通用元件、穩定欄位 ID、安全公式及自訂統計表；改為響應式網格，標準元件可同列最多三個，窄畫面自動堆疊。版面設計支援 300ms 觸控長按的區塊／元件拖曳，以及直接拖曳調整寬高；鍵盤移動控制仍可用。 |
+| 衣櫃 | 可讀取角色 Drive 資料夾中的「衣櫃」及套裝子資料夾，切換套裝、瀏覽套裝圖片、預覽原圖，並將 Picker 選取圖片複製至指定套裝。選取套裝以資料夾 ID 保存，模板不攜帶私人選擇；分類子資料夾以穩定 appProperties ID 建立並重用。尚未提供 FICTIO 內重新命名套裝操作，Drive 直接更名後重開衣櫃會讀取新名稱。 |
+| 世界觀與地圖 | 舊正文與欄位惰性轉為共用區塊資料並保留舊來源。世界觀可用相同三模式編輯器；地圖為可編排的大型區塊，多區塊可指向同一世界地圖專案 ID，讀者直接在世界觀內檢視，編輯時開啟既有地圖工作區。資料透過共用版本介面保存。 |
 | 小說 | 保留單篇正文顯式轉章節、來源標記防重複搬入、章節增刪排序與閱讀偏好；獨立概述、閱讀目錄與字數統計已接線。 |
-| Drive 素材 | 角色專屬資料夾在建立或開啟時，依穩定 appProperties ID 建立並重用「衣櫃／插圖／雜圖」子資料夾；不覆寫使用者更名，不重複建立。世界觀沿用獨立素材根目錄。 |
-| 測試與 CI | [Actions #95](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47576747274) 的建置與 44 項測試通過，涵蓋角色地圖區塊、公式／範本、小說章節、分類素材資料夾建立與重用。 |
-| Preview | 固定網址 [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 已指向 READY 部署 `dpl_CBzBDsvoWnqLDd9ZgXzaRoaWWrgJ`，Vercel 回讀來源為 `166d0fc`；首頁及 `/app.mjs` HTTP 200。未變更 Production，也未執行遠端 Migration。 |
-| 尚待完成 | 角色基本資料照片選取及衣櫃套裝／圖片切換尚未接上 FICTIO 介面；元件欄位定義與實際資料值尚未全面拆分。世界地圖仍缺正式規格中的完整生成器、工具、圖層及 3D／展開檢視。創作資源庫投稿、版本、改編與管理流程尚待實作。 |
-| 驗收限制與判定 | 本輪未用真實 Google Drive 帳號、雙裝置、匿名公開圖片或跨產品帳號進行端對端驗收；這些驗收不阻擋其他工程。拆分演練及公開資料流程仍未完成。Ready for Development：是；拆分基礎就緒、Ready for Split、Ready for Production：否。 |
+| 測試與 CI | [Actions #97](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47591081946) 建置與 45 項測試通過，涵蓋衣櫃資料夾 ID 儲存、模板隔離及既有編輯器、公式、地圖區塊與小說測試。 |
+| Preview | 固定網址 [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 已指向 READY 部署 `dpl_BKANLTXy3vFjnajZ2TQs5yRBLRPY`，Vercel 回讀來源為 `34389bd`；首頁與 `/app.mjs` HTTP 200。未變更 Production，也未執行遠端 Migration。 |
+| 尚待完成 | 角色基本資料照片選取、欄位定義與實際資料值全面拆分、正式世界地圖工具／圖層及 3D／展開檢視、創作資源庫投稿／版本／改編／管理流程仍待完成。 |
+| 驗收限制與判定 | 本輪未以真實 Google Drive 帳號、雙裝置、匿名公開圖片或跨產品帳號進行端對端驗收；這些驗收不阻擋其他工程。拆分演練與完整公開資料流程未完成。Ready for Development：是；拆分基礎就緒、Ready for Split、Ready for Production：否。 |
 
 ### 前序接續基準
 - POC PR #1 的獨有規格及工程資料尚待完整性核對；不得刪除仍需驗證的 POC 文件與程式。
