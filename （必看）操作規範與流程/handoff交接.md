@@ -52,7 +52,19 @@
 
 <a id="fictio"></a>
 
+
 ## FICTIO
+
+### 2026-12-07｜NEXUS 原有地圖工具與非創作回歸
+
+沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。最新提交 [e03ca1d](https://github.com/changmonica02/ORDO-FICTIO/commit/e03ca1dd71f9c3d902ac7393957cfa30b42ce216)，前一批為 `fb9f249`。[Push #180](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47679670743) 與 [PR #181](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47679676474) 通過。固定 [Preview](https://ordo-fictio-test.vercel.app/) 指向此提交的 READY 部署 `dpl_r7zWQ8egARKkcd2u7BShL7mkivJj`。
+
+- 直接接線 NEXUS 人文地理引擎，支援國家、省份、文化及道路建立、筆刷、擦除、命名、顏色、復原／重做，保護受國界變更影響的省份。移植河流控制點直接拖曳、經緯度套用高度筆刷、原有高度色帶、政治與文化顯示及全螢幕檢視。接通投稿者的歷史版本結構預覽。
+- FICTIO 本機建置與 92 項測試通過；模擬 Chromium 通過建立國家、重新命名、儲存、重開及全螢幕進出。NEXUS 原庫 `0b94668` 的 118 項非創作回歸通過，涵蓋筆記、帳號與同步、字典、學習、生活財務、健康與清單。NEXUS 隔離回滾從原 Migration 加入學習及生活資料，已提交隔離拆分並從封存備份還原；保留雙帳號、學習字卡、生活行程及筆記／生活共用附件，還原後資料與 RLS 核對通過。
+- 固定 Preview 帳號頁已確認尚未登入 ORDO、也尚未連結 Drive。真實雙裝置同步、匿名含圖分享／撤權與跨產品登出真人驗收受阻。NEXUS 的 `NexusApp.tsx`、`AccountButton.tsx`、`AccountSettingsRow.tsx` 三處仍使用預設全域登出，必須改為產品內登出並在隔離環境驗收。NEXUS 仍只有 main；本輪 Supabase 連接器只可見 ORDO-FICTIO，完整 NEXUS schema 與正式同等隔離環境尚無可用來源。
+- 原有功能仍缺地圖獨立的國界／地名／地質疊圖與全螢幕觸控平移、使用者套用角色模板新版前的差異預覽、一般訪客的創作資源完整結構預覽。正式規格另有人文宗教、城鎮／地標、條目正文與地圖雙向連結、檢舉者歷程，以及依本輪要求暫停的球體與二十面體投影。地圖直接海岸頂點與湖泊工具仍依正式規格的待確認／後續範圍。
+
+**Ready for Split 尚未達成。** 搬移與回滾證據限隔離樣本，正式拆分、正式部署及遠端 Migration 本輪未執行。
 
 ### 2026-12-06｜NEXUS 原有能力移交、Drive 及拆分演練
 
