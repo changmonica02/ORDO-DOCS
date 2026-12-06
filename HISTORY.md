@@ -1,5 +1,9 @@
 # ORDO — 共用歷史與決策紀錄
 
+## 2026-12-06｜FICTIO｜中斷續作、資源庫及創作流程
+
+[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [88dcdad](https://github.com/changmonica02/ORDO-FICTIO/commit/88dcdad3d9391faef70df18834b1b023fc68965e)。補上小說手機目錄與章節導航、世界地圖生態／洋流／環境重算、公開資源固定連結與檢舉管理，並修正 Drive 工作區與垃圾桶操作。本機 73 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 部署 READY，首頁 HTTP 200；資源庫 Migration 以隔離測試及回滾重套驗證，尚未套用至遠端。詳見共用工程交接。
+
 ## 2026-12-06｜FICTIO｜角色資料、地圖與小說功能接續
 
 沿用 Draft PR #2 的 `feature/fictio-v1-product` 分支，產品 head 推進至 [`6dc3ee3`](https://github.com/changmonica02/ORDO-FICTIO/commit/6dc3ee3a9733e2441d4ba7b1aa0fd731a7ec406d)。角色卡資料層已完成一般欄位及其他具值元件的定義／實際值分離，補上穩定識別、數值欄位與單位、自訂表格欄列及安全公式處理。世界地圖新增預覽／生成流程、地圖顯示偏好、快照匯入匯出、球面高度編輯、月份氣候、等高線、板塊邊界、可保存的平移／縮放視角及完整溫度、降雨、Köppen 氣候圖例。小說正文加入安全標題、粗體、斜體工具列及章節瀏覽歷史。

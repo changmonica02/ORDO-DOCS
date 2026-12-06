@@ -54,6 +54,22 @@
 
 ## FICTIO
 
+### 2026-12-06｜中斷續作、資源庫及創作流程
+
+[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 保持 Draft，分支 `feature/fictio-v1-product` 目前為 [88dcdad](https://github.com/changmonica02/ORDO-FICTIO/commit/88dcdad3d9391faef70df18834b1b023fc68965e)。上一輪 [a2abdc2](https://github.com/changmonica02/ORDO-FICTIO/commit/a2abdc28927ed60bda8a34dd9f5c2451a38376b5) 已提交與部署，[Push #158](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47632412736)、[PR #159](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47632419062) 均成功。查核時 PR 與交接文字仍指向 `6dc3ee3`，本節為接續基準。
+
+| 範圍 | 成果與驗收 |
+| --- | --- |
+| 小說 | 小說從清單進入總覽，章首與章尾提供上一章、選章、下一章。手機採覆蓋式目錄，返回先到總覽再到清單。複製時重對章節排序與搬入來源 ID。修正楷體與深色閱讀文字。 |
+| 地圖 | 世界地圖在工作區與世界觀區塊呈現生態、洋流及換日線兩側岸線，河道線寬隨月份流量顯示。編輯器可手動重新計算自然環境。 |
+| 模板與資源庫 | 私人模板與公開資源庫各有入口。公開投稿有固定連結、分頁、改編來源、檢舉與官方標記。作者可從歷史發布內容建立草稿及變更未來改編授權。補上改編保留、草稿修訂衝突、管理員分流與 SQL 回滾順序檢查。 |
+| Drive | 修正工作區首次連結與重整讀取、作品素材移入垃圾桶及還原所呼叫的共用資料存取方法。 |
+| 測試 | 本機建置及 73 項測試通過。390px Chromium 以模擬資料完成 Drive 連線、小說總覽與章節導覽、裝置返回、垃圾桶還原與匿名資源固定連結。以實際地圖 Worker 生成生態及洋流，重新計算後高度檢查碼與河流 ID 保持一致。隔離 PostgreSQL 已驗證匿名與作者／管理員隔離、下架、草稿衝突、來源刪除後改編保留及回滾重套。 前一個應用程式提交 `a6be89b` 的 [Push #166](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47644769980)、[PR #167](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47644774020) 成功。[88dcdad](https://github.com/changmonica02/ORDO-FICTIO/commit/88dcdad3d9391faef70df18834b1b023fc68965e) 的 [Push #168](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47644947818)、[PR #169](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47644952188) 在本輪查核時執行中。 |
+| 固定 Preview | [固定 Preview](https://ordo-fictio-test.vercel.app/) 已回讀至 READY 部署 `dpl_4NFA2wnPUNVkniZcTKmmnRH9VnbD`，來源 [88dcdad](https://github.com/changmonica02/ORDO-FICTIO/commit/88dcdad3d9391faef70df18834b1b023fc68965e)，首頁 HTTP 200。以指定提交來源檔部署，Git 自動部署仍待修復。 |
+| Supabase | 已確認 FICTIO 遠端 Migration 清單只有 `20261205060934 public_character_cards`。資源庫 `20261206140000` 尚未套用，Preview 資源庫 HTTP 503。套用須另行取得授權，並確認管理員資料及真實投稿驗收。Production 未切換。 |
+
+待完成的工程包含角色卡舊元件與模板套用新版時的角色資料合併、資源庫草稿結構編輯與自動儲存、地圖球體／展開、獨立海岸及河流向量批次工具、人文圖層。尚待真實 Drive 雙裝置、匿名公開圖片與撤權、中央帳號跨產品及登出隔離驗收。Ready for Split 與 Ready for Production 尚未達成。
+
 ### 2026-12-06｜角色資料、地圖與小說功能接續
 
 產品分支 `feature/fictio-v1-product` 與 Draft PR #2 沿用既有成果，最新 head 為 [`6dc3ee3`](https://github.com/changmonica02/ORDO-FICTIO/commit/6dc3ee3a9733e2441d4ba7b1aa0fd731a7ec406d)。PR 保持開啟 Draft，未新建分支。Production 未變更，未執行遠端 Migration。
