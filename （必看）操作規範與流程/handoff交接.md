@@ -54,19 +54,20 @@
 
 ## FICTIO
 
-### 2026-12-06｜創作編輯器、共用資料介面與素材移植接續
+### 2026-12-06｜小說封面、角色雷達圖與共用素材介面續作
 
-產品分支 feature/fictio-v1-product 的 Draft PR #2 目前為開啟狀態，head [be8a1d0](https://github.com/changmonica02/ORDO-FICTIO/commit/be8a1d0cae8825f309156c46ff99fbaab59c48ec)。本輪沿用既有分支與 PR，沒有改動 Production 或執行遠端 Migration。
+產品分支 `feature/fictio-v1-product` 的 Draft PR #2 仍為開啟中的 Draft，head 為 [`8c8ebfc`](https://github.com/changmonica02/ORDO-FICTIO/commit/8c8ebfcc7c432b0f2e4f92c8c3284daeaa8da4aa)。沿用既有分支與 PR，未建立新分支；Production 未變更，未執行遠端 Migration。
 
 | 範圍 | 最新狀態 |
 | --- | --- |
-| 角色與世界觀編輯器 | 共用區塊與元件引擎已接通；保留既有正文及欄位的惰性轉換。世界觀可加入多個地圖區塊，並引用同一地圖專案；角色版面支援觸控長按排序、拖曳尺寸、分頁與響應式排列。 |
-| 角色素材 | 作品資料夾按穩定 ID 建立「衣櫃／插圖／雜圖」。衣櫃可列套裝、瀏覽圖片、匯入 Picker 圖片、重新命名套裝；角色基本照片及相冊可引用角色素材，預覽走共用素材存取介面。模板快照會清除套裝選取狀態及私人圖片 ID。 |
-| 共用介面 | 編輯器與 Drive 素材流程使用共用 dataAccess adapter；新增套裝更名前重新查核資料夾型別、垃圾桶狀態及父資料夾。 |
-| CI | [Push #108](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604780200) 與 [PR #109](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604784313) 均通過，建置及 48 項測試成功。 |
-| 固定 Preview | [Preview](https://ordo-fictio-test.vercel.app/) 為 READY 部署 dpl_2dfKRnkUrxXRCKvLwmLAsceP3ZyT，來源 be8a1d0；alias 已回讀對應，首頁與 app.mjs 均回傳 HTTP 200。 |
+| 角色與世界觀編輯器 | 沿用既有共用區塊與元件引擎、共用 dataAccess adapter、角色觸控排序／調整尺寸／分頁，以及世界觀多地圖區塊；保留既有正文與欄位的惰性轉換。 |
+| 角色卡能力雷達圖 | 閱讀器以 SVG 繪製實際能力值雷達圖，包含網格、軸線、標籤與數值多邊形；提供可讀文字值及圖形輔助標籤。既有統計條仍保留各自呈現。 |
+| 小說封面與總覽 | Drive 新增「小說素材」根目錄及按小說穩定 ID 建立的作品資料夾，支援作品素材移入垃圾桶及還原。小說編輯器可選擇／上傳 PNG、JPEG、WebP 封面（上限 3 MB）；閱讀總覽顯示封面、簡介、章節數與正文總字數。 |
+| 角色素材 | 沿用作品資料夾下衣櫃、插圖、雜圖與穩定 ID；角色相片及相冊透過共用素材介面讀取。模板快照不帶套裝選取狀態或私人圖片 ID。 |
+| CI | [Push #118](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47609539831) 與 [PR #119](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47609543347) 均通過；建置及 `npm test` 步驟成功。 |
+| 固定 Preview | [固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_DjQDf5iY1p65PczGmkRgE1J2wZD2`，部署 metadata 記錄來源提交 `8c8ebfcc7c432b0f2e4f92c8c3284daeaa8da4aa`。已指派固定 alias；以固定主機名稱回讀為同一 READY 部署，首頁與 `/app.mjs` 均 HTTP 200。Git 來源部署仍回報 repository not found；此 Preview 以該提交核對過的 86 個檔案建立，須後續修復 Vercel Git 連結並恢復自動部署。 |
 
-仍待完成：角色欄位定義與資料值完整分離、公式及自訂表格完整語義、既有角色元件能力全面移植與驗收、完整星球地圖操作／視圖、小說作品總覽及封面流程、創作資源庫投稿與管理。真實 Google Drive 雙裝置、匿名公開圖片、跨產品帳號與權限流程尚未實測；依使用者指示，這些人工驗收不阻擋可自主執行的工程。Ready for Split 與 Ready for Production 均未達成。
+仍待完成：角色欄位定義與實際資料值完整分離、公式與自訂表格完整語義、既有角色元件能力全面移植、完整世界地圖工具與檢視、小說列表管理、創作資源庫投稿與管理。真實 Google Drive 雙裝置、匿名公開圖片、跨產品帳號及權限流程尚未實測；依使用者指示，這些人工驗收不阻擋可自主執行的工程。Ready for Split 與 Ready for Production 均未達成。
 
 ### 2026-12-05｜中斷後復核
 
