@@ -5,6 +5,13 @@
 > 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
 > 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
 
+## 2026-12-06｜FICTIO｜角色素材相冊與模板隱私
+
+角色卡相冊已能以角色 Drive 素材 ID 引用圖片，閱讀及使用畫面透過共用素材預覽 adapter 載入；私人模板快照會清除相冊圖片 ID，避免把私人素材引用帶入新角色範本。角色照片預覽與衣櫃套裝重新命名也已接通，套裝更名前會重新驗證資料夾型別、垃圾桶狀態及所屬衣櫃。
+
+Draft PR #2 最新 head [be8a1d0](https://github.com/changmonica02/ORDO-FICTIO/commit/be8a1d0cae8825f309156c46ff99fbaab59c48ec)。Push [Actions #108](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604780200) 與 PR [Actions #109](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604784313) 均通過，48 項測試成功。固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 dpl_2dfKRnkUrxXRCKvLwmLAsceP3ZyT，已核對 alias、首頁與應用程式 HTTP 200。Production 未變更，未執行遠端 Migration。
+
+欄位定義／資料值分離、全套既有元件移植、完整地圖工具、小說封面總覽、創作資源庫管理及真實帳號端對端驗收仍待完成；Ready for Split／Ready for Production 尚未達成。
 ## 2026-12-05｜FICTIO｜創作編輯器與素材結構續作
 
 Draft PR #2 分支持續完成世界觀共用區塊編輯器、可編排並共用單一地圖專案的地圖區塊，以及角色版面觸控長按移動、直接拖曳尺寸與響應式三欄配置。角色 Drive 專屬資料夾會按穩定 ID 建立「衣櫃／插圖／雜圖」。最新提交 [`34389bd`](https://github.com/changmonica02/ORDO-FICTIO/commit/34389bdb82d57bea8a6f56844b93d55babe68842) 新增衣櫃套裝瀏覽、套裝切換、圖片預覽及將 Picker 圖片匯入指定套裝；選取的套裝資料夾 ID 隨角色資料儲存，私人模板不攜帶此狀態。編輯器仍透過共用資料存取介面讀寫。

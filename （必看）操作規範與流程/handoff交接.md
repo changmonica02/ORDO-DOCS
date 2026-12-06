@@ -54,6 +54,20 @@
 
 ## FICTIO
 
+### 2026-12-06｜創作編輯器、共用資料介面與素材移植接續
+
+產品分支 feature/fictio-v1-product 的 Draft PR #2 目前為開啟狀態，head [be8a1d0](https://github.com/changmonica02/ORDO-FICTIO/commit/be8a1d0cae8825f309156c46ff99fbaab59c48ec)。本輪沿用既有分支與 PR，沒有改動 Production 或執行遠端 Migration。
+
+| 範圍 | 最新狀態 |
+| --- | --- |
+| 角色與世界觀編輯器 | 共用區塊與元件引擎已接通；保留既有正文及欄位的惰性轉換。世界觀可加入多個地圖區塊，並引用同一地圖專案；角色版面支援觸控長按排序、拖曳尺寸、分頁與響應式排列。 |
+| 角色素材 | 作品資料夾按穩定 ID 建立「衣櫃／插圖／雜圖」。衣櫃可列套裝、瀏覽圖片、匯入 Picker 圖片、重新命名套裝；角色基本照片及相冊可引用角色素材，預覽走共用素材存取介面。模板快照會清除套裝選取狀態及私人圖片 ID。 |
+| 共用介面 | 編輯器與 Drive 素材流程使用共用 dataAccess adapter；新增套裝更名前重新查核資料夾型別、垃圾桶狀態及父資料夾。 |
+| CI | [Push #108](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604780200) 與 [PR #109](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604784313) 均通過，建置及 48 項測試成功。 |
+| 固定 Preview | [Preview](https://ordo-fictio-test.vercel.app/) 為 READY 部署 dpl_2dfKRnkUrxXRCKvLwmLAsceP3ZyT，來源 be8a1d0；alias 已回讀對應，首頁與 app.mjs 均回傳 HTTP 200。 |
+
+仍待完成：角色欄位定義與資料值完整分離、公式及自訂表格完整語義、既有角色元件能力全面移植與驗收、完整星球地圖操作／視圖、小說作品總覽及封面流程、創作資源庫投稿與管理。真實 Google Drive 雙裝置、匿名公開圖片、跨產品帳號與權限流程尚未實測；依使用者指示，這些人工驗收不阻擋可自主執行的工程。Ready for Split 與 Ready for Production 均未達成。
+
 ### 2026-12-05｜中斷後復核
 
 FICTIO 產品分支與固定 Preview 已核對為 [9f4da56](https://github.com/changmonica02/ORDO-FICTIO/commit/9f4da56efdc2697305a522cf5e5af9fa82a7d052)。[CI #51](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47536957324) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app) 部署為 `dpl_9Ebr2ESdpywnd68kVxs9DYsTnBv1`。作品編輯頁從 Picker 加入或替換圖片時，外部來源會複製到作品資料夾，直接位於該資料夾的圖片沿用原檔。Drive 圖片隔離測試五項通過，含副本及同資料夾重用。真實 Drive 帳號發布、讀取與撤權仍待驗收，先前七項驗收沿用。
