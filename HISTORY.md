@@ -2,14 +2,9 @@
 
 ## 2026-12-06｜FICTIO｜角色資料、地圖與小說功能接續
 
-沿用 Draft PR #2 的 `feature/fictio-v1-product` 分支，產品 head 推進至 [`1d16a73`](https://github.com/changmonica02/ORDO-FICTIO/commit/1d16a73e5b1894ab9d0aa421b7e34757585fbdc8)。角色卡資料層已完成一般欄位及其他具值元件的定義／實際值分離，補上穩定識別、數值欄位與單位、自訂表格欄列及安全公式處理。世界地圖加入預覽／生成流程、地圖顯示偏好、快照匯入匯出、球面高度編輯、月份氣候、等高線及板塊邊界圖層。小說正文加入安全標題、粗體、斜體工具列及章節瀏覽歷史。
+沿用 Draft PR #2 的 `feature/fictio-v1-product` 分支，產品 head 推進至 [`574027e`](https://github.com/changmonica02/ORDO-FICTIO/commit/574027eae155bc4dd3102e138200d567dd8e9e0e)。角色卡資料層已完成一般欄位及其他具值元件的定義／實際值分離，補上穩定識別、數值欄位與單位、自訂表格欄列及安全公式處理。世界地圖新增預覽／生成流程、地圖顯示偏好、快照匯入匯出、球面高度編輯、月份氣候、等高線、板塊邊界及可保存的平移／縮放視角。小說正文加入安全標題、粗體、斜體工具列及章節瀏覽歷史。
 
-GitHub Actions push 與 PR runs [47616283896](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47616283896)、[47616288227](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47616288227) 均通過；本機定向測試 27 項通過。固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_8ERjv29oimtwkxCy1LPqxpm23Ky2`；首頁、主程式與 Worker HTTP 200。創作路由仍需 Google Drive OAuth，未在本次瀏覽器檢查中授權。Supabase 尚無創作資源庫 schema，未執行遠端 Migration；Production 未變更。完整地圖、小說管理、創作資源庫及真實帳號端對端驗收仍待完成，Ready for Split／Ready for Production 未達成。
-
-所有產品的歷史集中於本文件，依日期由新到舊、按產品標示。2026-12-01 以前原有歷史主要源自 NEXUS（包含日後移交 FICTIO 的創作功能）；新增跨產品紀錄另標示產品。日期採台灣時間；沒有可靠日期的舊紀錄不推定日期。
-
-> 依日期由新到舊 上新下舊 新紀錄寫在文件開頭
-> 記錄當時的主要成果、決策及限制。現行功能與規格以各產品正式規格為準；當前工程及待驗收狀態見 [HANDOFF](（必看）操作規範與流程/handoff交接.md)。歷史設定不代表目前仍適用。
+GitHub Actions push 與 PR runs [47617322033](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47617322033)、[47617327092](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47617327092) 均通過；本機正式建置成功，29 項測試通過。固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_9AWyFqmt8EsVgkG2bmGcqXrFzukw`，來源提交 `574027e`。Vercel Git 來源仍未連結，採核對提交檔案直接部署。創作路由需連結 Google Drive，未在本次瀏覽器檢查中授權。Supabase 尚無創作資源庫 schema，未執行遠端 Migration；Production 未變更。完整地圖、小說管理、資源庫與真實帳號端對端驗收仍待完成，Ready for Split／Ready for Production 未達成。
 
 ## 2026-12-06｜FICTIO｜角色素材相冊與模板隱私
 
