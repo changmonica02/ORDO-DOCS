@@ -54,6 +54,17 @@
 
 ## FICTIO
 
+### 2026-12-06｜NEXUS 原有能力移交、Drive 及拆分演練
+
+最新產品提交 [03ab6b0](https://github.com/changmonica02/ORDO-FICTIO/commit/03ab6b0810af3ef030e385cb7cca216c4769ea7f)，前一批為 [036d998](https://github.com/changmonica02/ORDO-FICTIO/commit/036d998a7eb3f7c8defb27557ae63361ac5d266b)。沿用 feature/fictio-v1-product 與 Draft PR #2。90 項本機測試通過，[Push #176](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47651337157) 與 [PR #177](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47651340594) 通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 dpl_HTMfSUYma57ifYt6fdgC2Xe1Np7x。首頁和匿名資源目錄回應 HTTP 200，未登入的公開卡寫入端點回應 HTTP 401。
+
+- 沿用 NEXUS 空白、奇幻、現代、D&D 5e、CoC 7e 模板，以及高度與河道編輯邏輯。接上角色元件浮動編輯、區塊拖曳收合、部分共用欄位綁定、地形／河道草稿復原及批次儲存。模擬 Chromium 通過 D&D 5e、浮動元件重開、匿名衣櫃和小說導覽。實際地圖 Worker 以種子 42 生成 36,002 個地格，重開後河道批次修改仍存在。
+- 私人圖片按實際 Drive 父資料夾檢查歸屬。複製與備份還原建立獨立素材並重對封面、相冊、套裝和地圖引用。資源下載重試沿用請求識別與私人模板 ID，垃圾桶內已有副本時顯示還原入口。
+- 經明確確認後，公開卡針對已驗證的專屬素材資料夾建立知道連結者唯讀權限，並提供匿名套裝切換。模擬測試涵蓋撤權、既有外部共用保留和拒絕越界素材。沿用既有權限紀錄，遠端資料庫與 Production 本輪無變更。
+- NEXUS 以現有資料庫測試基礎和四份 Migration 演練。隔離資料庫已先備份，提交創作樣本拆分操作，再從封存檔建立還原資料庫。核對兩帳號、學習筆記、共用附件及二進位內容，還原後資料一致。NEXUS 目前只有 main，未找到既有拆分分支或 PR，實際 NEXUS 程式與遠端資料維持唯讀。
+
+**Ready for Split 尚未通過。** 接續優先直接移植 NEXUS 既有程式及必要接線。全新的球體／二十面體投影本輪暫停，未進產品分支。正式規格中的地圖視角與人文地理、資源完整結構預覽及檢舉者歷程等缺口仍待決。仍須真實 ORDO／Drive 測試帳號完成兩裝置同步、匿名含圖分享與撤權及 NEXUS 兩產品獨立登出。NEXUS 全域登出修正、與正式環境一致的隔離拆分還原及非創作回歸仍待授權或驗收。
+
 ### 2026-12-06｜資源庫遠端遷移、角色模板與公開閱讀
 
 沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新提交 [f4097ad](https://github.com/changmonica02/ORDO-FICTIO/commit/f4097adc83402d6a134c9fec0c9d11d3f5a84d8f)。前一輪 `88dcdad` 的 Push #168 與 PR #169 均已通過。[Push #172](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47647996515) 與 [PR #173](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47648001419) 查核時執行中。[固定 Preview](https://ordo-fictio-test.vercel.app/) 已回讀對應此提交的 READY 部署 `dpl_68u9iLKP47VdryLP9eqymtnBwpd1`，首頁與資源庫端點均回應 HTTP 200。Preview 以指定提交檔案部署，正式環境未切換。
