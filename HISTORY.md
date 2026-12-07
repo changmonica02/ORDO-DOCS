@@ -2,6 +2,10 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-08
+
+- **FICTIO｜共用圖片集與角色卡版面**：沿用 Draft PR #2，產品分支更新至 [`44f7dc4`](https://github.com/changmonica02/ORDO-FICTIO/commit/44f7dc437a852a05037f5390926fb0f4e36be6b9)。修正角色卡容器排列及邊框呈現，將公開圖片資料夾錯誤訊息更新為圖片集範圍說明。Actions Push [#338](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47865478582) 通過；固定 [Preview](https://ordo-fictio-test.vercel.app/) READY，`dpl_HFixrB37iSr7uKorRT6E3Rsom8tp` 對應最新提交，首頁 HTTP 200。Draft PR #2 未合併、Production 未切換。真人 Drive／Picker、跨作品分享與實體裝置驗收及效能前後量測仍未完成，接續項目見 [handoff](./（必看）操作規範與流程/handoff交接.md#fictio)。
+
 ## 2026-12-07
 
 - **FICTIO｜共用圖片集**：確認單一 Drive 圖片集、最小 OAuth 權限、跨作品引用、SHA-256 精確復原及獨立發布副本；取消私人實體素材垃圾桶與作品專屬資料夾，已更新正式規格；現有 FICTIO 內容確認為可遺棄測試資料，不要求舊格式遷移，正式資料保護不變。尚未實作及真實驗收。
