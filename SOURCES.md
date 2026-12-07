@@ -6,6 +6,10 @@
 
 [固定來源](https://github.com/changmonica02/Nexus/tree/5982df3de06c342b51ad65294a60a3e537ae5131)
 
+### 舊文件退場與正式驗證
+
+[退場前完整 Nexus 文件樹](https://github.com/changmonica02/Nexus/tree/0b946681f2916e0d471463fe42fd14e7c986538b/docs) 保存原 SPEC、ARCHITECTURE、HANDOFF、HISTORY、字典及地圖規格與 Life 發布資料包。原技術契約、遷移映射與歷史證據可由固定版本追溯。清理 [PR #245](https://github.com/changmonica02/Nexus/pull/245) 將原 Life 驗證 SQL 原樣移至測試 fixture，正式 Migration 不變。
+
 ### 附屬資產
 
 以下保留固定來源連結，未複製至本區；原文內相對路徑如指向這些資產，請由此索引或原始儲存庫開啟。

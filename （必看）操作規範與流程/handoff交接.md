@@ -61,6 +61,10 @@
 - 世界地圖創作能力接續移交 FICTIO，正式拆分前仍保護 NEXUS 現有資料與功能。
 - 小米手環與生活的連動規劃
 - 字卡的網路不穩時稍後上傳不影響作答
+- 字典與學習：核對 catalog 第一義項摘要及 Word 詞性、快速建立構詞舊文案、一般匯入容錯與 Exchange v2；Android Chrome／PWA、iPad Safari 的朗讀、組字、觸控、離線冷啟動、Session 與真實跨裝置驗收仍待核對（歷史人工驗收 #60、發音 #195）。舊差距先確認現況，不自動重做。
+- Life 與共用介面：核對歷史原支出關聯、跨期／提前／部分結算與撤銷、刪除後不重生、手機財務子頁、自訂欄位、標題、草稿及返回狀態；依現行規格逐項驗收，不恢復舊凍結。
+- 正式遷移保護：歷史 B2 十份字典 Migration 已由 ledger `20261115054149` 合併套用；單例及例句約束對應 `20261115091246`／`20261115073017`／`20261115073539`。部分本機版本與正式 ledger 不同，生活清單舊 SQL 亦有未登錄情形；先核對實際 schema、RPC、權限與備份，不盲目補跑。其他歷史映射及回復限制見 [原 ARCHITECTURE](https://github.com/changmonica02/Nexus/blob/0b946681f2916e0d471463fe42fd14e7c986538b/docs/ARCHITECTURE.md) 與 [Life 正式遷移紀錄](https://github.com/changmonica02/Nexus/blob/0b946681f2916e0d471463fe42fd14e7c986538b/docs/life-release/production-migration-20261129.md)。
+- 文件退場：[PR #245](https://github.com/changmonica02/Nexus/pull/245)，提交 `e942cac`，移除舊規格及發布資料包，13 份驗證 SQL 原樣移至測試 fixture；待 CI 與合併授權，未改正式環境。
 
 <a id="fictio"></a>
 
