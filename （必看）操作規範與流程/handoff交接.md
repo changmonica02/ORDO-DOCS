@@ -71,9 +71,17 @@
 
 ## FICTIO
 
-### 接續基準與授權
+### 角色卡分頁與編輯介面接續
 
-2026-12-07（台灣時間）。產品從 `0d6c1a7` 更新至 [`83e9236`](https://github.com/changmonica02/ORDO-FICTIO/commit/83e923655c9e94d81d9d01130f509752c036e247)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。本輪正式規格基準為 `46f11e6`，唯讀參考 NEXUS `316c2e3`。沿用 [固定 Preview](https://ordo-fictio-test.vercel.app/) 與既有 Preview 專案，已回讀 READY 部署 `dpl_DPCnH8fKuQUcZVp8eMPCkBjwNFBY`。正式部署、合併及拆分須另行授權。
+產品提交 [`611135c`](https://github.com/changmonica02/ORDO-FICTIO/commit/611135c6d1f04c11d9387de31c0512562acb0849) 接續 `83e9236`。本輪採用 ORDO-DOCS `effd9a9`。[固定 Preview](https://ordo-fictio-test.vercel.app/) 回讀 READY 部署 `dpl_AUH6TQLR4V6RPcbJN1sWXqKkkofi`。CI [Push #206](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47788143027) 與 [PR #207](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47788151861) 通過。
+- 空白卡只顯示單一普通頁，衣櫃可新增一次，既有插圖及雜圖移作普通圖片頁。移除頁面只隱藏顯示，私人資料保留配置、素材引用及套裝。重新顯示可復原原配置。公開快照排除隱藏頁內容及僅在其中使用的素材。檔案與資料夾照既有素材操作規格處理。
+- 更新分頁切換與管理、空白狀態、角色卡建立與模板預覽、封面設定、分段式模式切換及同步狀態。封面可指定作品內圖片。恢復 Drive 時平行執行唯讀身分與原綁定驗證，作品載入仍在兩項通過後開始。
+- 型別、建置與 110 項測試通過。以模擬 Drive 於 Chromium 1366×850、1180×820、820×1180、390×844 操作分頁移除、儲存、重開、重新顯示與空白卡建立，核對原始素材及資料夾無寫入。真實 ORDO 與 Drive 重整時間及實體觸控仍待量測。
+- 下一階段仍須完成表格直接編輯、圖層拖曳與放置提示、容器寬度／標題、圖片裁切與呈現、角色卡總覽視覺整理，以及既有交接中的真實帳號與作品驗收。既有衣櫃量測及限制保留於下方。
+
+### 前輪基準與授權
+
+2026-12-07（台灣時間）。產品從 `0d6c1a7` 更新至 [`83e9236`](https://github.com/changmonica02/ORDO-FICTIO/commit/83e923655c9e94d81d9d01130f509752c036e247)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。本輪正式規格基準為 `46f11e6`，唯讀參考 NEXUS `316c2e3`。前輪 [固定 Preview](https://ordo-fictio-test.vercel.app/) 曾指向 READY 部署 `dpl_DPCnH8fKuQUcZVp8eMPCkBjwNFBY`。正式部署、合併及拆分須另行授權。
 
 ### 本輪交付
 
