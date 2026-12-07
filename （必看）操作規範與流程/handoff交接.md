@@ -73,7 +73,7 @@
 
 ### 接續基準與授權（2026-12-08，台灣時間）
 
-- 產品儲存庫 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`，沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。最新產品提交 [5e20512](https://github.com/changmonica02/ORDO-FICTIO/commit/5e205121f9c2bae329f60521f02e5429f1d41265)，前序提交 `a688cbb`；文件基準 `c0e767e`，最近交接更新 `010f877`。PR 仍開啟且為 Draft，未合併。不切換正式環境。
+- 產品儲存庫 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`，沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。最新產品提交 [5e20512](https://github.com/changmonica02/ORDO-FICTIO/commit/5e205121f9c2bae329f60521f02e5429f1d41265)，前序提交 `a688cbb`；文件規格基準 `c0e767e`，前一交接提交 `010f877`。PR 仍開啟且為 Draft，未合併。不切換正式環境。
 - [固定 Preview](https://ordo-fictio-test.vercel.app/) 已更新為 READY 部署 `dpl_HwS3TNcv3XE6AYetuNP6FE9B9H7S`，對應產品提交 `5e20512`；首頁 HTTP 200。以遠端提交來源檔部署，未切換 Production。
 - 依 [Google Drive](../FICTIO/規格/Google%20Drive.md)、[角色卡](../FICTIO/規格/角色卡.md)、[產品規格](../FICTIO/規格/產品規格.md) 接續。現有 FICTIO 創作及索引可捨棄，不遷移或保留雙套架構；正式資料保護仍有效，不清除原始 Drive 圖片、中央帳號或其他產品資料。
 
@@ -89,7 +89,7 @@
 | 環境 | 結果 |
 | --- | --- |
 | GitHub Actions | 對應 `5e20512` 的 Push [#329](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47862570558) 與 PR [#330](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47862584721) 均通過型別／語法檢查、建置與測試。 |
-| Vercel Preview | 部署 READY，固定 Preview 首頁 HTTP 200；已在未登入瀏覽器確認首頁與導覽載入。這是公開介面檢視，不代表 Drive 或 ORDO 帳號驗收。 |
+| Vercel Preview | 部署 READY，固定 Preview 首頁 HTTP 200；未登入瀏覽器可開啟圖片集入口，頁面正確要求連結 Drive。瀏覽器顯示 ORDO 未登入、Drive 未連結；這是公開介面檢視，不代表帳號或 Drive 驗收。 |
 | 真實帳號／Drive／實體裝置 | 未執行。Preview 當時顯示 ORDO 未登入、Drive 未連結；真實 Picker、兩裝置、公開發布與撤權仍待測。 |
 
 ### 剩餘工作與人工驗收
