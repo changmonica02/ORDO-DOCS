@@ -1,5 +1,15 @@
 # ORDO — 共用歷史與決策紀錄
 
+## 2026-12-07｜FICTIO｜世界地圖開啟、角色卡工作區與全站介面
+
+沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，完成至 [6019ec7](https://github.com/changmonica02/ORDO-FICTIO/commit/6019ec7dd4292af1e6718fad1b01e4877e43c9c0)。世界觀可直接重開既有地圖，工作區接回 NEXUS 岸線優先載入、顯示完整地圖進度與重試，並接受原 NEXUS 地圖快照。尚未生成或匯入的地圖草稿在取消時不寫入 Drive。
+
+角色卡改為編輯／檢視兩種模式，編輯內可開啟版面工具。獨立網格支援選取、拖曳、縮放、鍵盤調整、碰撞處理、固定位置、各裝置配置及復原／重做。保留底部分頁與既有欄位資料，新增可跨分頁引用的表格集合、逐列公式與 `FLOOR`。D&D 加入通用武器表，CoC 技能表使用共用公式計算困難與極難值。衣櫃與公開檢視共用分頁，立繪區預留，套裝封面與素材分區。主導覽改按創作、資源及管理分類，補上作品清單收合、首頁快速建立、素材縮圖與垃圾桶項目資訊。
+
+本機建置、JavaScript 語法與 97 項測試通過。[Push #190](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47736525498) 與 [PR #191](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47736530681) 均通過。Chromium 使用實際地圖 Worker、模擬 Drive 驗證既有地圖直接開啟、改名儲存與重開，並以三種視窗尺寸驗證角色卡編輯、鍵盤定位、共用值、儲存重開及衣櫃。匿名閱讀和放大圖片以測試資料驗證。固定 [Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_4jwgJPEFFZzFBp2ewv9RfsP6JDg5`，首頁、應用程式、地圖 Worker 與公開資源目錄皆回應 HTTP 200。Vercel Git 來源仍拒絕讀取私有儲存庫，本次採同提交建置來源檔部署。
+
+遠端唯讀確認已登錄 `20261205060934 public_character_cards` 與 `20261206120509 fictio_resource_library`。固定 Preview 尚無可用的 ORDO 登入、Drive 授權工作階段，也缺第二部實體裝置。實體裝置、雙向同步、真實含圖公開及撤權、獨立登出尚待驗收。未套用 Migration、合併 Draft PR、執行正式拆分或切換正式環境。
+
 ## 2026-12-07｜FICTIO｜角色卡與全站介面規格確認
 
 使用者確認角色卡只保留編輯與檢視兩種模式，版面工具納入編輯模式；沿用底部分頁、通用元件、資料與元件分離、儀表板網格、右側屬性面板及衣櫃下方套裝網格／右側素材／中央僅預留。修正舊固定基本資料區塊及三欄限制，保留既有元件能力。全站共用介面需求納入產品規格；下一輪先恢復原世界地圖開啟能力，不重做地圖。維持現行 FICTIO Drive 資料夾命名、素材隔離、同來源模板更新及舊 NEXUS 測試資料不遷移等既定規則。本輪僅文件更新，未修改產品程式或執行驗收。
