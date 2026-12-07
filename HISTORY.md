@@ -1,5 +1,9 @@
 # ORDO — 共用歷史與決策紀錄
 
+## 2026-12-07｜FICTIO｜Drive 授權恢復與原地圖介面承接決策
+
+使用者回報重新整理後 ORDO 登入仍有效，但 Drive 需重新授權；確認作品瀏覽與編輯工作區分離、角色卡工具列與版面工具收斂、封面瀏覽及全站介面整改。使用者明確指定 NEXUS 原有世界地圖的版面、介面及圖示優於目前 FICTIO，應提高直接移植程度，以原完整編輯器及互動品質為基準，不只搬移底層引擎。已更新世界觀、Drive、產品及角色卡正式規格與 Handoff 下一輪待辦；本次僅文件變更，尚未執行產品修復或實機驗收。
+
 ## 2026-12-07｜FICTIO｜世界地圖開啟、角色卡工作區與全站介面
 
 沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，完成至 [6019ec7](https://github.com/changmonica02/ORDO-FICTIO/commit/6019ec7dd4292af1e6718fad1b01e4877e43c9c0)。世界觀可直接重開既有地圖，工作區接回 NEXUS 岸線優先載入、顯示完整地圖進度與重試，並接受原 NEXUS 地圖快照。尚未生成或匯入的地圖草稿在取消時不寫入 Drive。
