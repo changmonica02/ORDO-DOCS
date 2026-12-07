@@ -1,5 +1,9 @@
 # ORDO — 共用歷史與決策紀錄
 
+## 2026-12-07｜FICTIO｜補齊三項 NEXUS 原有操作
+
+[6f0f855](https://github.com/changmonica02/ORDO-FICTIO/commit/6f0f855d54b00083d4e2212deb6cc294a5460448) 接通地圖國界、地名、地質獨立疊圖與全螢幕觸控平移，以及套用角色模板新版前的差異預覽。93 項測試、兩筆 CI 及 Chromium 模擬驗證通過。
+
 ## 2026-12-07｜FICTIO｜原有地圖工具及隔離回滾
 
 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [e03ca1d](https://github.com/changmonica02/ORDO-FICTIO/commit/e03ca1dd71f9c3d902ac7393957cfa30b42ce216)。接線 NEXUS 國家、省份、文化、道路、高度圖、全螢幕檢視、河道拖曳及模板歷史版本預覽。FICTIO 92 項、NEXUS 非創作 118 項回歸通過；隔離備份還原含學習與生活資料。真實帳號與正式環境同等的拆分驗收仍須完成。

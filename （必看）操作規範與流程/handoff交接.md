@@ -55,6 +55,12 @@
 
 ## FICTIO
 
+### 2026-12-07｜地圖疊圖、全螢幕觸控與模板差異
+
+[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 更新到 [6f0f855](https://github.com/changmonica02/ORDO-FICTIO/commit/6f0f855d54b00083d4e2212deb6cc294a5460448)。固定 [Preview](https://ordo-fictio-test.vercel.app/) 已指向此提交。世界地圖有獨立國界、地名與地質疊圖。全螢幕檢視支援單指平移與雙指縮放。角色卡套用模板新版前，可查看實際差異並確認或取消；開啟預覽會沿用資源庫下載流程，計入下載統計。
+
+93 項本機測試、[Push #182](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47729918231) 與 [PR #183](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47729924550) 通過。Chromium 模擬驗證全螢幕單指平移、模板更新預覽取消、拒絕過期模板與確認後寫入。一般訪客的創作資源完整結構預覽仍待實作；真實裝置與分享驗收狀態見下。
+
 ### 2026-12-07｜NEXUS 原有地圖工具與非創作回歸
 
 沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。最新提交 [e03ca1d](https://github.com/changmonica02/ORDO-FICTIO/commit/e03ca1dd71f9c3d902ac7393957cfa30b42ce216)，前一批為 `fb9f249`。[Push #180](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47679670743) 與 [PR #181](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47679676474) 通過。固定 [Preview](https://ordo-fictio-test.vercel.app/) 指向此提交的 READY 部署 `dpl_r7zWQ8egARKkcd2u7BShL7mkivJj`。
