@@ -5,7 +5,7 @@
 ## 2026-12-07
 
 - **FICTIO｜共用圖片集**：確認單一 Drive 圖片集、最小 OAuth 權限、跨作品引用、SHA-256 精確復原及獨立發布副本；取消私人實體素材垃圾桶與作品專屬資料夾，已更新正式規格；現有 FICTIO 內容確認為可遺棄測試資料，不要求舊格式遷移，正式資料保護不變。尚未實作及真實驗收。
-- **FICTIO｜共用圖片集與角色卡接續**：沿用既有 Draft PR #2；在共享圖片集、發布副本與舊素材架構退場上接續實作，補上版面拖放位置提示、平板橫向面板及圖片裁切設定。Push／PR CI 通過，固定 Preview 更新；真實 Drive、帳號與多裝置操作仍待驗收。
+- **FICTIO｜共用圖片集與角色卡接續**：沿用既有 Draft PR #2，最新產品提交 [`1a14005`](https://github.com/changmonica02/ORDO-FICTIO/commit/1a140052b8bccd38c26e415b152b268ae9efaae4)。修正巢狀與跨容器元件拖曳，阻止容器循環；Push [#319](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47830743820) 與 PR [#320](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47830756838) 的檢查、建置、測試通過。固定 Preview READY：`dpl_GmZT1Q8FBvRueQxnxwwsYX6CbG1J`，HTTP 200。真實 Drive、帳號與多裝置操作仍待驗收。
 
 - **FICTIO｜角色卡分頁與操作**：空白卡從單一普通頁開始，衣櫃可選加入，既有插圖／雜圖以普通圖片頁顯示。移除頁面保留配置及原始素材，重新顯示可取回內容。調整建立流程、模板選擇、分頁與同步狀態，通過 110 項測試及四種模擬瀏覽器尺寸的分頁操作回歸。
 
