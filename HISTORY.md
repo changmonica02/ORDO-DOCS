@@ -1,279 +1,53 @@
 # ORDO — 共用歷史與決策紀錄
 
-## 2026-12-07｜共用工程｜必看規範保守精簡
+依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
-依使用者要求完整保留排版規範與示例，精簡工具用途、一般工程判斷及跨文件重複描述；保留明確授權、全雲端流程、持續實作、回歸、驗收證據及指令生成要求，以兼顧不同 AI 能力。Handoff 僅精簡共用須知，各產品正文與索引原樣保留。未新增文件或修改產品規格、工程授權。
+## 2026-12-07
 
-## 2026-12-07｜共用工程｜必看文件精簡與交付語義
+- **ORDO-DOCS｜文件管理**：精簡必看規範、統一交接與實作指令生成方式，保留排版規範及工程授權；HISTORY 改為每日一個日期標題、按功能概述。
+- **FICTIO｜介面與世界觀決策**：確認世界觀即世界地圖，直接沿用 NEXUS 編輯器；角色卡採編輯／檢視兩模式，補齊刪除入口及共用介面，保留首頁配置與封面比例。Drive 與衣櫃效能整改已納入規格，尚待實作。
+- **FICTIO｜地圖與創作介面**：移植原地圖工具、岸線優先載入、觸控及快照，補齊角色卡網格、表格公式、模板更新預覽、衣櫃及訪客資源結構預覽。
+- **FICTIO｜同步與驗證**：改善 Drive 授權恢復及帳號隔離；Draft PR #2 推進至 [9f66c33](https://github.com/changmonica02/ORDO-FICTIO/commit/9f66c331f5d5761061fbd2db1507fa24bfab98e7)，101 項測試、CI 及模擬操作通過。隔離還原與 NEXUS 非創作回歸通過；真實帳號、實體裝置、匿名含圖與正式拆分仍待驗收。
 
-依使用者確認整合文件完整性、必要長期技術資訊、規格版本對應、交付層級、授權延續、產品回歸保護及討論分析原則；Handoff 區分本輪與後續待辦，補充已知狀態與版本，不推測未知日期。未增加並行對話串防衝突或定期檢查點制度，未新增文件、變更產品規格或重新授權工程。
+## 2026-12-06
 
-## 2026-12-07｜共用工程｜討論型 AI 與實作指令生成
+- **FICTIO｜創作功能**：移植五種角色模板、欄位與資料值分離、自訂表格及公式；補齊相冊、衣櫃、小說章節導覽、地圖高度／河道／生態／洋流及環境重算。
+- **FICTIO｜資源庫與資料安全**：完成資源庫遷移、草稿編輯、模板更新、素材隔離及公開版面基礎；NEXUS 隔離拆分、備份還原與非創作資料保留演練通過。
+- **FICTIO｜驗證**：Draft PR #2 推進至 [03ab6b0](https://github.com/changmonica02/ORDO-FICTIO/commit/03ab6b0810af3ef030e385cb7cca216c4769ea7f)，90 項測試及 CI 通過；真實跨產品操作與正式拆分仍未驗收。
 
-依使用者要求於 AI 實作準則增列討論對話串與實作端分工、需求確認與文件收錄、指令精簡原則及可直接複製的 Markdown 骨架；保留未收錄需求、排除事項及授權界線，不將生成指令視為執行工程授權。未變更產品規格、程式或現行交接。
+## 2026-12-05
 
-## 2026-12-07｜共用工程｜AI 實作準則與交接格式優化
+- **ORDO-DOCS｜集中管理**：建立獨立文件庫，依功能整合原始規格、歷史及交接，集中三份必看文件；移除已確認重複文件與截圖，保留來源、授權及工程資產。
+- **ORDO-DOCS｜產品規格**：NEXUS 字典與學習分離、生活依功能整合；FICTIO 世界觀與地圖合併為同一規格；Desktop Companion 分離 Creator Studio 與 Player、整合 PSD，保留角色套件相容契約。歷史地圖研究與原驗收證據僅供追溯。
+- **NEXUS｜生活 V3**：[PR #244](https://github.com/changmonica02/Nexus/pull/244) 合併，完成生活操作重構；必要自動化檢查通過，真實帳號及裝置驗收依使用者要求延後。
+- **FICTIO｜創作工作區**：完成作品複製、版本保護、共用資料介面、角色卡區塊移植、世界觀初版編輯器、衣櫃套裝與素材管理；Picker 外部圖片複製至作品資料夾，同資料夾沿用原檔。
+- **FICTIO｜帳號與公開分享**：接通中央 Auth、公開角色卡資料層與 Drive 權限管理，套用公開角色卡 Migration；確認素材歸屬及私人／公開狀態與 Drive 自行共用分離。
+- **FICTIO｜驗證**：固定 Preview 可用，使用者於外部 Chrome 完成 Drive 授權、Picker、儲存、重開、上傳、複製及還原等七項操作；CI 與隔離驗證通過。真實中央登入、匿名含圖、撤權及正式拆分仍未完整驗收。
 
-依使用者要求更新既有 AI 實作準則，將任務目標、正式規格、工程自主決策及授權界線分離，明確定義按任務閱讀文件、持續實作、驗收證據、效能量測與停止條件。保留全雲端及 Supabase 跨組織規則。於共用 Handoff 增列必要區段、狀態及維護格式，保留所有原產品交接內容，後續依相關工程逐步統一。未變更產品程式、正式產品規格或任何產品工程授權。
+## 2026-12-04
 
-## 2026-12-07｜FICTIO｜全站版面、世界觀定位及載入效能決策
+- **NEXUS｜生活管理**：PR #243 合併，整理週期款項及生活圖示；PR #244 接續四入口、手機操作、固定自訂分攤、撤銷交易及草稿保護。
+- **FICTIO｜獨立產品**：建立獨立專案，完成 Drive／Picker 概念驗證（PR #1），轉入正式產品初版（Draft PR #2），交付角色卡、世界觀、小說、素材及地圖入口。五項測試通過，正式拆分及跨產品驗收未完成。
+- **Desktop Companion｜工作區**：改善側邊面板拖曳、收合、鍵盤與觸控；Preview 登入受阻，使用者停止本輪工程，PR #1 維持 Draft。
 
-使用者確認新版錄影分析的整改方向，唯排除首頁標題／快速建立重排與依作品類型調整封面比例兩項。保留現有首頁品牌及配置、封面比例。世界觀即世界地圖，直接進入原 NEXUS 地圖編輯器，不設獨立正文及通用區塊中介頁；保留人文條目及舊資料。補齊作品刪除入口、全站頂欄／導覽／共通元件、角色卡底部橫向分頁與版面工具、衣櫃獨立工作區。Drive 連線分離授權、初始化、索引與同步；衣櫃避免反覆查詢所有套裝，採選取優先、快取與按需載入。效能目標與量測方式列於 Handoff，非已驗證結果。更新既有正式規格及下一輪交接，未修改產品程式或執行驗收。
+## 2026-12-03
 
-## 2026-12-07｜FICTIO｜訪客資源預覽、角色欄位與驗收
+- **ORDO｜產品拆分**：確認 NEXUS 與 FICTIO 為獨立產品，共用原帳號 UUID、各自登入登出；保留非創作資料及原始 Drive 素材，舊創作測試資料可捨棄，正式拆分未授權。
+- **FICTIO｜產品規格**：確認 Drive 為正式私人創作資料來源、作品素材歸屬、通用角色卡及模板、完整匿名唯讀公開與撤權。備份、匯出及跨裝置競態仍待驗證；當時採三模式，後續已修訂。
+- **NEXUS｜生活 V2**：PR #242 合併，日曆、週期款項與健康重構，自動化回歸通過；提前結算與期別條款遷移已有登錄，實機及帳號同步待驗。
+- **Desktop Companion｜PSD**：完成分層匯入、重新匯入配對、引用保留及復原，驗證舊商品與 GIMP 輸出；其他繪圖軟體、實體裝置與 Live2D 待驗。
 
-- 第二批提交 [9f66c33](https://github.com/changmonica02/ORDO-FICTIO/commit/9f66c331f5d5761061fbd2db1507fa24bfab98e7)，仍沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。建置、型別／語法檢查與 101 項測試通過。[Push #194](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47741183204)、[PR #195](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47741188829) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app/) 對應 READY 部署 `dpl_DCtDvYJLTTJRVr3WoUngvFJZv8Fd`。
-- 未登入也可預覽已發布版本的分頁、區塊、元件與表格欄位，回傳結構名稱及類型，保留私人欄位值、不寫入下載紀錄。模擬瀏覽器驗證訪客成功讀取結構。線上資料庫目前無公開資源，讀取任一分類回傳空清單，不存在的資源回應 404。
-- 角色卡補上日期、選擇、核取、色票欄位，以及滑桿、計數、使用次數和環形數值顯示。資料面板列出使用欄位的元件與公式，移除有依賴的表格欄列前提示影響，移除欄位或分數元件的顯示仍保留原欄位值。
-- 整合瀏覽器測試使用真實地圖 Worker、模擬 Drive／GIS，核對單份地圖生成、更新人文項目、重開後保留國家名稱和地形校驗碼，並比較 820 × 1180、390 × 844 的觸控後畫布變化。驗證 D&D 範本的武器表、法術分頁及退出後保留作品搜尋。實體裝置、真實 Google 帳號、逐元件驗收及空白卡完整重建三套範本仍待完成。
+## 2026-12-02
 
-## 2026-12-07｜FICTIO｜Drive 工作階段、NEXUS 原地圖工作區與創作介面
+- **NEXUS｜生活 V2**：確認日曆多檢視、健康四入口及週期款項獨立管理；PR #242 擴充共同分攤、期別版本、批次與提前結算，後續 V3 取代相衝突操作。
+- **Desktop Companion｜Creator Studio V2**：確認五工作區與獨立商品發布，接通素材、動畫、反應、狀態、測試與錯誤定位；保留既有商品相容性，尚未完整驗收。
 
-- 沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 更新至 [83c3e96](https://github.com/changmonica02/ORDO-FICTIO/commit/83c3e966d9856aff726ece794619833fd56124bf)。型別與語法檢查、完整建置、100 項測試通過。[Push #192](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47740251220) 與 [PR #193](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47740257696) 通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 已指向 READY 部署 `dpl_8ofRw1hNk7yNP7Usr76LiY7U52Km`，瀏覽器可開啟帳號設定。
-- Drive 依 ORDO 帳號恢復仍有效的短期權杖，核對 Google Drive 身分與伺服器端既有綁定。到期時提示更新並帶入原綁定的 Google 帳號，封鎖帳號不符及已解除連結的工作階段，暫時失敗保留草稿。維持既有 scope、GIS Token Model 和正式設定。OAuth Code Model 可支援伺服器端更新，尚未啟用。模擬瀏覽器通過重新整理恢復、到期、提示原帳號、拒絕帳號不符及解除後不恢復。
-- 從 NEXUS `0b94668` 直接承接編輯器、畫布、生成器、參數與原有工具／人文／顯示面板、狀態及對話框。FICTIO 以獨立樣式範圍保留原工具圖示及全畫幅布局，透過既有版本儲存、Drive 存取層與帳號隔離保護作品及地圖 ID；內嵌地圖沿用原作品資料。原地圖與移植版已擷取同一快照的工具與顯示面板對照，另比對生成器。模擬 Drive 搭配實際 Worker 生成 36,002 格、儲存並重開同一份作品，驗證桌面及平板／手機模擬尺寸。
-- 作品瀏覽使用封面／清單、搜尋、排序與最近編輯。編輯預設收合導覽及清單，保留返回、切換、搜尋狀態與原作品專用設計。角色卡集中模式、分享、版面工具與更多操作，日常編輯直接填寫。新官方範本改用通用元件顯示基本資料，既有角色卡資料依原定義開啟。新增標題／分隔線及集合表格、清單、卡片與文字篩選。素材提供縮圖／清單，垃圾桶可預覽角色卡與世界觀。模擬瀏覽器核對窄畫面角色卡的面板與返回搜尋結果。
-- FICTIO 遠端資料庫查得既有兩份 Migration，本輪未套用新版本。真實 ORDO／Drive、實體裝置、跨裝置與匿名含圖驗收仍待進行。範本手動重建及各功能缺口見 [交接](（必看）操作規範與流程/handoff交接.md#fictio)。
+## 2026-12-01
 
-## 2026-12-07｜FICTIO｜Drive 授權恢復與原地圖介面承接決策
+- **NEXUS｜財務與字卡**：PR #241 合併，整合交易及週期款項、資產分類、投資金額與操作改善；僅忘記卡正面顯示字典英文例句，新增複習篩選與學習組統計。兩份財務遷移及 116 項學習測試通過，實機同步待驗。
+- **Desktop Companion｜桌寵初版**：確認 Creator Studio 與 Player 分工、角色套件相容性、2D 互動與未來行動平台方向；改善動畫、物理、音訊及自主行為，驗證晚安水獺商品匯出與收藏。Live2D 製作與商業方案尚未定案。
 
-使用者回報重新整理後 ORDO 登入仍有效，但 Drive 需重新授權；確認作品瀏覽與編輯工作區分離、角色卡工具列與版面工具收斂、封面瀏覽及全站介面整改。使用者明確指定 NEXUS 原有世界地圖的版面、介面及圖示優於目前 FICTIO，應提高直接移植程度，以原完整編輯器及互動品質為基準，不只搬移底層引擎。已更新世界觀、Drive、產品及角色卡正式規格與 Handoff 下一輪待辦；本次僅文件變更，尚未執行產品修復或實機驗收。
-
-## 2026-12-07｜FICTIO｜世界地圖開啟、角色卡工作區與全站介面
-
-沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，完成至 [6019ec7](https://github.com/changmonica02/ORDO-FICTIO/commit/6019ec7dd4292af1e6718fad1b01e4877e43c9c0)。世界觀可直接重開既有地圖，工作區接回 NEXUS 岸線優先載入、顯示完整地圖進度與重試，並接受原 NEXUS 地圖快照。尚未生成或匯入的地圖草稿在取消時不寫入 Drive。
-
-角色卡改為編輯／檢視兩種模式，編輯內可開啟版面工具。獨立網格支援選取、拖曳、縮放、鍵盤調整、碰撞處理、固定位置、各裝置配置及復原／重做。保留底部分頁與既有欄位資料，新增可跨分頁引用的表格集合、逐列公式與 `FLOOR`。D&D 加入通用武器表，CoC 技能表使用共用公式計算困難與極難值。衣櫃與公開檢視共用分頁，立繪區預留，套裝封面與素材分區。主導覽改按創作、資源及管理分類，補上作品清單收合、首頁快速建立、素材縮圖與垃圾桶項目資訊。
-
-本機建置、JavaScript 語法與 97 項測試通過。[Push #190](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47736525498) 與 [PR #191](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47736530681) 均通過。Chromium 使用實際地圖 Worker、模擬 Drive 驗證既有地圖直接開啟、改名儲存與重開，並以三種視窗尺寸驗證角色卡編輯、鍵盤定位、共用值、儲存重開及衣櫃。匿名閱讀和放大圖片以測試資料驗證。固定 [Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_4jwgJPEFFZzFBp2ewv9RfsP6JDg5`，首頁、應用程式、地圖 Worker 與公開資源目錄皆回應 HTTP 200。Vercel Git 來源仍拒絕讀取私有儲存庫，本次採同提交建置來源檔部署。
-
-遠端唯讀確認已登錄 `20261205060934 public_character_cards` 與 `20261206120509 fictio_resource_library`。固定 Preview 尚無可用的 ORDO 登入、Drive 授權工作階段，也缺第二部實體裝置。實體裝置、雙向同步、真實含圖公開及撤權、獨立登出尚待驗收。未套用 Migration、合併 Draft PR、執行正式拆分或切換正式環境。
-
-## 2026-12-07｜FICTIO｜角色卡與全站介面規格確認
-
-使用者確認角色卡只保留編輯與檢視兩種模式，版面工具納入編輯模式；沿用底部分頁、通用元件、資料與元件分離、儀表板網格、右側屬性面板及衣櫃下方套裝網格／右側素材／中央僅預留。修正舊固定基本資料區塊及三欄限制，保留既有元件能力。全站共用介面需求納入產品規格；下一輪先恢復原世界地圖開啟能力，不重做地圖。維持現行 FICTIO Drive 資料夾命名、素材隔離、同來源模板更新及舊 NEXUS 測試資料不遷移等既定規則。本輪僅文件更新，未修改產品程式或執行驗收。
-
-## 2026-12-07｜FICTIO｜補齊三項 NEXUS 原有操作
-
-[6f0f855](https://github.com/changmonica02/ORDO-FICTIO/commit/6f0f855d54b00083d4e2212deb6cc294a5460448) 接通地圖國界、地名、地質獨立疊圖與全螢幕觸控平移，以及套用角色模板新版前的差異預覽。93 項測試、兩筆 CI 及 Chromium 模擬驗證通過。
-
-## 2026-12-07｜FICTIO｜原有地圖工具及隔離回滾
-
-[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [e03ca1d](https://github.com/changmonica02/ORDO-FICTIO/commit/e03ca1dd71f9c3d902ac7393957cfa30b42ce216)。接線 NEXUS 國家、省份、文化、道路、高度圖、全螢幕檢視、河道拖曳及模板歷史版本預覽。FICTIO 92 項、NEXUS 非創作 118 項回歸通過；隔離備份還原含學習與生活資料。真實帳號與正式環境同等的拆分驗收仍須完成。
-
-## 2026-12-06｜FICTIO｜原有能力移交與隔離還原演練
-
-[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [03ab6b0](https://github.com/changmonica02/ORDO-FICTIO/commit/03ab6b0810af3ef030e385cb7cca216c4769ea7f)。移交五種 NEXUS 角色模板、高度和河道編輯，補齊素材複製與資料夾唯讀公開基礎。90 項測試、兩筆 CI 及 Preview 查核完成。NEXUS 隔離資料庫樣本已驗證提交拆分、備份還原與非創作資料保留。真實跨產品驗收尚未完成，Ready for Split 未通過。後續以直接移植為主。
-
-## 2026-12-06｜FICTIO｜資源庫遷移與角色模板更新
-
-[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [f4097ad](https://github.com/changmonica02/ORDO-FICTIO/commit/f4097adc83402d6a134c9fec0c9d11d3f5a84d8f)。FICTIO 專屬資料庫完成 `20261206120509 fictio_resource_library`，Preview 資源庫由 HTTP 503 恢復至 200。交付資源草稿版面編輯及自動儲存、角色卡手動更新原模板、公開完整角色版面與圖片資料夾歸屬檢查，以及地圖河流名稱、備註與定位。80 項本機測試通過。真實帳號驗收與拆分狀態見共用工程交接。
-
-## 2026-12-06｜FICTIO｜中斷續作、資源庫及創作流程
-
-[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 推進至 [88dcdad](https://github.com/changmonica02/ORDO-FICTIO/commit/88dcdad3d9391faef70df18834b1b023fc68965e)。補上小說手機目錄與章節導航、世界地圖生態／洋流／環境重算、公開資源固定連結與檢舉管理，並修正 Drive 工作區與垃圾桶操作。本機 73 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 部署 READY，首頁 HTTP 200；資源庫 Migration 以隔離測試及回滾重套驗證，尚未套用至遠端。詳見共用工程交接。
-
-## 2026-12-06｜FICTIO｜角色資料、地圖與小說功能接續
-
-沿用 Draft PR #2 的 `feature/fictio-v1-product` 分支，產品 head 推進至 [`6dc3ee3`](https://github.com/changmonica02/ORDO-FICTIO/commit/6dc3ee3a9733e2441d4ba7b1aa0fd731a7ec406d)。角色卡資料層已完成一般欄位及其他具值元件的定義／實際值分離，補上穩定識別、數值欄位與單位、自訂表格欄列及安全公式處理。世界地圖新增預覽／生成流程、地圖顯示偏好、快照匯入匯出、球面高度編輯、月份氣候、等高線、板塊邊界、可保存的平移／縮放視角及完整溫度、降雨、Köppen 氣候圖例。小說正文加入安全標題、粗體、斜體工具列及章節瀏覽歷史。
-
-GitHub Actions push 與 PR runs [47618136835](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47618136835)、[47618142045](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47618142045) 均通過；本機正式建置成功，30 項測試通過。固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_CaALmyoxyjYXPHVh52VjGNhTdd9L`，來源提交 `6dc3ee3`；首頁、主程式與樣式 HTTP 200。Vercel Git 來源仍未連結，採核對提交檔案直接部署。創作路由需連結 Google Drive，未在本次瀏覽器檢查中授權。Supabase 尚無創作資源庫 schema，未執行遠端 Migration；Production 未變更。完整地圖、小說管理、資源庫與真實帳號端對端驗收仍待完成，Ready for Split／Ready for Production 未達成。
-
-## 2026-12-06｜FICTIO｜角色素材相冊與模板隱私
-
-角色卡相冊已能以角色 Drive 素材 ID 引用圖片，閱讀及使用畫面透過共用素材預覽 adapter 載入；私人模板快照會清除相冊圖片 ID，避免把私人素材引用帶入新角色範本。角色照片預覽與衣櫃套裝重新命名也已接通，套裝更名前會重新驗證資料夾型別、垃圾桶狀態及所屬衣櫃。
-
-Draft PR #2 最新 head [be8a1d0](https://github.com/changmonica02/ORDO-FICTIO/commit/be8a1d0cae8825f309156c46ff99fbaab59c48ec)。Push [Actions #108](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604780200) 與 PR [Actions #109](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47604784313) 均通過，48 項測試成功。固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 dpl_2dfKRnkUrxXRCKvLwmLAsceP3ZyT，已核對 alias、首頁與應用程式 HTTP 200。Production 未變更，未執行遠端 Migration。
-
-欄位定義／資料值分離、全套既有元件移植、完整地圖工具、小說封面總覽、創作資源庫管理及真實帳號端對端驗收仍待完成；Ready for Split／Ready for Production 尚未達成。
-## 2026-12-05｜FICTIO｜創作編輯器與素材結構續作
-
-Draft PR #2 分支持續完成世界觀共用區塊編輯器、可編排並共用單一地圖專案的地圖區塊，以及角色版面觸控長按移動、直接拖曳尺寸與響應式三欄配置。角色 Drive 專屬資料夾會按穩定 ID 建立「衣櫃／插圖／雜圖」。最新提交 [`34389bd`](https://github.com/changmonica02/ORDO-FICTIO/commit/34389bdb82d57bea8a6f56844b93d55babe68842) 新增衣櫃套裝瀏覽、套裝切換、圖片預覽及將 Picker 圖片匯入指定套裝；選取的套裝資料夾 ID 隨角色資料儲存，私人模板不攜帶此狀態。編輯器仍透過共用資料存取介面讀寫。
-
-[Actions #97](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47591081946) 的建置與 45 項測試通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 READY 部署 `dpl_BKANLTXy3vFjnajZ2TQs5yRBLRPY`，來源 `34389bd`；首頁與主程式 HTTP 200。Production 未變更，未執行遠端 Migration。
-
-角色基本資料照片、欄位定義／值資料模型全面拆分、完整世界地圖工具與視圖、創作資源庫投稿／版本／管理、真實 Drive／雙裝置／匿名公開及跨產品帳號驗收仍待完成。Ready for Split 與 Ready for Production 未達成。
-
-
-## 2026-12-05｜FICTIO 作品圖片匯入與 Preview 復核
-
-FICTIO 產品分支與固定 Preview 已核對為 [9f4da56](https://github.com/changmonica02/ORDO-FICTIO/commit/9f4da56efdc2697305a522cf5e5af9fa82a7d052)。[CI #51](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47536957324) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app) 部署為 `dpl_9Ebr2ESdpywnd68kVxs9DYsTnBv1`。作品編輯頁從 Picker 加入或替換圖片時，外部來源會複製到作品資料夾，直接位於該資料夾的圖片沿用原檔。Drive 圖片隔離測試五項通過，含副本及同資料夾重用。真實 Drive 帳號發布、讀取與撤權仍待驗收，先前七項驗收沿用。
-
-## 2026-12-05｜FICTIO｜素材歸屬與分享責任收斂
-
-使用者確認以 Google Drive 實際資料夾作為素材歸屬依據，作品使用專屬素材資料夾，不跨作品共用原始圖片；外部圖片匯入為獨立檔案。Drive 自行共用與 FICTIO 角色卡私人／公開狀態各自獨立，公開頁依角色卡閱讀內容展示，不額外展示其他 Drive 檔案。沿用既定角色資料夾唯讀分享及保護使用者既有權限的要求。此次更新正式規格及集中交接，未實作或驗收新規則。
-
-## 2026-12-05｜ORDO × FICTIO｜公開角色卡與授權 Migration
-
-Draft PR #2 已接通公開角色卡、原卡更新、逐檔權限、共用參照、撤權補償與 Drive 身分綁定。工作區新增可重試的 Drive 版本識別與素材資料夾生命週期。使用者授權後，FICTIO 專案登錄 `20261205060934 public_character_cards`，匿名讀取 RPC 與管理 RPC 隔離已由遠端 HTTP 驗證。產品提交 `939e885` 的 push／PR CI 通過，固定 Preview `dpl_B8rCEJDpCVoF3FuGFJGtHnN9EpVE` 已回讀。Preview 寫入金鑰仍待設定。NEXUS 原有範本及工作區隔離拆分／回滾演練通過，現行 NEXUS 全域登出仍影響共享 Auth，NEXUS 程式及正式環境保持唯讀。拆分基礎就緒尚未達成。
-
-## 2026-12-05｜FICTIO｜Drive 容錯與素材引用保護
-
-Draft PR #2 提交 `98fa351` 加入 Drive 暫時性讀取錯誤的退避重試；`3e89f0c` 補上兩個垃圾桶入口的作品版本引用查核。既有八項 Drive 與模型測試通過，另外以模擬回應確認五種重試與錯誤情境。PR CI 47485782374 與 push CI 47485778202 通過；固定 Preview 已回讀對應 `3e89f0c`。GitHub 來源部署仍回報 `incorrect_git_source_info`，這次以指定提交的檔案建置 Preview。公開角色卡 SQL 草案重新通過隔離驗證與回滾重套，遠端仍無 Migration。完整公開流程、中央帳號人工驗收及拆分演練尚待完成。
-
-## 2026-12-05｜FICTIO｜公開圖片權限檢查
-
-產品 Draft PR #2 `16e8163` 新增角色卡的 Drive 圖片權限檢查，逐檔讀取即時資訊及逐頁查詢權限，區分既有公開、可提出分享、不可分享，拒絕資料夾與垃圾桶檔案。ORDO 登出保留 Drive 連結。三項隔離圖片權限檢查與 PR CI 47485155964 通過，固定 Preview 已指向 READY 部署 `dpl_4Dki259QoGxcQi4dymKQjrPWw4K2`。尚無 Drive 權限建立、共用引用追蹤、補償撤權、公開圖片匿名實測或產品端完整發布流程；遠端 Migration 未套用，未提出執行授權。
-
-## 2026-12-05｜FICTIO｜中央 Auth 固定 Preview 部署
-
-使用者於 NEXUS Auth URL Configuration 加入 `https://ordo-fictio-test.vercel.app/`，確認兩筆 Redirect URLs 且保留既有規則。Vercel 以固定提交 `3aa4c81` 的 86 個 Git blob 建置，部署 `dpl_FKTT4xMAZwis1RQL4dMXpMiwrua4` 為 READY，固定別名已回讀確認。首頁及應用程式 HTTP 200，帳號程式包含中央 Auth 來源；公開卡端點 GET 回應 405。PR CI 47484366596 通過。真實中央登入、Drive 圖片權限及公開流程仍待驗收。未執行遠端 Migration。
-
-## 2026-12-05｜FICTIO｜中央 Auth 與公開角色卡資料層
-
-Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audience、期限與 UUID，並向中央 Auth 核對使用者。公開角色卡 SQL 草案改用中央 UUID，將發布、更新與撤權限制於伺服器 RPC。隔離 PostgreSQL 已通過匿名唯讀、跨擁有者拒絕及回滾重套，合成權杖驗證通過 10 項檢查。遠端 Migration、固定 Preview 更新、真實中央登入及公開圖片仍待驗收。
-
-## 2026-12-05｜FICTIO｜外部 Chrome 真實 Drive 人工驗收
-
-使用者在固定 Preview 及既有 Google 測試帳號回報七項通過：Picker 選圖、角色卡儲存、重新整理後資料保留、素材上傳、重新開啟後資料讀取、作品複製及垃圾桶還原。此為真實服務人工驗收，範圍限該外部 Chrome 工作階段所回報的操作。其他流程仍待驗收。
-
-## 2026-12-05｜FICTIO｜外部 Chrome Drive OAuth 初步驗收
-
-使用者在固定 Preview 以既有 Google 測試帳號完成真實 Drive OAuth 授權。FICTIO 顯示 Drive 已連結及帳號名稱，未出現 `origin_mismatch`。證據範圍限使用者的外部 Chrome 工作階段。Picker、真實 Drive 讀寫與完整端對端驗收仍待完成。沿用既有 Google Cloud 設定。
-
-## 2026-12-05｜FICTIO｜固定 Preview 與服務設定
-
-沿用 Vercel 專案 `ordo-fictio-poc`，以既有產品提交 `45782db` 重部署至 READY，並確認固定 Preview [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/) 指向新部署。Preview-only Supabase publishable key、Picker key 與 `FICTIO_DRIVE_PREVIEW=1` 已載入建置；Production 未變更。Vercel 尚未連結 GitHub 儲存庫，故本次採既有提交來源重部署。OAuth／Drive 實際授權與 Picker 尚待隔離帳號人工同意；設定及部署不代表 E2E 通過。FICTIO Supabase 仍無 schema，未執行遠端 migration。NEXUS Supabase 唯讀查詢遭拒，中央 Auth 與遠端權限尚待查證。拆分基礎、Ready for Split、Ready for Production 均否，詳見 [工程交接](（必看）操作規範與流程/handoff交接.md)。
-
-## 2026-12-05｜FICTIO｜創作工作區與拆分前驗證
-
-在既有 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 交付響應式導覽、清單搜尋與排序、私人角色卡模板、獨立垃圾桶入口，以及背景同步的編輯版本保護。最新[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/56101f033f86f0ba6a5de0bfd1651ffd3d8b67f8)通過 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47471910497)，瀏覽器以模擬 Drive 驗證工作區流程；隔離 PostgreSQL 演練身分映射、RLS、交易回滾與匿名讀取草案。真實跨產品身分、Drive 與公開原圖仍待驗收，拆分基礎未就緒。
-
-
-
-## 2026-12-05｜FICTIO｜完整作品複製與驗收狀態更新
-
-沿用 Draft PR #2，在 `feature/fictio-v1-product` 新增完整作品子樹複製：副本使用新 ID、保留內容、重映射副本內引用，並在 Drive 寫入部分失敗時清理已建立版本。最新提交 [45782db](https://github.com/changmonica02/ORDO-FICTIO/commit/45782db3842f496c4a336c0c7b0f77d1619c8d24) 的 push 與 PR Actions 均通過（run [47476818795](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476818795)、[47476822830](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47476822830)）。真實 OAuth 仍被 Preview 的授權視窗錯誤阻擋；FICTIO Supabase 尚無 public 資料表或遷移，Vercel 無環境變數，最新 Preview 尚未部署。NEXUS 維持唯讀；完整依賴盤點與隔離拆分／回滾演練未完成。拆分基礎就緒、Ready for Split、Ready for Production 均否。詳見當前 [handoff](%EF%BC%88%E5%BF%85%E7%9C%8B%EF%BC%89%E6%93%8D%E4%BD%9C%E8%A6%8F%E7%AF%84%E8%88%87%E6%B5%81%E7%A8%8B/handoff%E4%BA%A4%E6%8E%A5.md)。
-
-## 2026-12-05｜NEXUS｜生活規格依功能重整
-
-原八份生活原文、工程紀錄、畫面與補充契約完整固定於 [整理前生活文件](https://github.com/changmonica02/ORDO-DOCS/blob/d0302b562a45ba8100bbf11be001155c243330fc/NEXUS/規格/生活.md)，保留其原始來源及 Blob SHA。新版依今日、共用操作、行事曆、任務、財務、健康、清單、整合及驗收分類，不另建文件。最新四入口、共同分攤自訂金額、方案內穩定識別、生活自訂圖示退場、健康四入口及簡化生理紀錄優先於舊方案；重量訓練逐組紀錄依後續明確要求保留。全站標題與浮動標籤移入產品共用規格。舊總覽日期選取、財務同頁週期管理與舊健康六入口為歷史，不重新採用。
-
-歷史工程及量測（非最新驗收）：第二輪 75 項生活／資料庫與 8 項 Chromium 流程通過，交易分組合成 30,000 筆中位數 92.33→0.84ms；健康 1,200 筆本機量測總覽 61.87→53.07ms、分析 21.50→21.57ms、飲水 35.10→36.73ms，30,000 筆最新量測 16.02→1.15ms。清單歷史包含 100 筆批次修改、隔離資料庫補貨／復原及跨清單測試；歷史 UX 44 項非瀏覽器測試、8 個 Chromium 檔及 WebKit 回歸。原 migration 順序、回復條件、截圖、測試命令及逐次提交詳見固定原文，不複製為現行產品規格。V3 PR #244 已合併，人工真實帳號／裝置驗收延後，不因文件重整視為通過。未執行產品程式或資料庫變更。
-
-## 2026-12-05｜文件管理｜必看操作規範與流程
-
-- 使用者指定根目錄新增「（必看）操作規範與流程」，集中 docs文件規範、ai實作準則、handoff交接。原 DOCUMENTATION.md、ORDO/工程規範.md、HANDOFF.md 分別搬移整合，保留有效規範與交接內容；HISTORY、SOURCES 保留根目錄。
-- 原文固定來源：[DOCUMENTATION](https://github.com/changmonica02/ORDO-DOCS/blob/51bc6f8f74d7940bbd057d9ba2a86f90efc65c02/DOCUMENTATION.md)、[工程規範](https://github.com/changmonica02/ORDO-DOCS/blob/51bc6f8f74d7940bbd057d9ba2a86f90efc65c02/ORDO/工程規範.md)、[HANDOFF](https://github.com/changmonica02/ORDO-DOCS/blob/51bc6f8f74d7940bbd057d9ba2a86f90efc65c02/HANDOFF.md)。未變更產品規格決策、帳號文件拆分或產品程式。
-
-## 2026-12-05｜Desktop Companion｜正式規格整合
-
-- 使用者完整採用五份正式規格方案：產品、Creator Studio、Player、角色套件、Live2D 製作；PSD 歸入 Studio，Player 從既有需求獨立，四份授權原文不變。總數維持十份。未新增商城、帳號歸屬、養成細節或新平台功能。
-- [原產品規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/%E7%94%A2%E5%93%81%E8%A6%8F%E6%A0%BC.md) 的初版九分頁與 V2 尚未實作文字為歷史狀態；2026-12-02 五工作區方向優先。Tauri 2 為桌面優先技術選型，Android/iOS 優先研究 Tauri 並保留其他轉接方案，M0 為網頁與 Windows 技術驗收，非固定未來技術架構要求。
-- [原 Studio V2](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/Creator%20Studio%20V2%20%E8%A6%8F%E6%A0%BC.md) 的歷史優先序為 P0 基礎框架與回歸、P1 角色動畫反應、P2 系統測試發布。第二輪已記錄引用往返恢復選取、搜尋與捲動；各類反應維持既有執行資料；動畫時間軸及影格屬性、局部狀態覆寫、真實測試紀錄及發布回讀定位已有操作入口，實機觸控、刪除來源、規則一致性、逐項復原原因及底層錯誤定位仍須核對最新程式。
-- [原 PSD 規格](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/PSD%20%E5%8C%AF%E5%85%A5%E8%88%87%E6%9B%B4%E6%96%B0.md)：選用 MIT ag-psd 34.2.3（TypeScript、圖層 ID、群組、像素、記憶體限制），比較 PSD.js（CoffeeScript／Browserify）；原始參考 [ag-psd](https://github.com/Agamnentzar/ag-psd)、[PSD.js](https://github.com/meltingice/psd.js)。ImageMagick 6 原創 64×64 Body/Eye 分層測試涵蓋 Chromium 匯入、預覽、組裝、更新與商品。原紀錄列 Photoshop、Clip Studio Paint、Procreate、愛筆思、Krita 未驗收；既有交接另記 GIMP 3.0.4 通過。不得由舊結果推定最新版本或其他軟體通過。
-- 獨立歷史商品 Goodnight Otter 1.0.0（2026-12-01），來源提交 [05cc3d3](https://github.com/changmonica02/desktop-companion/commit/05cc3d3858bebdb24dc574409fb903bba7c2e3bf)，Blob b5521563495147772869aa888b1687a9e17b217d；原 Player 載入與效能測試直接讀取舊檔。從歷史專案修改、儲存、重開及匯出新品的完整證據仍須核對。
-- [原角色套件](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/%E8%A7%92%E8%89%B2%E5%A5%97%E4%BB%B6%E8%A6%8F%E6%A0%BC.md) 的候選目錄非現行 Sprite PETPACK1；維持 version:1 及 PETPACK1 相容契約，Live2D 候選封裝未定案。[原 Live2D 製作草案](https://github.com/changmonica02/ORDO-DOCS/blob/bbf536a5cc14810b5a3600afeb64f5f3fa88be87/Desktop-Companion/%E8%A6%8F%E6%A0%BC/Live2D%E8%A3%BD%E4%BD%9C%E8%A6%8F%E6%A0%BC.md) 參數、容量與合作條款維持草案。本次不修改產品程式、不重跑歷史測試、不變更授權原文。
-
-## 2026-12-05｜FICTIO｜正式規格整合
-
-- 使用者完整採用 FICTIO 八份文件方案。六份地圖補充與四份研究退場：有效產品要求按世界觀編輯器、地形、自然環境、水文、人文、保存及驗收歸類；原型、參數、實作與歷史驗收以本節及固定來源追溯，不升格成新需求。兩份 Azgaar 授權 Blob 完全相同，合併原文；原程式庫授權不變。
-- 角色卡新版三模式及舊測試資料不遷移優先；保留原奇幻、現代等功能能力，不要求舊格式；D&D／CoC 使用通用公式與元件而非特權表單。各功能文件明確權責，FICTIO 正式 Drive 保存優先於舊 NEXUS 離線創作描述。
-
-### 地圖原有工程及研究紀錄（發生於 NEXUS 開發期，非此次 FICTIO 驗收）
-
-| 原文件固定來源 | 歷史成果、限制與決策 |
-| --- | --- |
-| [世界推演改良](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/world-simulation.md) | 2026-11-20 指示不保留舊演算法雙版本；大陸面積份額、陸緣島群、洋流及海溫、預覽重用與進度改良；140 項測試及建置通過，1 項舊 lint 警告。非地球物理或外觀驗收。 |
-| [基礎地形](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/terrain-foundation.md) | 36,002 格穩定 ID、1 公尺高度、快照 v2 拒絕舊格式、岸線共用、平地排水及河網；種子42 高度種類 60→2950、同高 24.16%→0.27%、河流 733→1070（全球顯示244）；186 項測試及建置通過，資料繪圖非實機視覺驗收。 |
-| [編輯器](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/map-editor.md) | 原始基準5b59dcc；工具與顯示、七筆刷、生成與儲存、77 項測試及建置通過；Chromium socket 受阻；原河流表單、海岸入口與舊 Azgaar 依賴狀態非現況，後續向量編輯取代舊座標表單。 |
-| [總覽與河道](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/map-overview-river-editing.md) | 單一地表、總覽、雙欄圖層、向量編輯；21+12+9+52 項測試、型別建置及種子42 瀏覽器操作，353 河流；完整 Worker VM 曾 SIGKILL／heap 不足；PR #223 補測試、修高度截斷、岸線種子與測試記憶體、正式結果等待。 |
-| [河流批次](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/river-batch-editing.md) | 跨河連續修改、整批儲存、取消、草稿恢復及失敗重試；happy-dom 不等於真實觸控驗收。 |
-| [生態與高度](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E8%A6%8F%E6%A0%BC/%E5%9C%B0%E5%9C%96%E8%A3%9C%E5%85%85/ecosystem-and-height-session.md) | 潛在棲地、補水濕地、接縫與高度交易；種子42 1,036,800 像素中1超過門檻，700組接縫中17超過門檻，23種棲地；52項測試、型別及清單通過，Chromium及完整重型VM當時未完成；CI另揭露填色效能並修正。 |
-| [Azgaar 移植](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/AZGAAR-PORT-NOTES.md) | 九模板、群聚與重疊、軟限制改硬限制；6–8大陸與4–6提案、18/55/35及12%等均為歷史試驗值，不能覆寫現行規格；未正式驗收。 |
-| [大陸優先 V2](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/CONTINENTS-FIRST-V2.md) | 隔離原型先大陸後島群；不同世界類型面積預算、嚴格重疊、島群數量及失敗策略，未接入正式 Worker；取消25/32/45%目標僅原型，不當成現行決策。 |
-| [板塊海底](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/PLATE-SEAFLOOR-NOTES.md) | 原型大陸棚、坡、深海、洋中脊、海溝、海山；250/850 km與100公尺高度單位為舊實驗值；僅新建套用，未完成完整地質史。 |
-| [球面板塊](https://github.com/changmonica02/ORDO-DOCS/blob/49c5d569f0c8c303970e82cec1d3d8aaeaea6b54/FICTIO/%E7%A0%94%E7%A9%B6/TECTONIC-PLATES-NOTES.md) | 6–12主板塊、地殼、局部邊界、圖層；v1衍生資料、不修改高度，微板塊與人工修改未完成。 |
-
-原文包含完整命令、參考連結、限制及測試細節，保留於上述固定提交；不得將舊測試數量視為 FICTIO 目前通過結果。本輪未修改程式或環境。
-
-## 2026-12-05｜ORDO-DOCS、FICTIO｜世界觀規格及根目錄調整
-
-- 使用者確認世界觀與世界地圖是同一功能，屬同一編輯器。兩份主規格合併至 FICTIO/規格/世界觀.md，保留既有功能要求；地圖補充及研究暫不另行整併。
-- 使用者採用根目錄管理方案：原始來源.md、文件規範.md 分別搬移為 SOURCES.md、DOCUMENTATION.md；精簡 SQL 來源索引、更新產品索引及交接。整理前基準 [fb07f56](https://github.com/changmonica02/ORDO-DOCS/commit/fb07f56f54937de43ed04c08ee752a71e99d88bf)。
-- 本次僅調整中央文件庫，不變更產品程式、資料庫、部署或其他尚未確認的文件架構。
-
-## 2026-12-05｜ORDO、NEXUS、FICTIO、Desktop Companion｜文件集中與 Life V3 合併
-
-### NEXUS
-- [PR #244](https://github.com/changmonica02/Nexus/pull/244) 於台灣時間 08:28 合併 main，合併提交 [5982df3](https://github.com/changmonica02/Nexus/commit/5982df3de06c342b51ad65294a60a3e537ae5131)。Life V3 保留既有帳務、歷史及同步契約，完成本輪操作重構的合併。
-- 使用者調整合併條件：取消登入 Preview 後的人工驗收作為必要條件；手機、平板、桌面及真實帳號操作延至實際使用。最新提交的必要自動化檢查通過，人工驗收為略過／延後，不能寫成通過；正式部署不是由合併結果推定。
-
-### ORDO-DOCS｜集中管理
-- 第一批原產品文件退場：NEXUS main [0b94668](https://github.com/changmonica02/Nexus/commit/0b946681f2916e0d471463fe42fd14e7c986538b) 移除 55 份歷史 PNG 與 19 份已集中規格／研究文件；Desktop Companion Draft PR #1 [075606c](https://github.com/changmonica02/desktop-companion/commit/075606c932b5b77f8d29fcfd7b71493ae21bed01) 移除七份歷史 JPG 與五份完全相同的產品規格；FICTIO Draft PR #2 [917b8e5](https://github.com/changmonica02/ORDO-FICTIO/commit/917b8e5136692a7ff5937513151de94494c133eb) 移除三份已集中產品規格。合計 89 份（62 份截圖、27 份文字文件）；三庫 README 更新集中規格入口。保留授權、正式 SQL、驗證 SQL、測試素材與未核對文件；FICTIO、Desktop Companion 的 main 與 POC 分支未另行更動，不代表已全面退場。
-- 建立獨立私人文件庫。以 NEXUS 5982df3、FICTIO 65b358c、Desktop Companion a5c90ae 為原始來源基準，集中 62 份原始 Markdown／TXT 文件並建立來源索引；當時原文通過 Git Blob 核對。另有 91 份附屬資產僅保留固定來源連結，未實體集中。[原始集中提交 63d0128](https://github.com/changmonica02/ORDO-DOCS/commit/63d01280a628506d776e2c532a06428b1966724d)
-- 使用者取消重新摘要及重寫規格的方案，移除先前重寫的 44 份文件，改以保留原文、按功能合併與章節歸類為原則；新舊衝突依最新明確決策，未定案提案不升格。[84476e8](https://github.com/changmonica02/ORDO-DOCS/commit/84476e83b1ac97051d463515b2d1a8a372e7562c)
-- 完整合併八份生活文件，統一共用歷史；其後統一工程交接並移除獨立技術架構文件。使用者要求整個集中庫均不保留技術架構，而非僅取消架構檔名；正式產品規格與工程狀態分離。[a497670](https://github.com/changmonica02/ORDO-DOCS/commit/a497670729280baed2631045ebf55b0e4dfc9f58)／[38ac447](https://github.com/changmonica02/ORDO-DOCS/commit/38ac44799cdfecf41487d34cbb1df09d9bbb50e3)
-- 原 NEXUS 功能規格按產品重新分類，字典與學習字卡獨立；FICTIO 按產品、角色卡、世界觀、世界地圖、小說、創作資源庫、Google Drive 分開。ORDO 生態系及帳號規格合併；取消平行原文目錄，原始來源保留固定連結；HISTORY、HANDOFF 搬至根目錄。此階段文件數為 61，尚未完成全庫需求完整性及連結核對。[68eb079](https://github.com/changmonica02/ORDO-DOCS/commit/68eb0791b48f596f238f0c1cdca1676c43d3af1d)／[6162589](https://github.com/changmonica02/ORDO-DOCS/commit/61625891e1f720f2b63b37794c2b33adb2711493)／[44ca992](https://github.com/changmonica02/ORDO-DOCS/commit/44ca992a1939252e384a316ddc9ba7f3322b22eb)
-- 稽核 13 份驗收文件，先移除八份純工程紀錄，保留五份含產品條款或資料安全疑慮的文件。其後將五份有效條款納入生活、ORDO 帳號及拆分、FICTIO 產品、角色卡及 Drive 規格；必要工程狀態歸入 HANDOFF，取消獨立驗收資料夾，更新 README 及文件規範。文件數 61→53→48（依當時基準及刪除差異計算）。未定案的完整匯出、獨立備份及生活延伸方向仍維持待確認性質。[a498494](https://github.com/changmonica02/ORDO-DOCS/commit/a4984948f31629b256190aabc7e584ab77994946)／[39be9af](https://github.com/changmonica02/ORDO-DOCS/commit/39be9af20c811f641bda41a360c9d2bd6b08a08f)
-- 管理資料夾的文件規範及原始來源兩份文件經遠端讀取確認仍存在；行動 App 曾顯示空目錄，原因未確認，未重建或還原文件。
-- 後續提出整合地圖補充與研究、Creator Studio 與 Player 分工、生活章節重整、拆分文件歸併及管理文件移至根目錄等建議；當時尚未執行，不能視為已確認的新架構。以上文件集中作業未更動三個產品程式、正式資料庫或部署環境。
-
-## 2026-12-04｜NEXUS、FICTIO、Desktop Companion｜操作重構與獨立產品初版
-
-### NEXUS
-- [PR #243](https://github.com/changmonica02/Nexus/pull/243) 合併 main（3987bc9）：週期款項分為待處理、所有方案及付款紀錄，新增付款／收款確認、獨立詳情與逐人金額；生活自訂圖示退場，保留舊資料讀取相容。90 項生活測試及八組 Chromium 流程通過；實體 iPad 與真實帳號同步待驗，圖示清理正式套用狀態不由合併推定。
-- Life V3 開始於 [PR #244](https://github.com/changmonica02/Nexus/pull/244)：生活導覽改為今日、行事曆、財務、生活紀錄；手機底部導覽與全螢幕表單、固定底部操作列、標題整體可點選、浮動標籤、返回位置及草稿保護。財務改採固定自訂分攤金額，直接增刪成員、重用名稱與同幣別最近金額，支援方案複製、取消週期方案、跳過期別與撤銷交易；保護歷史結算及帳戶餘額。分批將共用操作擴展至清單、健康、字典與地圖，並加入回歸案例；當日仍為接續交付，最終合併見 12 月 5 日。
-
-### FICTIO
-- 新組織及獨立專案由使用者建立。前置稽核曾因組織授權切換而無法存取，後續恢復；部分身分及資料隔離概念驗證完成，但不代表真實跨產品認證、撤銷或 Drive 端對端測試通過。
-- [POC PR #1](https://github.com/changmonica02/ORDO-FICTIO/pull/1) 建立隔離驗證入口，並於 [43f95f9](https://github.com/changmonica02/ORDO-FICTIO/commit/43f95f97688271afa8a68ee376f479798aeda4a4) 補記使用者 Google Drive 與 Picker 操作實測。未切換 NEXUS 正式帳號或資料；完整拆分尚未放行。
-- 轉入正式產品開發，不再將擴充驗證台當作主要目標。[PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)／[65b358c](https://github.com/changmonica02/ORDO-FICTIO/commit/65b358c48101b4fded97f77d7b60602c776840b3) 交付初版獨立導覽、角色卡、世界觀、小說、Drive 私人資料儲存、素材管理及世界地圖生成／保存入口。重用原 NEXUS 地圖能力；完整編輯器、通用範本、公式、表格、衣櫃等仍待搬移。
-- 產品 Preview 已建立，驗證首頁、設定、角色卡入口及未授權狀態；五項產品測試通過。中央帳號完整驗證、公開角色卡及匿名圖片、外部素材、多人裝置衝突、備份中斷復原及正式資料遷移仍有缺口。Ready for Development 已達成，Ready for Split／Production 未達成；兩筆 PR 仍為 Draft。
-
-### Desktop Companion
-- [a5c90ae](https://github.com/changmonica02/desktop-companion/commit/a5c90aea146ffe702a4da6cbb979f2b5fe7ae471) 改用拖曳分隔線調整 Creator Studio 側邊面板，支援雙擊回復、鍵盤微調、觸控與窄畫面單側抽屜；不再使用面板內寬度滑桿。
-- Vercel Preview 登入保護阻擋線上實際操作驗收，不能以本機自動化結果代替實體平板、Windows 或 Live2D 完整驗收。使用者停止本輪 Creator Studio 工程；[PR #1](https://github.com/changmonica02/desktop-companion/pull/1) 仍為 Draft。
-
-## 2026-12-03｜ORDO、FICTIO、NEXUS、Desktop Companion｜產品拆分決策與製作流程
-
-### ORDO
-- 確立 ORDO 為母品牌及開發組織，不建立超級 App。NEXUS 與 FICTIO 為平行獨立產品，可各自安裝、使用及發布；共用帳號不等於共用登入狀態，不要求強制產品切換或統一首頁。
-- NEXUS 保留生活、財務、學習、公共字典、私人字卡與其他非創作工具；FICTIO 承接角色卡、世界觀、世界地圖、小說、範本與素材管理。Creator Studio 歸屬當時未定，不納入此次拆分。
-- ORDO Account 沿用既有 NEXUS UUID、Google 身分及權限，不要求重新註冊。登入與 Drive 授權分開，每個 ORDO 帳號綁一個 Drive，兩者 Google 帳號可不同；重新綁定不自動遷移。各產品獨立登出，單一產品資料刪除不等於中央帳號刪除。
-- 使用者確認舊創作項目均可捨棄，不要求舊創作資料相容；帳號、非創作資料、共用附件與原始 Drive 素材必須保留。採獨立組織／專案方向；前置稽核與可行性驗證先行，正式拆分尚未完成。
-
-### FICTIO
-- 確認 Google Drive 為唯一正式私人創作資料來源，雲端優先、自動儲存、跨裝置讀取、不設逐項同步開關、不提供正式離線創作或自有付費容量。短期草稿與儲存失敗保護須保留。
-- 系統資料與使用者可見素材分離；以角色及世界資料夾管理衣櫃、插圖、雜圖及世界觀素材。使用者可在 FICTIO 上傳管理圖片，也可直接在 Drive 整理同一原檔，取代早期全面唯讀構想。刪除創作項目移入垃圾桶，保留還原及資料保護。
-- 角色卡採通用自訂面板、使用／閱讀／版面設計三模式；一般、D&D、CoC 與官方／私人範本能力平等。資料值、欄位、元件及版面分離，支援自訂表格、公式、穩定引用與網格排版。衣櫃只管理完整套裝，不混搭衣物；中央立繪區只預留。
-- 公開角色卡只有私人／公開兩種狀態，公開即完整匿名唯讀，包含分頁、元件、公式、衣櫃及圖片；原卡保存後自動更新，公開與撤權只作用於該角色相關素材。不做部分公開、手動發布版本、密碼、期限或多人共編。
-- 初步稽核及官方文件可行性查證完成部分，隱藏資料區整區遺失、獨立備份、完整匯出、跨裝置競態等仍待驗證／決策，不把候選實作視為正式定案。未來跑團方向保留，當時不開發。
-
-### NEXUS
-- [PR #242](https://github.com/changmonica02/Nexus/pull/242) 合併 main（182675e）：Life V2 的日曆、週期款項與健康操作重構交付。87 項生活單元與整合、八組 Chromium 流程及建置通過。正式環境後續唯讀紀錄確認提前結算與期別條款的兩份遷移已登錄；實機與真實帳號同步仍待驗收。
-- 週期款項操作進一步整理與生活自訂圖示退場開始送審（PR #243），次日合併。
-
-### Desktop Companion
-- [3a37b6c](https://github.com/changmonica02/desktop-companion/commit/3a37b6c392dbaccce7749ab56d289edcb303f140) 接續 PSD 製作流程：分層預覽、可見圖層組裝、隱藏素材、透明裁切、重新匯入配對、保留原元件及引用、整筆復原。驗證修改版 PSD 到專案重載、商品封裝及 Player 載入；既有晚安水獺商品可載入。
-- 其後補驗舊版專案相容與實際 GIMP 輸出的分層 PSD；其他指定繪圖軟體輸出、實體平板、Windows 與 Live2D 仍待驗收。各軟體測試狀態依實際證據，不因 PSD 格式相同而推定全部相容。
-
-## 2026-12-02｜NEXUS、Desktop Companion｜Life V2 與 Creator Studio V2
-
-### NEXUS
-- Life V2 規格確認日曆年／月／週／日／清單檢視、日期詳情操作、保留既有行程手勢；週期款項成為獨立財務入口，健康整理為今日、飲食、紀錄、分析，生活總覽可配置。
-- [PR #242](https://github.com/changmonica02/Nexus/pull/242) 分批擴充方案成員、共同款項平均／固定／比例／自訂分攤、期別條件版本、成員退出後舊期欠款、多人多期批次結算、提前結算、部分付款與撤銷。歷史原支出關聯不足須人工核對。保留實際金流、個人負擔及待收待付的區別；次日合併。上述為當時 V2 方向，後續 V3 取代相衝突的操作方式。
-
-### Desktop Companion
-- 確認 Creator Studio V2 重構，將原九分頁改為角色、動畫、反應、系統、測試五工作區，商品發布獨立。以物件選取、畫布直接操作、左清單、右屬性、底部時間軸／測試紀錄為核心，支援跨工作區返回、復原重做、參照保護及觸控。
-- 原有角色製作與 Player 分離、既有專案及商品相容性維持。分批接通工作區、素材與階層搜尋、動畫引用導覽、反應摘要、狀態覆寫、測試診斷及商品錯誤定位；此階段不是完整 V2 或實機驗收。
-
-## 2026-12-01｜NEXUS、Desktop Companion｜財務、字卡及桌寵初版
-
-- 財務決策：收支整合交易與週期事項；資產保留資金帳戶、投資、負債，移除無既有紀錄的其他資產；週期交易支援多對象應收應付與累計、部分結算；投資採含費用實際金額，取消單價及每股成本輸入；改善鍵盤推薦、中文組字、彈窗及財務介面。接續 PR #241，尚待完整實作及驗收。
-
-- 使用者確認僅忘記卡（記憶狀態為忘記）正面顯示已發布字典英文例句，一般／新卡及模糊卡不顯示；不以忘記盒成員資格判定。背面、預載、排程與評分維持原規則。此為規格決策，程式待實作，未驗證部署。
-
-### NEXUS｜後續交付確認
-- [PR #241](https://github.com/changmonica02/Nexus/pull/241) 當日合併（96f12a9）：前述財務及字卡決策已進入該次交付。複習紀錄新增排序、記憶狀態及到期篩選，作答結果與記憶狀態分開；學習首頁依目前學習組統計，不受批次進度、複習上限或每日新卡額度影響。兩份財務遷移已套用，116 項學習測試及相關瀏覽器回歸通過；實體裝置及真實帳號同步待驗。
-
-### Desktop Companion
-- 產品規格 0.2：自主 2D 互動桌寵，初期 Q 版單角色，基礎 PNG 拆件與點擊、撫摸、捏臉、抓放；Live2D 為進階選項。行為、動作、互動、型態、狀態分離，支援文字與語音，養成為可開關的進階加購方向；定價、分潤、商城等未定案。
-- Creator Studio 作為內部角色製作中心，Player 為統一使用者端；角色套件可獨立版本更新並保留相容存檔。確認未來 Android／iOS 方向，當時優先桌面。
-- [e91a7b5](https://github.com/changmonica02/desktop-companion/commit/e91a7b5273a4ff0c830a124ec85d8b6e8a9e33d2) 改善連續撫摸、抓起擺動、樹狀圖層、畫布變換、反應摘要及復原／重做。其後補充自訂動畫、逐格、狀態覆寫、鍵盤、互動區域、物理、音訊及自主行為能力；原有商品及專案相容性保留。
-- [05cc3d3](https://github.com/changmonica02/desktop-companion/commit/05cc3d3858bebdb24dc574409fb903bba7c2e3bf) 驗證晚安水獺正式商品匯出與收藏庫；Player 規格包含本機收藏、版本、桌面常駐、置頂、系統匣、大小位置、音量及更新速率偏好。Live2D 美術協作、模型參數、原始檔保護及交付契約仍為草案，具體模型標準待第一隻客製角色驗證。
-
-## 2026-11-30｜字卡作答可靠性與生活管理第二輪體驗改善
+## 2026-11-30
 
 - 字卡續讀與換卡（PR #238）：優先讀取當次批次資料，必要時才查詢整組每日新卡額度及到期積壓。其他字卡變動不再使仍有效的當前作答過期；暫時性儲存中斷沿用原作答識別碼重試一次，評分、排程及待同步紀錄仍於同一本機交易提交，避免重複計入。
 - 字卡正面：顯示已連結公開詞條的英文例句，配置於單字下方，載入時維持原有單字位置；中文翻譯與衍生意思仍於背面顯示。
@@ -288,7 +62,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 ### Desktop Companion
 - [PR #1](https://github.com/changmonica02/desktop-companion/pull/1) 建立 M0 與初版 Creator Studio 工程分支。M0 針對合法測試模型的載入、動畫、參數及 Windows 執行環境展開驗證；當時不代表實機已驗收。後續成果依 12 月紀錄。
 
-## 2026-11-29｜生活管理全面重構與正式資料庫遷移
+## 2026-11-29
 
 - 生活管理整合（PR #234）：固定頂欄統一生活分頁名稱，移除頁內重複標題；日曆支援四種檢視及獨立任務期別，整合週期任務、習慣與健康／財務連動，保留各期執行紀錄。
 - 財務管理重構（PR #235，併入 #234）：統一為總覽、收支、資產、規劃及分析五個分頁，設定移至齒輪。週期收入、支出及轉帳與日曆連動，沿用舊訂閱識別及已入帳交易；帳戶轉帳不計入收支，貸款還款僅利息計入支出。目前及歷史淨資產分開計算，缺少歷史匯率或估值時不推測金額，生活總覽沿用財務隱私設定。
@@ -298,7 +72,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 自動化驗證：修正 PWA 離線測試的舊日曆操作入口及 CI 套件下載逾時問題，保留原有測試範圍與時限。完整 CI 16 組、74 項 Life 非瀏覽器測試及 Chromium／WebKit 各 8 個生活瀏覽器測試檔通過。
 - 合併與限制：#234 於當日合併 main，功能維持凍結；進階規則、公式、提醒統計、JSON 匯入及完整庫存還原不列本輪交付。55 項人工驗收、正式瀏覽器登入、Realtime 多裝置端到端操作及獨立大型資料效能測試仍待後續確認；正式前端部署狀態未核對，不以正式 SQL 套用或 CI 成功認定全部驗收完成。
 
-## 2026-11-28｜字卡學習介面與載入效能改善
+## 2026-11-28
 
 - 學習介面整理（PR #236）：移除頂欄分隔線、Session 相容提示及獨立離開按鈕與確認視窗；統一由學習組名稱左側的返回箭頭保存進度、結束 Session 並返回上一層，保留保存失敗重試及重複操作保護。
 - 字卡版面：依頂欄、底部操作區及實際可視高度置中字卡，修正正反面單字與發音按鈕的對齊，適配手機、平板、電腦及方向切換。
@@ -306,7 +80,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 驗證：112 項學習非瀏覽器測試、6 組 Chromium 瀏覽器測試、型別、ESLint 及正式建置通過，包含 6,300 張字卡的大型學習組啟動回歸。未修改排程演算法、Session 資料模型或資料庫。
 - 字卡置中與翻面修正（PR #237）：以單字本身為水平置中基準，發音按鈕依附右側且不影響單字位置，保留對齊及長字換行。翻面直接顯示答案，字典延伸內容背景載入，維持卡片外框穩定；評分與取得下一張字卡共用本機交易，減少重複讀取及不必要的第二輪開場同步。46 項相關測試、Chromium 回歸、型別及異動檔案 ESLint 通過，完整 CI 通過後於當日合併；實際裝置的載入速度與翻面體感仍須確認。
 
-## 2026-11-27｜生活管理整合、雙按鈕學習排程與操作介面改善
+## 2026-11-27
 
 - 學習排程調整（PR #232）：正式作答改為「忘記／記得」兩個按鈕，記憶狀態分為一般（含新卡）、模糊及忘記；忘記盒成員資格與記憶狀態分開。忘記保留於當次批次，記得退出批次；盒外忘記卡答對後轉模糊，模糊卡答對後轉一般。
 - 間隔設定：三種記憶狀態各有兩個可自訂間隔，忘記預設皆為 1 分鐘，記得依一般、模糊、忘記分別為 7 天、3 天、1 天。保留舊到期時間、作答事件、額度、未完成 Session 及歷史排程重播；不因改版重設既有學習進度。新增版本化 SQL 驗證，正式套用狀態須另行核對。
@@ -317,7 +91,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 每日操作流程：總覽可直接完成任務、習慣打卡、記帳及飲水；時間軸依實際發生時間排序。財務優先呈現支出、收入與帳戶轉帳操作，精簡圖表及空白狀態；計時器移至工具，保留原狀態與歷史。
 - 驗證與限制：上述三筆 PR 均於當日合併。#233 的完整 CI 16 組通過，另有 44 項生活資料、規則、同步及權限測試，以及 Chromium／WebKit 各 8 個生活瀏覽器測試檔通過。生活與學習相關正式資料庫 migration、正式部署及真人裝置驗收須分別確認；不以合併或隔離測試成功認定正式環境已完成。
 
-## 2026-11-26｜兩批冗餘程式清理、同步與 PWA 改善
+## 2026-11-26
 
 - 第一批程式清理（PR #228）：完成 NXS-AUD-001～031，移除舊 Azgaar 編輯器、嵌入式地圖區塊、舊人文操作、詞源路由及相關建置、翻譯與測試。保留新版全球地圖、正式演算法、第三方授權、地形比較工具及必要歷史資料驗證。
 - 字典舊匯入審核退役：統一使用常駐匯入審核，保留匯入工作階段、人工決策、失敗恢復及歷史封存。更新資料交換瀏覽器測試，驗證重新載入、重複匯入與批次發布。
@@ -328,14 +102,14 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 清理與驗證：兩批 PR 均於當日合併，合計淨減少 6,401 行（含測試、設定及相關資源，不含獨立 PR #227）；完整回歸各 16 組及球面網格專項通過，第一批另有 44 項本機學習測試通過。兩批清理未執行正式資料庫遷移或刪除使用者資料。
 - 使用者決定暫停全專案冗餘稽核，預計兩至三個月後再繼續。尚未完整檢查的本機儲存、備份、共用 API、角色範本、小說、生活管理、共用元件及套件依賴留待後續，新問題自 NXS-AUD-047 起編號；不視為全專案稽核已完成。
 
-## 2026-11-25｜字典管理、構詞分類與補充說明欄位退役
+## 2026-11-25
 
 - 構詞資料調整（PR #225）：移除詞條層級的概念編輯，保留原有義項所屬筆記；新增動詞、名詞、形容詞及可變類型的衍生分類，統一草稿驗證。
 - 字典管理介面改善（PR #226）：整理構詞篩選與功能切換選單，提供快速新增構詞，改善搜尋優先排序及反向關聯義項顯示。相關 Supabase migration 已套用，正式資料庫基本查詢已核對。
 - 補充說明欄位退役（PR #227）：移除舊欄位的編輯、資料模型、草稿及資料交換支援；正式資料庫 migration 已套用，確認舊資料表及公開函式引用已移除。
 - 開始第一批冗餘程式稽核及清理，建立 NXS-AUD-001～031；當日將 #227 成果整合至清理分支，尚未將第一批清理合併至 main，後續於 11 月 26 日完成驗收。
 
-## 2026-11-21｜人文地理工具與連續地圖編輯
+## 2026-11-21
 
 - 人文工具（PR #224）：左側工具列新增文化、國家、省份及道路；依球面地格與地形成本生成領域及道路，支援手動編輯、改名、顏色、儲存與復原。省份受國界限制，當時尚未加入人口、城鎮、政體、外交及航線。
 - 河流編輯：分為編輯資料與編輯向量，可連續移動控制點、跨河流累積修改、新增或刪除河道，最後統一儲存；保留取消、草稿恢復及失敗重試。移除關聯及月別衍生資料顯示，重新生成河網移至面板下方。
@@ -343,7 +117,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 生態與顯示改善：依月溫、季節水分、坡度、地勢及河湖補水推估 24 種潛在棲地，統一海陸遮罩，改善換日線及沿岸顯示；合併同類格網邊界並重用總覽影像，降低重複繪製成本。生態仍為簡化環境模型的程序推估。
 - 驗證：完整整合測試 15 組及球面網格專項通過，包含桌面／手機連續編輯及儲存流程。
 
-## 2026-11-20｜地圖介面、河網與操作效能
+## 2026-11-20
 
 - 地圖操作效能（PR #222）：調整河流線寬與河名縮放層級，拖曳及縮放期間沿用圖塊快取，停止操作後逐步補上細節。
 - 地圖介面整理（PR #223）：移除新增子地圖入口，限制單一地表；新增詳細資訊視窗與雙欄圖層開關，氣候改用完整名稱，區分地形與高度圖顯示，移除重複提示。
@@ -352,7 +126,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 
 - 世界推演補充：使用者要求直接更新現行自然生成，不建立舊地圖遷移、舊生成器保留或雙版本切換。大陸、島群、地形、水文與氣候推演的有效行為應由正式地圖規格承接；當時基礎地形完整比較仍待後續。
 
-## 2026-11-19｜全球自然生成、建立流程與同步修正
+## 2026-11-19
 
 - 球面自然生成（PR #200）：在 36,002 格球面 Grid 上整合 Azgaar 地形生成、板塊、海底地形、洋流、海溫、月溫與降水、柯本氣候、球面 Pack、河湖及 IUCN GET 第二層生態。參考 planet 的推演順序，未直接導入其平面推演程式。
 - 地圖資料：以 Grid 高程及版本為基礎，Pack 保留來源與集水面積；河湖保存穩定識別及幾何，重開不重新生成地形。生態為潛在環境分類，不代表實際物種分布。
@@ -376,7 +150,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 
 - 修正安卓單字發音問題
 
-## 2026-11-15｜單字編輯器與資料格式統一、新版全球地圖編輯器整合
+## 2026-11-15
 
 - 字典與學習字卡整合（PR #186）：完成單字衍生意思、中英文例句、共用記憶法、歷史詞源及公共筆記，並同步更新字典閱讀頁與學習字卡背面。
 - 詞形變化功能退役：移除獨立詞形變化的編輯、搜尋、匯入及資料庫功能，不轉換舊詞形資料；保留必要的歷史審核紀錄及前綴、字根、字尾變體。
@@ -390,7 +164,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 基本地圖操作：支援平移、縮放、海岸線顯示及地圖內容預覽。
 - 使用者確認先以新球面核心取代新建地圖與編輯入口，先交付生成、確認、保存與重開，所需功能後續再逐項適配 Azgaar，不以舊工具全部移植為前提。共用世界觀、附件、owner／CAS／同步契約及舊地圖資料保留；不先開發舊格式轉換，不決定高解析度資料權威。實作保留 Draft，正式切換仍須另行合併授權。
 
-## 2026-11-14｜全球地圖核心與海陸生成原型、舊功能與資料結構清理、字典與字卡版面規格整理
+## 2026-11-14
 
 - 全球地圖規劃（PR #185）：整理球面地圖、地形高度、海洋、海岸及地圖生成順序，確立先生成大陸，再逐步加入板塊、海底及自然環境。局部精細地圖暫緩實作。
 - 球面地圖核心（PR #188）：建立固定編號的球面格網、相鄰關係、面積與高度資料，並完成海陸判定、封閉低地辨識及海岸線計算。
@@ -407,14 +181,14 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 字典閱讀順序：單字與讀音、構詞、記憶法、各義項及衍生例句，最後顯示歷史詞源與筆記。
 - 學習字卡背面：核心意思使用較大字級，衍生意思與例句較小；手機直向單欄，平板或橫向畫面可雙欄排列。
 
-## 2026-11-13｜字典舊資料清理與分類更新
+## 2026-11-13
 
 - 舊構詞系統移除（PR #174）：正式移除舊版構詞、義項分組及相關編輯功能，全面採用新版資料格式。保留現有正式字典、詞條關聯、草稿自動儲存、人工審核與發布功能，不擅自重建或覆蓋正式內容。
 - 歷史待審核資料清理（PR #174）：經管理員授權，完成一次性清理，移除 3,796 筆未完成的編輯審核及 1,384 筆未決匯入項目，保留 4 筆已完成匯入紀錄。正式字典、私人字卡及學習進度不受影響；新產生的待審核資料仍須正常處理。
 - 構詞分類更新（PR #175）：正式啟用 10 大語意分類、58 個小分類，「派生構詞」獨立成類。舊分類若不符合新版規則，僅清除無效分類，不影響詞義、變體及關聯資料。
 - 正式資料核對：11 月 13 日確認字典詞條 6,347 筆、義項 10,856 筆、私人字卡 10,155 張、構詞義項 240 筆，無不合法分類。以上為當日數量，非固定值。
 
-## 2026-11-12｜學習、字典與構詞系統整合
+## 2026-11-12
 
 - 字典搜尋效能改善：修正字典列表因重複讀取大量資料而逾時的問題，改為先找出符合條件的詞條，再載入當頁內容。保留分類搜尋、變體搜尋、審核及權限功能；測試資料庫驗證通過，正式環境速度仍須實測。
 - 四階段功能整合：完成學習管理、字典閱讀、正式學習流程及構詞系統整合，於 11 月 12 日合併。
@@ -423,7 +197,7 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 字典清單與刪除修正：修正構詞重複顯示及待審核列表不一致問題。字典詞條若仍被官方學習集使用，禁止直接刪除並顯示原因，不強制移除或破壞既有關聯。
 - 統一構詞系統：整合前綴、字根及字尾管理，支援多個義項、變體、使用條件、歷史詞源及雙向單字關聯。統一字典導覽、分類與搜尋功能，沿用原有草稿、審核及發布流程。此階段原採 9 大類、42 小類，後於 11 月 13 日更新為 10 大類、58 小類。
 
-## 2026-11-06｜字典編輯、學習效能與匯入流程
+## 2026-11-06
 
 - 字典審核修復：修正待審核資料因舊格式差異而誤判版本過期、無法套用的問題。保留版本檢查與人工發布，不直接修改正式內容。
 - Android 英文發音改善：增加英文語音備援機制，降低 Android 無法取得語音清單時的播放失敗情況；Chrome 與已安裝 PWA 的實際效果仍待驗證。
@@ -434,8 +208,8 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 字典匯出與匯入改版：支援依單字、前綴、字根及待審核範圍匯出完整 JSON，提供分批處理、進度與重新下載。匯入時先分析資料，區分安全、待審核及不通過項目，允許逐項排除與比對，再選擇匯入安全項目或全部項目。
 - 匯入資料保護：安全新增資料進入草稿，修改既有資料仍須審核，正式內容依然人工發布。外部 AI 僅協助整理資料，不自動核准；只有確認安全取代成功，才結案對應舊審核紀錄。
 - Google 帳號選擇：登入時要求顯示 Google 帳號選擇畫面，不清除本機學習資料。
-  
-## 2026-11-05｜字典、字卡與學習功能調整
+
+## 2026-11-05
 
 - 字典與側欄精簡（PR #149）：字典詳情移除新增、數量及開啟私人字卡等操作；側欄分類功能整合回原有排序選單，保留私人字卡及正式字典關聯。
 - 待審核入口修復（PR #152）：管理員可從「開啟未審核詞條」進入獨立審核頁，並查看載入及錯誤提示；未直接改變審核權限或決策。
@@ -714,11 +488,3 @@ Draft PR #2 `3aa4c81` 新增以 NEXUS ES256 JWKS 驗證簽章、issuer、audienc
 - 補完開工前規格與工程環境規劃。
 
 ---
-
-## 2026-12-05｜FICTIO 編輯器資料介面與角色卡區塊移植
-
-在既有 FICTIO Draft PR #2 分支完成共用創作資料存取介面，將現有應用程式的版本儲存、素材讀取與管理、發布呼叫改由資料介面轉接 Google Drive adapter。移植 NEXUS 角色卡區塊資料核心，加入舊欄位惰性轉換、穩定識別碼、區塊排序／搬移與尺寸驗證；角色卡閱讀器可呈現多種既有元件類型，外部連結限制為 HTTP／HTTPS。來源資料不因閱讀轉換而寫回。
-
-產品提交：[`815c56f`](https://github.com/changmonica02/ORDO-FICTIO/commit/815c56fa9bddd6edae9f36712ec2aac9e5e50957)。GitHub Actions #68 建置與 30 項測試通過。固定 Preview `ordo-fictio-test.vercel.app` 已重新部署並回讀 HTTP 200；未切換 Production。
-
-本次未完成完整角色卡三模式與元件編輯介面，也未移植世界觀、地圖、小說及創作資源庫的完整編輯器元件。中央帳號與真實 Drive／公開分享驗收及拆分準備仍待完成；詳細接續狀態見 [handoff交接](./（必看）操作規範與流程/handoff交接.md)。
