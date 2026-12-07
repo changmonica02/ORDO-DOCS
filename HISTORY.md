@@ -1,5 +1,12 @@
 # ORDO — 共用歷史與決策紀錄
 
+## 2026-12-07｜FICTIO｜訪客資源預覽、角色欄位與驗收
+
+- 第二批提交 [9f66c33](https://github.com/changmonica02/ORDO-FICTIO/commit/9f66c331f5d5761061fbd2db1507fa24bfab98e7)，仍沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。建置、型別／語法檢查與 101 項測試通過。[Push #194](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47741183204)、[PR #195](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47741188829) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app/) 對應 READY 部署 `dpl_DCtDvYJLTTJRVr3WoUngvFJZv8Fd`。
+- 未登入也可預覽已發布版本的分頁、區塊、元件與表格欄位，回傳結構名稱及類型，保留私人欄位值、不寫入下載紀錄。模擬瀏覽器驗證訪客成功讀取結構。線上資料庫目前無公開資源，讀取任一分類回傳空清單，不存在的資源回應 404。
+- 角色卡補上日期、選擇、核取、色票欄位，以及滑桿、計數、使用次數和環形數值顯示。資料面板列出使用欄位的元件與公式，移除有依賴的表格欄列前提示影響，移除欄位或分數元件的顯示仍保留原欄位值。
+- 整合瀏覽器測試使用真實地圖 Worker、模擬 Drive／GIS，核對單份地圖生成、更新人文項目、重開後保留國家名稱和地形校驗碼，並比較 820 × 1180、390 × 844 的觸控後畫布變化。驗證 D&D 範本的武器表、法術分頁及退出後保留作品搜尋。實體裝置、真實 Google 帳號、逐元件驗收及空白卡完整重建三套範本仍待完成。
+
 ## 2026-12-07｜FICTIO｜Drive 工作階段、NEXUS 原地圖工作區與創作介面
 
 - 沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 更新至 [83c3e96](https://github.com/changmonica02/ORDO-FICTIO/commit/83c3e966d9856aff726ece794619833fd56124bf)。型別與語法檢查、完整建置、100 項測試通過。[Push #192](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47740251220) 與 [PR #193](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47740257696) 通過。[固定 Preview](https://ordo-fictio-test.vercel.app/) 已指向 READY 部署 `dpl_8ofRw1hNk7yNP7Usr76LiY7U52Km`，瀏覽器可開啟帳號設定。
