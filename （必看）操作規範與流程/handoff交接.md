@@ -71,6 +71,10 @@
 
 ## FICTIO
 
+### 新確認規格（2026-12-07，尚未實作）
+
+依 [Google Drive](../FICTIO/規格/Google%20Drive.md) 接續共用圖片集整改：維持 drive.appdata／drive.file，限定根資料夾及已授權後代，Picker 個別授權、穩定 Asset ID 與 SHA-256 精確復原、空值顯示、根資料夾復原及獨立公開副本；移除作品專屬素材及實體垃圾桶依賴。角色卡衣櫃改為邏輯套裝，保留中央預留與既有分頁配置。先稽核現有資料與公開權限、提出安全轉換及回復方案，舊原圖不得擅自處置；真實 Picker／多層歸屬、重新連結、雙裝置及公開撤權尚待驗收。下列已完成紀錄與舊素材架構測試屬歷史工程現況，不代表新版規格已交付。
+
 ### 角色卡分頁與編輯介面接續
 
 產品提交 [`611135c`](https://github.com/changmonica02/ORDO-FICTIO/commit/611135c6d1f04c11d9387de31c0512562acb0849) 接續 `83e9236`。本輪採用 ORDO-DOCS `effd9a9`。[固定 Preview](https://ordo-fictio-test.vercel.app/) 回讀 READY 部署 `dpl_AUH6TQLR4V6RPcbJN1sWXqKkkofi`。CI [Push #206](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47788143027) 與 [PR #207](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47788151861) 通過。
