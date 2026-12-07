@@ -71,11 +71,36 @@
 
 ## FICTIO
 
-### 新確認規格（2026-12-07，尚未實作）
+### 接續基準與授權（2026-12-07，台灣時間）
 
-依 [Google Drive](../FICTIO/規格/Google%20Drive.md) 接續共用圖片集整改：維持 drive.appdata／drive.file，限定根資料夾及已授權後代，Picker 個別授權、穩定 Asset ID 與 SHA-256 精確復原、空值顯示、根資料夾復原及獨立公開副本；移除作品專屬素材及實體垃圾桶依賴。角色卡衣櫃改為邏輯套裝，保留中央預留與既有分頁配置。使用者確認現有 FICTIO 內容均為可遺棄測試資料，不要求遷移舊作品、素材、套裝或索引，不保留雙套架構；可用新測資直接驗收。正式資料保護仍有效，不擅自清除實體檔案、帳號或其他產品資料；舊公開權限須按歸屬安全處理。接續 611135c 已完成的分頁成果，表格直接編輯、圖層拖曳與放置提示、容器排版、圖片裁切及真實帳號重整效能仍待處理；真實 Picker／多層歸屬、重新連結、雙裝置及公開撤權尚待驗收。下列已完成紀錄與舊素材架構測試屬歷史工程現況，不代表新版規格已交付。
+- 產品儲存庫 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product)，沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。本輪產品最新提交 [dee1910](https://github.com/changmonica02/ORDO-FICTIO/commit/dee1910c9c4e778cf8c96edb590c2e6055e779c0)，ORDO-DOCS 規格基準 `c0e767e`。不合併 PR、不切換正式環境。
+- [固定 Preview](https://ordo-fictio-test.vercel.app/) 已更新為 READY 部署 `dpl_FXVESmxWMUjWf1SxSFyCyX4sZ9gp`，對應產品提交 `dee1910`。Vercel Git 來源未用於此部署，直接從該提交上傳建置來源。
+- 依 [Google Drive](../FICTIO/規格/Google%20Drive.md)、[角色卡](../FICTIO/規格/角色卡.md)、[產品規格](../FICTIO/規格/產品規格.md) 接續。現有 FICTIO 創作及索引可捨棄，不遷移或保留雙套架構；正式資料保護仍有效，不清除原始 Drive 圖片、中央帳號或其他產品資料。
 
-### 角色卡分頁與編輯介面接續
+### 本輪工作與交付
+
+- 共用「FICTIO圖片集」已接上素材瀏覽、Picker 選圖、裝置上傳、角色卡／小說圖片引用及衣櫃邏輯套裝；索引使用穩定 Asset ID 與 Drive File ID，依 SHA-256 精確比對，圖片遺失保留引用並提供重新連結。並行圖片讀取合併同一操作中的重複請求，未快取略過索引版本核對。
+- 公開角色卡流程只複製已引用圖片至 FICTIO 發布副本，匿名權限只加在副本；撤權核對 FICTIO 所有權後清除發布副本。移除作品／頁面／圖片引用不會搬移、改名、覆寫或刪除私人原圖。
+- 退場作品素材及舊實體素材標記的剩餘程式；圖片集內子資料夾改為一般使用者資料夾，不帶舊素材標籤。未建立遷移工具。
+- 角色卡版面工具新增元件與區塊拖放前／後位置提示，橫向平板 860–1099 px 工作區面板改為內嵌排列；圖片元件可設定原始比例、正方形、4:5、16:9、完整顯示或填滿裁切。備份還原說明圖片沿用共用引用且不複製原圖。
+
+### 驗收
+
+| 環境 | 結果 |
+| --- | --- |
+| GitHub Actions | 對應 `dee1910` 的 Push [#317](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47829448517) 與 PR [#318](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47829463807) 均通過型別／語法檢查、建置與測試。 |
+| Vercel Preview | 部署 READY，固定 Preview 首頁 HTTP 200；已在未登入瀏覽器確認首頁與導覽載入。這是公開介面檢視，不代表 Drive 或 ORDO 帳號驗收。 |
+| 真實帳號／Drive／實體裝置 | 未執行。Preview 當時顯示 ORDO 未登入、Drive 未連結；真實 Picker、兩裝置、公開發布與撤權仍待測。 |
+
+### 剩餘工作與人工驗收
+
+- 完成共用圖片集在相冊、插圖、封面、小說、世界觀、模板、公開角色卡等圖片操作的逐流程核對；以專用測試帳號驗證 Picker 個別及批次授權、多層資料夾歸屬、SHA-256 還原、根資料夾改名／移動／刪除／還原／重建、跨作品引用、帳號隔離、雙裝置版本衝突及圖片失效空值。
+- 以真實帳號驗證整卡含圖公開、更新、隱藏頁面、撤權與跨角色共用副本；確認移除引用不影響私人原圖。
+- 角色卡待完成表格直接儲存格操作與公式結果區分、欄列與欄寬、容器自動高度／巢狀版面、跨容器排序與觸控拖放、元件閱讀呈現；以 OC、D&D、CoC 分別建立、編輯、保存及重開驗收。
+- 繼續全站介面一致性整理及桌面、平板、手機操作檢查。帳號／Drive 初始化仍需依同一測資及網路條件比較冷／暖快取、重新整理與產品內導覽的時間與請求數；本輪僅合併同時圖片讀取，未完成端到端前後量測。
+- 先前模擬效能數據仍只適用其原提交與條件，見下方前輪紀錄；不作為本輪真實效能驗收。需要使用者提供真實測試帳號的 ORDO 登入與 Drive 授權，以及兩台裝置操作時，先完成其他可執行項目後再集中安排。
+
+### 前輪角色卡分頁與編輯介面（產品提交 611135c）
 
 產品提交 [`611135c`](https://github.com/changmonica02/ORDO-FICTIO/commit/611135c6d1f04c11d9387de31c0512562acb0849) 接續 `83e9236`。本輪採用 ORDO-DOCS `effd9a9`。[固定 Preview](https://ordo-fictio-test.vercel.app/) 回讀 READY 部署 `dpl_AUH6TQLR4V6RPcbJN1sWXqKkkofi`。CI [Push #206](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47788143027) 與 [PR #207](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47788151861) 通過。
 - 空白卡只顯示單一普通頁，衣櫃可新增一次，既有插圖及雜圖移作普通圖片頁。移除頁面只隱藏顯示，私人資料保留配置、素材引用及套裝。重新顯示可復原原配置。公開快照排除隱藏頁內容及僅在其中使用的素材。檔案與資料夾照既有素材操作規格處理。
