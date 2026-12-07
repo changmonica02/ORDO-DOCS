@@ -5,7 +5,7 @@
 ## 2026-12-07
 
 - **FICTIO｜共用圖片集**：確認單一 Drive 圖片集、最小 OAuth 權限、跨作品引用、SHA-256 精確復原及獨立發布副本；取消私人實體素材垃圾桶與作品專屬資料夾，已更新正式規格；現有 FICTIO 內容確認為可遺棄測試資料，不要求舊格式遷移，正式資料保護不變。尚未實作及真實驗收。
-- **FICTIO｜共用圖片集與角色卡接續**：沿用既有 Draft PR #2，最新產品提交 [`3b44890`](https://github.com/changmonica02/ORDO-FICTIO/commit/3b44890bc22d982bb75a2e75c425c73dd09c8ad8)。修正巢狀與跨容器元件拖曳並阻止容器循環；已讀取圖片的 Drive 版本／SHA-256 變更時更新索引但保留穩定 Asset ID。Push [#321](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47832001249) 與 PR [#322](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47832015655) 的檢查、建置、測試通過。固定 Preview READY：`dpl_9DzmWKZMa5RicqkmVBUqxMSC7gHf`，HTTP 200。真實 Drive、帳號與多裝置操作仍待驗收。
+- **FICTIO｜共用圖片集與角色卡接續**：沿用既有 Draft PR #2，最新產品提交 [`a688cbb`](https://github.com/changmonica02/ORDO-FICTIO/commit/a688cbbe2971223cc12611d9c83655159728de91)。修正巢狀與跨容器元件拖曳並阻止容器循環；已讀取圖片的 Drive 版本／SHA-256 變更時更新索引但保留穩定 Asset ID；圖片集入口避免重複索引讀取並驗證子資料夾仍在授權範圍。Push [#323](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47849008630) 與 PR [#324](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47849018948) 的檢查、建置、測試通過。固定 Preview READY：`dpl_5FhKkYmjvBpmDNN81AWX2YqqPmHs`，HTTP 200。真實 Drive、帳號與多裝置操作仍待驗收。
 
 - **FICTIO｜角色卡分頁與操作**：空白卡從單一普通頁開始，衣櫃可選加入，既有插圖／雜圖以普通圖片頁顯示。移除頁面保留配置及原始素材，重新顯示可取回內容。調整建立流程、模板選擇、分頁與同步狀態，通過 110 項測試及四種模擬瀏覽器尺寸的分頁操作回歸。
 
