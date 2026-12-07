@@ -1,5 +1,9 @@
 # ORDO — 共用歷史與決策紀錄
 
+## 2026-12-07｜FICTIO｜全站版面、世界觀定位及載入效能決策
+
+使用者確認新版錄影分析的整改方向，唯排除首頁標題／快速建立重排與依作品類型調整封面比例兩項。保留現有首頁品牌及配置、封面比例。世界觀即世界地圖，直接進入原 NEXUS 地圖編輯器，不設獨立正文及通用區塊中介頁；保留人文條目及舊資料。補齊作品刪除入口、全站頂欄／導覽／共通元件、角色卡底部橫向分頁與版面工具、衣櫃獨立工作區。Drive 連線分離授權、初始化、索引與同步；衣櫃避免反覆查詢所有套裝，採選取優先、快取與按需載入。效能目標與量測方式列於 Handoff，非已驗證結果。更新既有正式規格及下一輪交接，未修改產品程式或執行驗收。
+
 ## 2026-12-07｜FICTIO｜訪客資源預覽、角色欄位與驗收
 
 - 第二批提交 [9f66c33](https://github.com/changmonica02/ORDO-FICTIO/commit/9f66c331f5d5761061fbd2db1507fa24bfab98e7)，仍沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。建置、型別／語法檢查與 101 項測試通過。[Push #194](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47741183204)、[PR #195](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47741188829) 通過，[固定 Preview](https://ordo-fictio-test.vercel.app/) 對應 READY 部署 `dpl_DCtDvYJLTTJRVr3WoUngvFJZv8Fd`。
