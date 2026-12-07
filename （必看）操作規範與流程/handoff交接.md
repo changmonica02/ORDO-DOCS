@@ -73,8 +73,8 @@
 
 ### 接續基準與授權（2026-12-08，台灣時間）
 
-- 產品儲存庫 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`，沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。最新產品提交 [44f7dc4](https://github.com/changmonica02/ORDO-FICTIO/commit/44f7dc437a852a05037f5390926fb0f4e36be6b9)，前序提交 [1d2b479](https://github.com/changmonica02/ORDO-FICTIO/commit/1d2b479e73278ffc2564a6ff03ee652cfd32ee1d)；本輪規格基準 ORDO-DOCS main `678426e`（AI 實作準則 blob `2705beb`）。PR 仍開啟且為 Draft，未合併。不切換正式環境。
-- [固定 Preview](https://ordo-fictio-test.vercel.app/) 已更新為 READY 部署 `dpl_HFixrB37iSr7uKorRT6E3Rsom8tp`，對應產品提交 `44f7dc4`；固定網址首頁 HTTP 200。透過 Vercel 檔案部署遠端提交內容，未切換 Production。
+- 產品儲存庫 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`，沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。最新產品提交 [f37068d](https://github.com/changmonica02/ORDO-FICTIO/commit/f37068d80afb50917bab35ba270c157dc192cd79)，本輪基準提交 [44f7dc4](https://github.com/changmonica02/ORDO-FICTIO/commit/44f7dc437a852a05037f5390926fb0f4e36be6b9)；本輪規格基準 ORDO-DOCS main `678426e`（AI 實作準則 blob `2705beb`）。PR 仍開啟且為 Draft，未合併。不切換正式環境。
+- [固定 Preview](https://ordo-fictio-test.vercel.app/) 已更新為 READY 部署 `dpl_EvpAjaunSZbYuP23sTvwVpAe5QUG`，對應產品提交 `f37068d`；固定網址首頁 HTTP 200。透過 Vercel 檔案部署遠端提交內容，未切換 Production。
 - 依 [Google Drive](../FICTIO/規格/Google%20Drive.md)、[角色卡](../FICTIO/規格/角色卡.md)、[產品規格](../FICTIO/規格/產品規格.md) 接續。現有 FICTIO 創作及索引可捨棄，不遷移或保留雙套架構；正式資料保護仍有效，不清除原始 Drive 圖片、中央帳號或其他產品資料。
 
 ### 本輪工作與交付
@@ -82,13 +82,13 @@
 - 共用「FICTIO圖片集」已接上素材瀏覽、Picker 選圖、裝置上傳、角色卡／小說圖片引用及衣櫃邏輯套裝；索引使用穩定 Asset ID 與 Drive File ID，依 SHA-256 精確比對，圖片遺失保留引用並提供重新連結。並行圖片讀取合併同一操作中的重複請求，未快取略過索引版本核對。
 - 公開角色卡流程只複製已引用圖片至 FICTIO 發布副本，匿名權限只加在副本；撤權核對 FICTIO 所有權後清除發布副本。移除作品／頁面／圖片引用不會搬移、改名、覆寫或刪除私人原圖。
 - 退場作品素材及舊實體素材標記的剩餘程式；圖片集內子資料夾改為一般使用者資料夾，不帶舊素材標籤。未建立遷移工具。
-- 角色卡版面工具新增元件與區塊拖放前／後位置提示，橫向平板 860–1099 px 工作區面板改為內嵌排列；圖片元件可設定原始比例、正方形、4:5、16:9、完整顯示或填滿裁切。巢狀元件移動改為遞迴定位來源與目標，支援跨巢狀容器排序並阻止把容器移入自身後代。讀取圖片時核對 Drive 版本與 SHA-256；外部覆寫會更新既有 Asset ID 的指紋，無 Drive 雜湊時僅對已開啟且版本改變的單張圖片計算。圖片集頁避免重複讀取初始化索引，開啟資料夾前重新驗證其位於目前根目錄下；外部移動後不列出越界內容。備份還原說明圖片沿用共用引用且不複製原圖。 容器設計面板加入直向／多欄排列、欄數、間距、標題顯示、內容寬度與自動高度控制；容器外觀邊框設定會套用至實際版面。
+- 角色卡版面工具新增元件與區塊拖放前／後位置提示，橫向平板 860–1099 px 工作區面板改為內嵌排列；圖片元件可設定原始比例、正方形、4:5、16:9、完整顯示或填滿裁切。巢狀元件移動改為遞迴定位來源與目標，支援跨巢狀容器排序並阻止把容器移入自身後代。讀取圖片時核對 Drive 版本與 SHA-256；外部覆寫會更新既有 Asset ID 的指紋，無 Drive 雜湊時僅對已開啟且版本改變的單張圖片計算。圖片集頁避免重複讀取初始化索引，開啟資料夾前重新驗證其位於目前根目錄下；外部移動後不列出越界內容。備份還原說明圖片沿用共用引用且不複製原圖。 容器設計面板加入直向／多欄排列、欄數、間距、標題顯示、內容寬度與自動高度控制；容器外觀邊框設定會套用至實際版面。 表格一般編輯模式直接編輯儲存格，公式輸出保留唯讀，圖片儲存格保留縮圖並可更換現有圖片；新增角色卡表格直接編輯與圖片選取測試。
 
 ### 驗收
 
 | 環境 | 結果 |
 | --- | --- |
-| GitHub Actions | 對應 `44f7dc4` 的 Push [#338](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47865478582) 通過型別／語法檢查、建置與測試；本提交沒有可確認的獨立 PR workflow run。 |
+| GitHub Actions | 對應 `f37068d` 的 Push [#344](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47868972180) 通過型別／語法檢查、建置與測試，含新增的表格直接編輯／圖片選取測試；本提交未見獨立 PR workflow run。 |
 | Vercel Preview | 部署 READY，固定 Preview 首頁 HTTP 200；未登入瀏覽器可開啟圖片集入口，頁面正確要求連結 Drive。瀏覽器顯示 ORDO 未登入、Drive 未連結；這是公開介面檢視，不代表帳號或 Drive 驗收。 |
 | 真實帳號／Drive／實體裝置 | 未執行。Preview 當時顯示 ORDO 未登入、Drive 未連結；真實 Picker、兩裝置、公開發布與撤權仍待測。 |
 
