@@ -8,7 +8,7 @@
 
 ### 舊文件退場與正式驗證
 
-[退場前完整 Nexus 文件樹](https://github.com/changmonica02/Nexus/tree/0b946681f2916e0d471463fe42fd14e7c986538b/docs) 保存原 SPEC、ARCHITECTURE、HANDOFF、HISTORY、字典及地圖規格與 Life 發布資料包。原技術契約、遷移映射與歷史證據可由固定版本追溯。清理 [PR #245](https://github.com/changmonica02/Nexus/pull/245) 將原 Life 驗證 SQL 原樣移至測試 fixture，正式 Migration 不變。
+[退場前完整 Nexus 文件樹](https://github.com/changmonica02/Nexus/tree/0b946681f2916e0d471463fe42fd14e7c986538b/docs) 保存原 SPEC、ARCHITECTURE、HANDOFF、HISTORY、字典及地圖規格與 Life 發布資料包。原技術契約、遷移映射與歷史證據可由固定版本追溯。已合併的清理 [PR #245](https://github.com/changmonica02/Nexus/pull/245) 將原 Life 驗證 SQL 原樣移至測試 fixture，正式 Migration 不變。
 
 ### 附屬資產
 
