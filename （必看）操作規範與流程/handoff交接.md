@@ -1,6 +1,6 @@
 # handoff 交接 — ORDO 共用工程
 
-更新：2026-12-08（台灣時間）。依 [docs文件規範](docs文件規範.md) 及 [ai實作準則](ai實作準則.md) 維護。本文件記錄工程現況與接續資訊，不新增實作、合併或發布授權。歷史見 [HISTORY](../HISTORY.md)；[整理前固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/c358b84ff26a95b5a151ed78e551bf598cff4ce4/HANDOFF.md)。
+更新：2026-12-09（台灣時間）。依 [docs文件規範](docs文件規範.md) 及 [ai實作準則](ai實作準則.md) 維護。本文件記錄工程現況與接續資訊，不新增實作、合併或發布授權。歷史見 [HISTORY](../HISTORY.md)；[整理前固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/c358b84ff26a95b5a151ed78e551bf598cff4ce4/HANDOFF.md)。
 
 ## 共用交接須知與格式
 
@@ -73,17 +73,19 @@
 
 ### Drive 持久綁定修正（2026-12-08）
 
-- 接續文件基準 `d86e4d7` 及產品 `e5ceac0`。實作提交 [`410f566`](https://github.com/changmonica02/ORDO-FICTIO/commit/410f566f3d2d602b8c97029cb364e5bae442834e)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。行為見 [Google Drive §7](../FICTIO/規格/Google%20Drive.md#7-授權與營運)。
-- 舊版使用短期 GIS 權杖及瀏覽器保存，沒有更新權杖，恢復流程又依賴公開角色卡 API 的鎖與可用性。新版使用原 Google OAuth 用戶端、授權碼、PKCE 與離線授權；FICTIO Supabase 依中央 UUID 儲存加密憑證，序列化更新。Drive 私人工作區透過獨立 API 恢復。換綁於新帳號初始化完成後生效，原帳號所有公開卡及 FICTIO 圖片撤權完成後才可換綁或解除。
-- FICTIO 預覽資料庫已登錄 `20261208143942_fictio_persistent_drive`。保留一筆既有綁定，尚無可更新授權。已核對長期憑證 RPC 僅允許伺服器角色呼叫。另套用 `20261208144834_protect_fictio_drive_binding`，防止仍在線的舊版服務移除已升級綁定。既有連結需以原 Drive 帳號完成一次授權。如需回退，應先撤除保護舊版的第二筆遷移，再回退持久憑證遷移。回退會保留有效的 Drive 身分並清除長期憑證。
-- Vercel 專案 `ordo-fictio-poc` 的 Preview 已設定 `FICTIO_DRIVE_CLIENT_ID`、`FICTIO_DRIVE_REDIRECT_URI`、`FICTIO_DRIVE_TOKEN_KEY`；管理者已依 Google Console 與 Vercel 畫面確認新增回呼網址 `https://ordo-fictio-test.vercel.app/api/drive-connection` 及 `FICTIO_DRIVE_CLIENT_SECRET`（Sensitive、Preview），密鑰內容及真實交換尚未驗證。加密金鑰須跨部署保留。Audience 已確認 External／Testing，發布按鈕尚不可用，Branding 首頁與政策網址空白。待核對 Drive API、實際 scopes、網域所有權及 Google 發布要求；設定完成後重新部署並驗收。
-- 117 項測試、型別檢查與建置通過。Drive 瀏覽器回歸已覆蓋公開服務故障時載入私人作品、暫時錯誤保留綁定與撤權後要求原帳號授權。整套瀏覽器回歸仍在角色卡新增元件入口逾時，Drive 專項已先通過。見 [PR CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48085951429)。[獨立 Preview](https://ordo-fictio-67ym3h02x-lalala16.vercel.app/#settings) 為 READY（應用程式提交 `ed2152f`，後續提交僅新增資料庫保護與測試），固定 [Preview](https://ordo-fictio-test.vercel.app/) 仍為既有版本，待 OAuth 設定與驗收後切換。真實帳號重新整理、重新登入、跨裝置、到期恢復、換綁／解除及匿名含圖分享仍待驗收。
+- 沿用產品提交 [`410f566`](https://github.com/changmonica02/ORDO-FICTIO/commit/410f566f3d2d602b8c97029cb364e5bae442834e)、`feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。Drive 綁定以中央 ORDO UUID 關聯，必要授權憑證由服務端加密保存並供更新權杖流程使用；私人工作區透過獨立 Drive 連線 API 恢復，避免依賴公開角色卡服務。
+- FICTIO 預覽資料庫已套用持久綁定遷移及舊版解除綁定保護，既有綁定保留。帳號設定支援原 Google 帳號重新授權、確認後換綁及解除；原 Drive 仍有公開卡或待撤權素材時，必須先完成撤權。
+- Vercel Preview 已確認存在 Drive Client ID、回呼網址、Client Secret 及 token 加密金鑰等變數；僅核對名稱與 Preview 目標，未讀取密鑰值。Google OAuth 為 External／Testing，管理者已設定回呼及 Client Secret；實際 OAuth 同意、refresh token 更新及跨裝置仍待真人帳號驗收。
+- CI 的程式檢查、建置、單元測試與 Chromium 回歸通過，涵蓋私人工作區不依賴公開服務、暫時錯誤保留綁定、公開閱讀與頁面分頁。最後驗收：[GitHub Actions #448](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48184080208)。固定 Preview 已切換至下方本輪 READY 部署；Production、OAuth 發布及 PR 合併均未操作。
 
-### 公開資訊與 OAuth 發布準備（2026-12-08，僅規格）
+### 公開資訊與 OAuth 發布準備（2026-12-09）
 
-- 使用者確認六個公開資訊頁面及配置，正式要求見 [產品規格](../FICTIO/規格/產品規格.md#公開資訊頁面)、[Google Drive](../FICTIO/規格/Google%20Drive.md) 及 [ORDO 生態系規格](../ORDO/生態系規格.md)。產品分支 `410f566` 的檔案樹未發現獨立公開資訊頁面；本次僅更新文件，未修改產品程式或部署。
-- 接續 Draft PR #2 實作六頁及入口，共用現有部署，不新增後端或資料庫；驗證匿名存取、直接網址、重新整理、響應式導覽、私人資料隔離。核對實際資料行為、第三方授權、Google 最新品牌與網域要求；法律內容與管理者資訊待確認，不擅自購買網域、發布 OAuth、切換 Production 或合併 PR。
-- 待新版 Preview 建置、角色卡新增元件逾時回歸修正及固定 Preview 切換後，提供實際 Branding 網址與人工設定步驟，接續原帳號一次授權及持久綁定真實驗收。Testing 的七天限制仍存在，正式長期授權尚未驗收。
+- 依 ORDO-DOCS `10bbd988` 及既有 FICTIO 正式規格，接續 `feature/fictio-v1-product`／Draft PR #2。以既有靜態建置輸出六頁：`/about/`、`/privacy/`、`/terms/`、`/help/`、`/data-deletion/`、`/licenses/`。登入入口、帳號設定及「關於 FICTIO」提供導覽；頁面不載入私人工作區、ORDO 登入或 Drive 初始化，第三方相依套件授權文字於建置時產生。
+- 六頁已通過匿名直接進入、重新整理、完整導覽、手機寬度無水平溢位及不呼叫私人 API 的瀏覽器檢查；公開角色卡瀏覽器回歸亦通過。固定 [Preview](https://ordo-fictio-test.vercel.app/) 已指向 READY 部署 [`dpl_2h8DSSCiHompJ6mJxJByGM4BdHgF`](https://vercel.com/lalala16/ordo-fictio-poc/2h8DSSCiHompJ6mJxJByGM4BdHgF)，獨立部署網址為 <https://ordo-fictio-c2o61z5l1-lalala16.vercel.app/>。根路徑、六頁及 `/world-map-notices.txt` 固定網址均回應 HTTP 200。PR CI #448 通過；分支最新提交 `1a15207`。
+- Google Auth Platform 網址欄位候選：首頁 `https://ordo-fictio-test.vercel.app/about/`；隱私權政策 `https://ordo-fictio-test.vercel.app/privacy/`；服務條款 `https://ordo-fictio-test.vercel.app/terms/`；回呼 URI `https://ordo-fictio-test.vercel.app/api/drive-connection`；授權網域欄位值 `ordo-fictio-test.vercel.app`。回呼和 Preview OAuth 設定已由管理者完成。首頁與政策網址需同一個可公開、可驗證且由營運者控制的網域；目前 Vercel 共用子網域的所有權資格未證實，須由管理者在 Search Console／OAuth Console 實際驗證；若不能驗證，需改用已擁有並映射到 Vercel 的網域。
+- 目前 scope 為 `drive.appdata` 與 `drive.file`，Google 將兩者列為非機密 scope；不需擴大 scope，也未要求敏感或受限制 scope 審查。External／Testing 的測試使用者上限為 100；非基本 scope 授權的 refresh token 七天後會到期。正式 External 應用仍需品牌驗證。依 [Google 品牌驗證要求](https://support.google.com/cloud/answer/13464321)、[網域驗證說明](https://support.google.com/cloud/answer/13804266)、[Drive scope 分類](https://developers.google.com/workspace/drive/api/guides/api-specific-auth?hl=zh-tw) 及 [External／Testing 限制](https://support.google.com/cloud/answer/15549945) 核對。
+- 隱私權、服務條款、資料刪除及第三方授權頁按目前程式與資料行為撰寫。正式公告前待營運者集中確認：法定名稱、聯絡地址／方式、支援信箱、生效日、適用法律；Google API 資料處理供應商名單；ORDO 帳號刪除管道、服務端紀錄刪除範圍及申請處理期限。頁面目前明示待確認資訊，完成前不應當成已核定法律公告。
+- 真實 Google 帳號持久授權尚未驗收。管理者／使用者需在固定 Preview 以原綁定 Google 帳號授權一次，核對重新整理、登出再登入及第二裝置是否沿用同一綁定，並記錄 Testing 七天後到期行為。正式長期授權結果只能在管理者完成 Google 品牌驗證及發布後另行驗收。
 
 ### 介面規劃（2026-12-08，僅規格）
 
