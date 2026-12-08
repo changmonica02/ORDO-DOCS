@@ -2,6 +2,10 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-09
+
+- **FICTIO｜Drive OAuth 診斷**：確認 Google 權杖端點拒絕 Preview 的 OAuth 用戶端憑證，補齊分階段診斷及回歸測試；更新憑證、固定 Preview 切換及真實帳號驗收待完成。見 [交接](./（必看）操作規範與流程/handoff交接.md#fictio)。
+
 ## 2026-12-08
 
 - **FICTIO｜公開資訊與 OAuth**：完成六個匿名公開資訊頁、共用版面與工作區導覽，依實際資料行為完成 Google Drive 資料使用、刪除及第三方授權揭露；CI 的六頁匿名／手機檢查與角色卡瀏覽器回歸通過（Actions #448）。固定 Preview 已切換至新版，Production、OAuth 發布及 PR 合併未操作。法律與營運者欄位待確認；Vercel 共用子網域所有權能否通過 Google 驗證尚未確認，真人 Drive 持久授權待驗收。詳見 [交接](./（必看）操作規範與流程/handoff交接.md#fictio)。
