@@ -71,11 +71,13 @@
 
 ## FICTIO
 
-### Drive 持久綁定修正（2026-12-08，規格與文件）
+### Drive 持久綁定修正（2026-12-08）
 
-- 使用者回報固定 Preview 在 ORDO 已登入時反覆 Drive 連線失敗，公開角色卡服務亦異常；真實產品驗收未通過，根因尚待查證。正式行為見 [Google Drive](../FICTIO/規格/Google%20Drive.md)、[產品規格](../FICTIO/規格/產品規格.md) 與 [ORDO 生態系](../ORDO/生態系規格.md)。持久綁定、原帳號自動恢復及手動換綁為本輪確認要求。
-- 文件修改接續產品 `752f272`，四份工程文件修正至 `e5ceac03d5299ff97d7cf4c676d01c1a98b29946`，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。短期 GIS 權杖方案僅為歷史驗證，不得代替正式持久授權；舊模擬通過不代表真實驗收完成。
-- 後續實作須核對服務端持久綁定與憑證更新、OAuth 發布狀態及實際部署設定、公開服務錯誤隔離，依正式規格完成真實帳號與跨裝置驗收。本次僅修改文件，不修改程式、資料庫、部署或擴張權限；實作依另行授權接續。
+- 接續文件基準 `d86e4d7` 及產品 `e5ceac0`。實作提交 [`3188c56`](https://github.com/changmonica02/ORDO-FICTIO/commit/3188c56683f586e08e17afa32c00d1ed37090f10)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。行為見 [Google Drive §7](../FICTIO/規格/Google%20Drive.md#7-授權與營運)。
+- 舊版使用短期 GIS 權杖及瀏覽器保存，沒有更新權杖，恢復流程又依賴公開角色卡 API 的鎖與可用性。新版使用原 Google OAuth 用戶端、授權碼、PKCE 與離線授權；FICTIO Supabase 依中央 UUID 儲存加密憑證，序列化更新。Drive 私人工作區透過獨立 API 恢復。換綁於新帳號初始化完成後生效，原帳號所有公開卡及 FICTIO 圖片撤權完成後才可換綁或解除。
+- FICTIO 預覽資料庫已登錄 `20261208143942_fictio_persistent_drive`。保留一筆既有綁定，尚無可更新授權。已核對長期憑證 RPC 僅允許伺服器角色呼叫。既有連結需以原 Drive 帳號完成一次授權。回復 SQL 會保留有效 Drive 身分並清除新增的加密憑證；除非決定回退至短期授權，勿執行。
+- Vercel 專案 `ordo-fictio-poc` 的 Preview 已設定 `FICTIO_DRIVE_CLIENT_ID`、`FICTIO_DRIVE_REDIRECT_URI`、`FICTIO_DRIVE_TOKEN_KEY`，尚缺 `FICTIO_DRIVE_CLIENT_SECRET`（Sensitive、Preview）。加密金鑰須跨部署保留。Google Cloud Console 本工作階段無法存取，尚待專案管理者在 Google Auth Platform 的 Clients 中核對原 Web 用戶端（ID 前綴 `160395590924-`），登錄 `https://ordo-fictio-test.vercel.app/api/drive-connection` 為 Authorized redirect URI，將對應密鑰設定到 Vercel，並核對 Drive API、`drive.file`、`drive.appdata` 與 Audience 發布狀態。External／Testing 的 Drive 更新權杖有七日限制；若需長期使用，依 Google 流程發布至 In production。設定後重新部署並驗收。
+- 117 項測試、型別檢查與建置通過。獨立 Preview 供部署驗證，固定 [Preview](https://ordo-fictio-test.vercel.app/) 仍為既有版本，待 OAuth 設定與驗收後切換。真實帳號重新整理、重新登入、跨裝置、到期恢復、換綁／解除及匿名含圖分享仍待驗收。
 
 ### 介面規劃（2026-12-08，僅規格）
 
