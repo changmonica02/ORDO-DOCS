@@ -73,11 +73,11 @@
 
 ### Drive 持久綁定修正（2026-12-08）
 
-- 接續文件基準 `d86e4d7` 及產品 `e5ceac0`。實作提交 [`3188c56`](https://github.com/changmonica02/ORDO-FICTIO/commit/3188c56683f586e08e17afa32c00d1ed37090f10)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。行為見 [Google Drive §7](../FICTIO/規格/Google%20Drive.md#7-授權與營運)。
+- 接續文件基準 `d86e4d7` 及產品 `e5ceac0`。實作提交 [`410f566`](https://github.com/changmonica02/ORDO-FICTIO/commit/410f566f3d2d602b8c97029cb364e5bae442834e)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。行為見 [Google Drive §7](../FICTIO/規格/Google%20Drive.md#7-授權與營運)。
 - 舊版使用短期 GIS 權杖及瀏覽器保存，沒有更新權杖，恢復流程又依賴公開角色卡 API 的鎖與可用性。新版使用原 Google OAuth 用戶端、授權碼、PKCE 與離線授權；FICTIO Supabase 依中央 UUID 儲存加密憑證，序列化更新。Drive 私人工作區透過獨立 API 恢復。換綁於新帳號初始化完成後生效，原帳號所有公開卡及 FICTIO 圖片撤權完成後才可換綁或解除。
-- FICTIO 預覽資料庫已登錄 `20261208143942_fictio_persistent_drive`。保留一筆既有綁定，尚無可更新授權。已核對長期憑證 RPC 僅允許伺服器角色呼叫。既有連結需以原 Drive 帳號完成一次授權。回復 SQL 會保留有效 Drive 身分並清除新增的加密憑證；除非決定回退至短期授權，勿執行。
+- FICTIO 預覽資料庫已登錄 `20261208143942_fictio_persistent_drive`。保留一筆既有綁定，尚無可更新授權。已核對長期憑證 RPC 僅允許伺服器角色呼叫。另套用 `20261208144834_protect_fictio_drive_binding`，防止仍在線的舊版服務移除已升級綁定。既有連結需以原 Drive 帳號完成一次授權。如需回退，應先撤除保護舊版的第二筆遷移，再回退持久憑證遷移。回退會保留有效的 Drive 身分並清除長期憑證。
 - Vercel 專案 `ordo-fictio-poc` 的 Preview 已設定 `FICTIO_DRIVE_CLIENT_ID`、`FICTIO_DRIVE_REDIRECT_URI`、`FICTIO_DRIVE_TOKEN_KEY`，尚缺 `FICTIO_DRIVE_CLIENT_SECRET`（Sensitive、Preview）。加密金鑰須跨部署保留。Google Cloud Console 本工作階段無法存取，尚待專案管理者在 Google Auth Platform 的 Clients 中核對原 Web 用戶端（ID 前綴 `160395590924-`），登錄 `https://ordo-fictio-test.vercel.app/api/drive-connection` 為 Authorized redirect URI，將對應密鑰設定到 Vercel，並核對 Drive API、`drive.file`、`drive.appdata` 與 Audience 發布狀態。External／Testing 的 Drive 更新權杖有七日限制；若需長期使用，依 Google 流程發布至 In production。設定後重新部署並驗收。
-- 117 項測試、型別檢查與建置通過。獨立 Preview 供部署驗證，固定 [Preview](https://ordo-fictio-test.vercel.app/) 仍為既有版本，待 OAuth 設定與驗收後切換。真實帳號重新整理、重新登入、跨裝置、到期恢復、換綁／解除及匿名含圖分享仍待驗收。
+- 117 項測試、型別檢查與建置通過。Drive 瀏覽器回歸已覆蓋公開服務故障時載入私人作品、暫時錯誤保留綁定與撤權後要求原帳號授權。[獨立 Preview](https://ordo-fictio-67ym3h02x-lalala16.vercel.app/#settings) 為 READY（應用程式提交 `ed2152f`，後續提交僅新增資料庫保護與測試），固定 [Preview](https://ordo-fictio-test.vercel.app/) 仍為既有版本，待 OAuth 設定與驗收後切換。真實帳號重新整理、重新登入、跨裝置、到期恢復、換綁／解除及匿名含圖分享仍待驗收。
 
 ### 介面規劃（2026-12-08，僅規格）
 
