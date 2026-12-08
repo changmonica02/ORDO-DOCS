@@ -71,6 +71,17 @@
 
 ## FICTIO
 
+### 角色卡工作區重構（2026-12-08）
+
+- 採用 ORDO-DOCS `5781b65`。產品由 `d7ddc92` 推進至 [376a181](https://github.com/changmonica02/ORDO-FICTIO/commit/376a1813071ced64012b0548e3c5ff8b20ea38c2)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。
+- 編輯與檢視共用卡面及底部分頁。同一卡片切換模式保留頁面和正文捲動位置。浮動工具面板在平板與手機按需開啟，桌面可並排顯示。角色值與表格儲存格在正文直接修改，元件設定隨選取顯示；新增欄位、元件及區塊可就地進行。沿用普通頁、衣櫃唯一性、隱藏復原與封面規則。
+- 總覽分層呈現作品與搜尋控制。新增輕量作品選擇器、依來源返回及專屬分享、素材與儲存入口。作品狀態沿用實際 Drive 儲存結果，失敗可重試。資料模型、發布流程及既有 Migration 沿用。
+- [固定 Preview](https://ordo-fictio-test.vercel.app/#character) 對應 [376a181](https://github.com/changmonica02/ORDO-FICTIO/commit/376a1813071ced64012b0548e3c5ff8b20ea38c2)，部署 `dpl_42QxHWTm7p41iJuUtK5jEzbjttC9` 為 READY。既有 Vercel Git 來源仍回報 `incorrect_git_source_info`，沿用來源檔部署。線上確認首頁與角色卡入口可載入，測試瀏覽器尚未登入 ORDO 或連結 Drive。
+- 型別檢查、建置、113 項測試及 1366×850、1180×820、820×1180、390×844 Chromium 模擬通過。操作涵蓋直接新增／編輯欄位、作品搜尋、依來源返回、模式切換捲動保留、衣櫃、底部分頁建立／隱藏／復原、公開閱讀與世界地圖回歸。[Push #359](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47993620229) 與 [PR #360](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47993625323) 均通過。
+- 真實 ORDO／Drive 儲存、同步與匿名含圖發布及撤權，以及實體裝置操作仍待驗收。保留前次交接的其他範圍與待辦。
+
+### 前次接續與驗收資料
+
 ### 接續基準與授權
 
 - 2026-12-08（台灣時間）。本輪採用 ORDO-DOCS `861d89c`，產品由 `1bab8f2` 推進至 [`d7ddc92`](https://github.com/changmonica02/ORDO-FICTIO/commit/d7ddc922cad4408d896c7d99b462d06f9229f248)。分支 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) 持續使用。
