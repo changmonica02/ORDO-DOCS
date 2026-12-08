@@ -4,6 +4,8 @@
 
 ## 2026-12-08
 
+- **FICTIO｜Drive 啟動與共用工作區**：沿用 Draft PR #2，修正作品載入、浮動選單及角色卡分頁，接續角色表格、模板、衣櫃、世界觀人文條目、個人檢舉紀錄與垃圾桶。固定 Preview 已更新，Chromium 四尺寸與同條件 Drive 模擬量測完成；真實帳號與雙裝置仍待驗收，OC／D&D／CoC 完整模板依確認延後，見 [共用交接](./（必看）操作規範與流程/handoff交接.md#fictio)。
+
 - **FICTIO｜接續圖片集與角色卡操作**：沿用 Draft PR #2，補齊角色卡、衣櫃、小說封面及世界觀的共用圖片操作、原圖還原與表格直接編輯。GitHub Actions 通過，固定 Preview 已更新，真實帳號、跨裝置及效能量測待驗收，見 [共用交接](./（必看）操作規範與流程/handoff交接.md#fictio)。
 
 - **FICTIO｜共用圖片集與角色卡版面**：沿用 Draft PR #2，產品分支更新至 [`f37068d`](https://github.com/changmonica02/ORDO-FICTIO/commit/f37068d80afb50917bab35ba270c157dc192cd79)。新增一般編輯模式的表格儲存格直接編輯、公式唯讀與圖片欄位選取，保留編輯中的縮圖；另補容器排列／尺寸設定及圖片集範圍錯誤訊息。Actions PR [#344](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47868972180) 通過型別檢查、建置與測試。固定 [Preview](https://ordo-fictio-test.vercel.app/) READY，`dpl_EvpAjaunSZbYuP23sTvwVpAe5QUG` 對應最新提交，首頁 HTTP 200。`44f7dc4` 版瀏覽器確認角色卡與圖片集要求連結 ORDO／Google Drive；無真實授權帳號，Picker 與跨作品素材操作未驗收。Draft PR #2 未合併、Production 未切換；效能前後量測仍未完成。接續項目見 [handoff](./（必看）操作規範與流程/handoff交接.md#fictio)。
