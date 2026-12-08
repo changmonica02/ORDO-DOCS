@@ -71,6 +71,11 @@
 
 ## FICTIO
 
+### 介面規劃（2026-12-08，僅規格）
+
+- 已確認寬窄版首頁架構、浮動檢視排列面板、角色卡獨立網格方向、直接拖曳尺寸及精簡屬性面板、非浮動底部分頁；見 [產品規格](../FICTIO/規格/產品規格.md) 與 [角色卡](../FICTIO/規格/角色卡.md)。本次未修改產品程式、部署或驗收。
+- 待確認角色卡總覽細節、元件分類及專屬屬性、容器整併、欄位型別與引用入口、其他工作區；既有正式能力不因討論提案縮減。已核准參考圖目錄 docs/assets/ui-reference/，待取得可嵌入的確認版原型截圖；不得用現行缺陷截圖冒充目標介面。
+
 ### 角色卡編輯體驗與共用介面（2026-12-08）
 
 - 採用 ORDO-DOCS `3858cb4`，產品由 `376a181` 更新至 [`01f7047`](https://github.com/changmonica02/ORDO-FICTIO/commit/01f7047f797d7ebf6846a05b5988bf8bf02f2241)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。
