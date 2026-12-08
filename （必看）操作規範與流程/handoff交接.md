@@ -71,6 +71,18 @@
 
 ## FICTIO
 
+### 最新接續與驗收（2026-12-08，台灣時間）
+
+- 接續產品提交 `f37068d`，採用 ORDO-DOCS `5eb05c5` 正式規格。GitHub 連線已驗證可讀取、建立物件與提交及更新原分支。產品分支 `feature/fictio-v1-product` 最新為 [`1bab8f2`](https://github.com/changmonica02/ORDO-FICTIO/commit/1bab8f2b9cf93ee143a2e0a2abebb8813371bc42)，沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。
+- [`ea3d453`](https://github.com/changmonica02/ORDO-FICTIO/commit/ea3d453e3cc51d377ce1ffa51497313ed7303dfd) 加入共用圖片選擇器，支援分層瀏覽、當層搜尋、縮圖／清單、單張或多張，以及由 Google Picker 授權。角色卡相冊／單圖／封面、衣櫃與小說封面使用共用選擇；小說保留 PNG、JPEG、WebP 及 3 MB 限制。
+- [`8c4c7ac`](https://github.com/changmonica02/ORDO-FICTIO/commit/8c4c7ac2fafd942f795e8aead38b07b20dcdbe59) 將世界觀參考圖片接至原地圖編輯器的更多操作，支援加入、上傳、預覽與移除引用。素材入口加入縮圖／清單切換；作品與衣櫃縮圖以單次共用讀取同時取得可用狀態。已確認重建圖片集後，既有作品仍可循穩定 Asset ID 讀取已重新連結的圖片。Drive 垃圾桶還原原圖後可恢復原引用。
+- [`1bab8f2`](https://github.com/changmonica02/ORDO-FICTIO/commit/1bab8f2b9cf93ee143a2e0a2abebb8813371bc42) 移除帳號切換時對已退場素材狀態的呼叫。角色卡相冊可移除個別引用，表格保留公式唯讀，補上小數輸入、即時合計、圖片變更和清單／卡片核取方塊。
+- [Push #349](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47952104679) 與 [PR #350](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47952113022) 通過型別／語法、建置及 109 項測試。模擬回歸包含原圖還原、重建根目錄後的 Asset ID，以及同張失效圖片的兩次並行預覽只做一次引用核對。
+- Vercel Git 來源回報 `incorrect_git_source_info`，改用相同遠端提交的程式檔部署。固定 [Preview](https://ordo-fictio-test.vercel.app/) 對應 `dpl_7kbCewNU36GZ7zoPkgdmUHYvukd6`（READY、`1bab8f2`）。未登入瀏覽器核對首頁、角色卡、世界觀、小說、圖片集、公開創作資源庫與帳號設定。公開目錄正常顯示當前無符合投稿，創作入口提示連結 Drive。正式環境未切換。
+- 待驗收：專用測試帳號的 ORDO 登入、Drive 綁定／重新整理／到期、真實 Picker、圖片失效與跨作品恢復、整卡含圖分享及撤權、雙裝置同步與衝突、觸控排版操作。OC／D&D／CoC 仍須逐欄實際建立、儲存及重開，並核對角色卡與其餘工作區的介面一致性。帳號及雲端初始化缺同條件冷／暖重新整理的端到端量測。未確認 Ready for Split。
+
+### 前次共用圖片集與版面提交
+
 ### 接續基準與授權（2026-12-08，台灣時間）
 
 - 產品儲存庫 [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`，沿用 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。最新產品提交 [f37068d](https://github.com/changmonica02/ORDO-FICTIO/commit/f37068d80afb50917bab35ba270c157dc192cd79)，本輪基準提交 [44f7dc4](https://github.com/changmonica02/ORDO-FICTIO/commit/44f7dc437a852a05037f5390926fb0f4e36be6b9)；本輪規格基準 ORDO-DOCS main `678426e`（AI 實作準則 blob `2705beb`）。PR 仍開啟且為 Draft，未合併。不切換正式環境。
@@ -88,7 +100,7 @@
 
 | 環境 | 結果 |
 | --- | --- |
-| GitHub Actions | 對應 `f37068d` 的 Push [#344](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47868972180) 通過型別／語法檢查、建置與測試，含新增的表格直接編輯／圖片選取測試；本提交未見獨立 PR workflow run。 |
+| GitHub Actions | 對應 `f37068d` 的 Push [#343](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47868958843) 與 PR [#344](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/47868972180) 均通過型別／語法檢查、建置與測試，包含表格直接編輯／圖片選取測試。 |
 | Vercel Preview | 部署 READY，固定 Preview 首頁 HTTP 200；未登入瀏覽器可開啟圖片集入口，頁面正確要求連結 Drive。瀏覽器顯示 ORDO 未登入、Drive 未連結；這是公開介面檢視，不代表帳號或 Drive 驗收。 |
 | 真實帳號／Drive／實體裝置 | 未執行。Preview 當時顯示 ORDO 未登入、Drive 未連結；真實 Picker、兩裝置、公開發布與撤權仍待測。 |
 
