@@ -71,6 +71,15 @@
 
 ## FICTIO
 
+### 角色卡編輯體驗與共用介面（2026-12-08）
+
+- 採用 ORDO-DOCS `3858cb4`，產品由 `376a181` 更新至 [`01f7047`](https://github.com/changmonica02/ORDO-FICTIO/commit/01f7047f797d7ebf6846a05b5988bf8bf02f2241)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。
+- 點擊資料直接編輯。選取元件先顯示情境工具，點擊屬性才開啟設定。支援由指定區塊或元件前後插入、直接新增欄位、拖曳新增及排序替代操作。圖片來源選擇依原素材規格提供裝置上傳、FICTIO 圖片集與 Google Drive 授權，回到原本元件。操作沿用現有卡面尺寸、網格資料與底部分頁。
+- 角色卡總覽依使用者示意調整內嵌搜尋、圖示檢視切換、封面邊界、人物預設圖示與卡片資訊列。共用視覺樣式涵蓋側邊導覽、更多操作、對話視窗、面板、輸入焦點與實際儲存狀態。
+- [固定 Preview](https://ordo-fictio-test.vercel.app/#character) 對應本提交，部署 `dpl_2qJsCF1c7JdMyeFhiWJhRCmZjudN`，使用同一提交的建置來源檔。部署為 READY，線上確認角色卡入口可載入。瀏覽器尚未登入 ORDO 或連結 Drive。
+- 本機型別檢查、建置、113 項測試與桌面、橫直向平板、手機四種 Chromium 視窗尺寸通過。驗證內容含直接填寫與取消、選取與開啟屬性的區別、精確插入位置、圖片來源取消、總覽切換與既有地圖回歸。[Push #363](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48011420056) 與 [PR #364](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48011426649) 均通過。
+- 真實 ORDO／Google Drive 圖檔授權、上傳與替換，以及實體觸控鍵盤、匿名含圖發布與撤權仍待實際帳號驗收。
+
 ### 角色卡工作區重構（2026-12-08）
 
 - 採用 ORDO-DOCS `5781b65`。產品由 `d7ddc92` 推進至 [376a181](https://github.com/changmonica02/ORDO-FICTIO/commit/376a1813071ced64012b0548e3c5ff8b20ea38c2)，沿用 `feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。
