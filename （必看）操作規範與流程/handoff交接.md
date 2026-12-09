@@ -73,6 +73,8 @@
 
 ### Drive OAuth 連線故障（2026-12-09）
 
+- 執行期複核：以同一套產品程式和 Preview 設定建立隔離診斷部署。程式常數、執行期 Client ID 與實際送往 Google 的完整 ID 一致，回呼網址完全吻合。環境變數中的 Client Secret 有值、沒有空白或引號，比對結果與 Google Console 所列的兩組已啟用憑證末四碼皆不符。實際 POST 表單、權杖端點、欄位及 PKCE verifier 語法通過核對，權杖端點再次回覆 `401 invalid_client`。這次使用合成授權碼，結果無法判定兩組 Google 密鑰是否失效。根因排查收斂到 Vercel 使用的憑證值與已啟用密鑰不符。固定 Preview 的部署早於本輪密鑰更新，仍需在管理者正確填入完整憑證後重建和切換。[Vercel 執行期診斷](https://vercel.com/lalala16/ordo-fictio-poc/DH8MAub71FtcJJtmVY7k3MG8Wm6v)。
+
 - 使用者更新 Preview Secret 後，Vercel 確認設定時間已變更。隔離建置以新值重測，Google 權杖端點仍回覆 HTTP 401 `invalid_client`，Supabase 讀取仍成功。Google 授權入口導向登入頁。已重建產品候選 Preview，固定網址保留原部署。下一步由營運者核對同一 Web OAuth 用戶端、Secret 已啟用，並以完整原值更新。見 [重測紀錄](https://vercel.com/lalala16/ordo-fictio-poc/AhiLvyvziRKML6g3AumMxvHRwgRS)。
 
 - 繼續 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，採用 ORDO-DOCS `9de28eb`。原固定 Preview 是 `799f097`；最新診斷提交為 [`13d80a6`](https://github.com/changmonica02/ORDO-FICTIO/commit/13d80a6dc8a93a6892a1dae64213acb1c2c109f3)。
