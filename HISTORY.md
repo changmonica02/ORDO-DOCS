@@ -4,6 +4,8 @@
 
 ## 2026-12-09
 
+- **FICTIO｜資料載入及同步**：快取先呈現工作區，可逆操作在本機先反映，永久刪除支援分批與中斷接續，同步狀態收於帳號入口。Draft PR #2 通過 Chromium 與 WebKit 驗證，固定 Preview 已更新，真人帳號及實機待驗收。
+
 - **ORDO-DOCS｜Handoff 維護**：改採現行狀態覆寫，整合 FICTIO 多輪交接與驗收，移除過時操作指令及重複資訊；保留有效待辦、授權限制及固定版本追溯（[整理提交](https://github.com/changmonica02/ORDO-DOCS/commit/ac6edeb4fb202e98f94eb09227b4c96f1ff20e9e)）。
 - **FICTIO｜共用導覽與帳號狀態**：修正側欄及帳號面板、集中成功通知與異常入口；118 項測試及相關瀏覽器回歸通過，iPad 分割視窗及真人帳號待驗收。
 
