@@ -73,6 +73,8 @@
 
 ### Drive OAuth 連線故障（2026-12-09）
 
+- 使用者更新 Preview Secret 後，Vercel 確認設定時間已變更。隔離建置以新值重測，Google 權杖端點仍回覆 HTTP 401 `invalid_client`，Supabase 讀取仍成功。Google 授權入口導向登入頁。已重建產品候選 Preview，固定網址保留原部署。下一步由營運者核對同一 Web OAuth 用戶端、Secret 已啟用，並以完整原值更新。見 [重測紀錄](https://vercel.com/lalala16/ordo-fictio-poc/AhiLvyvziRKML6g3AumMxvHRwgRS)。
+
 - 繼續 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，採用 ORDO-DOCS `9de28eb`。原固定 Preview 是 `799f097`；最新診斷提交為 [`13d80a6`](https://github.com/changmonica02/ORDO-FICTIO/commit/13d80a6dc8a93a6892a1dae64213acb1c2c109f3)。
 - 以同一 Vercel 專案的 Preview 變數執行隔離建置探查，向 Google 權杖端點送出不含真實帳號資料的診斷請求，得到 HTTP 401 `invalid_client`。Client ID 與既有用戶端吻合，固定回呼值正確，`VERCEL_ENV` 為 Preview，金鑰可解碼為 32 bytes，部署憑證可呼叫 Supabase `manage_fictio_drive` 讀取。資料庫保留一筆綁定且尚無長期更新權杖。探查紀錄見 [Vercel Build Logs](https://vercel.com/lalala16/ordo-fictio-poc/92epCMJpxuZKg6X7qHk7ZDtXLYCA)。
 - Drive 伺服器診斷只記錄代碼、階段及上游 HTTP 狀態等固定欄位。回歸涵蓋原帳號綁定保護、Google 錯誤、資料庫錯誤、部署設定及加密權杖寫入。型別檢查、建置與 118 項測試已通過，完整流程見 [Actions #450](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48191018185)。程式候選 [Vercel Preview](https://vercel.com/lalala16/ordo-fictio-poc/EK7H4pENoUCWFcY3gJhqDkw8EGq6) 為 READY。
