@@ -4,6 +4,9 @@
 
 ## 2026-12-09
 
+- **ORDO-DOCS｜Handoff 維護**：改採現行狀態覆寫，整合 FICTIO 多輪交接與驗收，移除過時操作指令及重複資訊；保留有效待辦、授權限制及固定版本追溯（[整理提交](https://github.com/changmonica02/ORDO-DOCS/commit/ac6edeb4fb202e98f94eb09227b4c96f1ff20e9e)）。
+- **FICTIO｜共用導覽與帳號狀態**：修正側欄及帳號面板、集中成功通知與異常入口；118 項測試及相關瀏覽器回歸通過，iPad 分割視窗及真人帳號待驗收。
+
 - **FICTIO｜Drive OAuth 診斷**：確認 Google 權杖端點拒絕 Preview 的 OAuth 用戶端憑證，補齊分階段診斷及回歸測試；已修正 Preview 憑證並切換固定網址，真實帳號授權待驗收。見 [交接](./（必看）操作規範與流程/handoff交接.md#fictio)。
 
 ## 2026-12-08
