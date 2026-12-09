@@ -4,7 +4,7 @@
 
 ## 2026-12-09
 
-- **FICTIO｜Drive OAuth 診斷**：確認 Google 權杖端點拒絕 Preview 的 OAuth 用戶端憑證，補齊分階段診斷及回歸測試；更新憑證、固定 Preview 切換及真實帳號驗收待完成。見 [交接](./（必看）操作規範與流程/handoff交接.md#fictio)。
+- **FICTIO｜Drive OAuth 診斷**：確認 Google 權杖端點拒絕 Preview 的 OAuth 用戶端憑證，補齊分階段診斷及回歸測試；已修正 Preview 憑證並切換固定網址，真實帳號授權待驗收。見 [交接](./（必看）操作規範與流程/handoff交接.md#fictio)。
 
 ## 2026-12-08
 

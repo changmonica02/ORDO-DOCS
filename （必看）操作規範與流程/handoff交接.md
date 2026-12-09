@@ -73,6 +73,8 @@
 
 ### Drive OAuth 連線故障（2026-12-09）
 
+- 2026-12-09 已修復 Preview 的 OAuth 用戶端設定。對同一 Client ID 以合成授權碼直接測試，管理者提供的兩組憑證皆得到 `400 invalid_grant`，對照錯誤憑證得到 `401 invalid_client`。以 Vercel 敏感變數更新 `FICTIO_DRIVE_CLIENT_SECRET` 為既有較新密鑰，重建後同一產品交換函式以 Preview 設定得到 `400 invalid_grant`。來源提交 `13d80a6`，已切換[固定 Preview](https://ordo-fictio-test.vercel.app/#settings)至 [READY 部署](https://vercel.com/lalala16/ordo-fictio-poc/48G6nx4gwsDRYxbgWpFu1rdU5uH2)。保留原綁定與 Drive 資料。使用者原帳號授權、長期憑證寫入及重新整理後工作區恢復待驗收。
+
 - 執行期複核：以同一套產品程式和 Preview 設定建立隔離診斷部署。程式常數、執行期 Client ID 與實際送往 Google 的完整 ID 一致，回呼網址完全吻合。環境變數中的 Client Secret 有值、沒有空白或引號，比對結果與 Google Console 所列的兩組已啟用憑證末四碼皆不符。實際 POST 表單、權杖端點、欄位及 PKCE verifier 語法通過核對，權杖端點再次回覆 `401 invalid_client`。這次使用合成授權碼，結果無法判定兩組 Google 密鑰是否失效。根因排查收斂到 Vercel 使用的憑證值與已啟用密鑰不符。固定 Preview 的部署早於本輪密鑰更新，仍需在管理者正確填入完整憑證後重建和切換。[Vercel 執行期診斷](https://vercel.com/lalala16/ordo-fictio-poc/DH8MAub71FtcJJtmVY7k3MG8Wm6v)。
 
 - 使用者更新 Preview Secret 後，Vercel 確認設定時間已變更。隔離建置以新值重測，Google 權杖端點仍回覆 HTTP 401 `invalid_client`，Supabase 讀取仍成功。Google 授權入口導向登入頁。已重建產品候選 Preview，固定網址保留原部署。下一步由營運者核對同一 Web OAuth 用戶端、Secret 已啟用，並以完整原值更新。見 [重測紀錄](https://vercel.com/lalala16/ordo-fictio-poc/AhiLvyvziRKML6g3AumMxvHRwgRS)。
