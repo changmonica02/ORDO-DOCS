@@ -71,6 +71,13 @@
 
 ## FICTIO
 
+### 共用導覽與帳號狀態（2026-12-09）
+
+- 接續 ORDO-DOCS `0c4cc48`、`feature/fictio-v1-product` 與 [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)。[產品提交 411de16](https://github.com/changmonica02/ORDO-FICTIO/commit/411de1654bfbe025f3410882aeceaffb1e3236f4) 已上 [固定 Preview](https://ordo-fictio-test.vercel.app/#settings)。部署 `dpl_2mPqrYUPEY6BPCEuaBZeRBxV53w8` 為 READY，固定網址已回讀對應提交。
+- 主導覽維持原分類及單欄排列，短視窗可在側欄內捲動。右上按鈕控制帳號面板，點擊外部、切換頁面、按 Escape 或視窗縮放時收起。正常登入與自動恢復顯示在帳號面板，綁定確認及手動恢復顯示四秒通知，Drive 異常可由帳號入口查閱或處理。帳號、Drive 持久綁定、OAuth 與資料庫行為沿用原流程。
+- 型別檢查、建置、118 項測試、四種固定視窗的瀏覽器回歸及同一頁面 15 次來回縮放通過。Chromium 通過完整瀏覽器回歸，WebKit 通過共用導覽、15 次縮放與 Drive 提示專項。測試使用模擬 ORDO／Drive 回應，涵蓋觸控、鍵盤、頁面切換、異常保留與成功通知消失。[Push #451](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48212001657) · [PR #452](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48212009818)。
+- 待實機驗收 iPad Chrome 分割視窗與使用者帳號狀態。前一輪的真實 OAuth 回呼、長期憑證寫入及重整恢復沿用下列交接。
+
 ### Drive OAuth 連線故障（2026-12-09）
 
 - 2026-12-09 已修復 Preview 的 OAuth 用戶端設定。對同一 Client ID 以合成授權碼直接測試，管理者提供的兩組憑證皆得到 `400 invalid_grant`，對照錯誤憑證得到 `401 invalid_client`。以 Vercel 敏感變數更新 `FICTIO_DRIVE_CLIENT_SECRET` 為既有較新密鑰，重建後同一產品交換函式以 Preview 設定得到 `400 invalid_grant`。來源提交 `13d80a6`，已切換[固定 Preview](https://ordo-fictio-test.vercel.app/#settings)至 [READY 部署](https://vercel.com/lalala16/ordo-fictio-poc/48G6nx4gwsDRYxbgWpFu1rdU5uH2)。保留原綁定與 Drive 資料。使用者原帳號授權、長期憑證寫入及重新整理後工作區恢復待驗收。
