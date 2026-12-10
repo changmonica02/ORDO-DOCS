@@ -72,11 +72,11 @@
 
 ## FICTIO
 
-最後工程更新：2026-12-10（台灣時間）。多欄位依序比例排列、格數縮減及單次點擊編輯已提交；新版色票欄位支援單色、分層、漸層及最多三色，移除舊獨立色票與圖層分頁，統一屬性分組。5444a7c 日常 Push CI 通過；ef7bde7 新增瀏覽器色票回歸與屬性分組修正，最新日常 Push／PR CI 均通過，固定 Preview 已更新；完整回歸待執行。7292950 的 Chromium 拖曳回歸曾逾時，修正後尚未完成完整驗證。
+最後工程更新：2026-12-10（台灣時間）。在 ef7bde7 已部署版後接續 421bd46 原位編輯、單行省略號、獨立背景與三種分線、精簡屬性；d01cc41 外框與縮放同步；890f51c 普通頁正方格定位、方格／點陣偏好、統一吸附與格數儲存。421bd46 日常 Push CI 通過，最新日常 CI 尚待核對；完整瀏覽器及真實裝置回歸、實際介面比對仍待執行。7292950 的 Chromium 拖曳回歸曾逾時，修正後尚未完成完整驗證。
 
 ### 接續基準與授權
 
-- [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`、[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新已核對 head 為 [ef7bde7](https://github.com/changmonica02/ORDO-FICTIO/commit/ef7bde704f1c7be8700b79911617a3ed785f59e0)。接續時重新核對遠端及適用正式規格。
+- [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`、[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新已核對 head 為 [890f51c](https://github.com/changmonica02/ORDO-FICTIO/commit/890f51c762be4eba77d4174ba5dec962a486b836)。接續時重新核對遠端及適用正式規格。
 - [固定 Preview](https://ordo-fictio-test.vercel.app/) 已手動切換至 [READY 部署](https://ordo-fictio-firb62gv6-lalala16.vercel.app)，對應 ef7bde7，部署 ID `dpl_6qU9zAT83fZsozcgyctqaW26gJrs`；已回讀別名確認。前版 40f0918 `dpl_9jQwL1mAdjDodbC8ZCCCo5Q72MzS` 保留供回復；Production 未變更。完整瀏覽器回歸、實機直接拖曳、色票及屬性面板待驗收。
 - 部署依共用 AI 實作準則：產品分支 `vercel.json` 已停用 Git 自動部署，GitHub Actions 自動測試維持。使用者要求「部署」時，手動建立指定分支最新提交的 Preview，建置成功後直接更新 `ordo-fictio-test.vercel.app`；建置失敗保留原版本，不變更 Production 或其別名。最新部署與別名須回讀確認。
 - 正式切換、合併、OAuth 正式發布、實際資料清除及 Ready for Split 尚未放行。保護 ORDO 身分、其他產品資料、原圖與既有 Drive 綁定；可捨棄的測試創作及不建立舊素材遷移工具的範圍依 [Google Drive §4.5](../FICTIO/規格/Google%20Drive.md#45-效能及既有資料)，不等於授權清除。2026-12-10 使用者確認現有 FICTIO 資料均為可遺棄測試資料，不建立舊色票相容或遷移機制；遠端資料由使用者另行清理。
