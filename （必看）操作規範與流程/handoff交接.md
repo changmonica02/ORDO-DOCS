@@ -72,12 +72,12 @@
 
 ## FICTIO
 
-最後工程更新：2026-12-10（台灣時間）。在 ef7bde7 已部署版後接續 421bd46 原位編輯、單行省略號、獨立背景與三種分線、精簡屬性；d01cc41 外框與縮放同步；890f51c 普通頁正方格定位、方格／點陣偏好、統一吸附與格數儲存。421bd46 日常 Push CI 通過，最新日常 CI 尚待核對；完整瀏覽器及真實裝置回歸、實際介面比對仍待執行。7292950 的 Chromium 拖曳回歸曾逾時，修正後尚未完成完整驗證。
+最後工程更新：2026-12-10（台灣時間）。採用規格基準 `cffa534` 及本次使用者確認需求。17aa98f 完成圖片及三模板改良、修正建置錯誤，日常 Push／PR CI 通過並已部署固定 Preview；2572a75 提交選取後拖曳、浮動工具、穩定中央畫布、緊湊雙欄、外觀分頁及側幅圖片，日常 Push／PR CI 通過。ef0ad31 補強浮動操作、直接新增、長文定位、側幅選擇器與引用測試，並更新瀏覽器驗收流程；最新日常 CI 執行中，完整 Chromium／WebKit、實際畫面與真實裝置仍未驗證。側幅圖片沿用整卡公開權限，不另立機制。
 
 ### 接續基準與授權
 
-- [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`、[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新已核對 head 為 [890f51c](https://github.com/changmonica02/ORDO-FICTIO/commit/890f51c762be4eba77d4174ba5dec962a486b836)。接續時重新核對遠端及適用正式規格。
-- [固定 Preview](https://ordo-fictio-test.vercel.app/) 已手動切換至 [READY 部署](https://ordo-fictio-firb62gv6-lalala16.vercel.app)，對應 ef7bde7，部署 ID `dpl_6qU9zAT83fZsozcgyctqaW26gJrs`；已回讀別名確認。前版 40f0918 `dpl_9jQwL1mAdjDodbC8ZCCCo5Q72MzS` 保留供回復；Production 未變更。完整瀏覽器回歸、實機直接拖曳、色票及屬性面板待驗收。
+- [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`、[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新已核對 head 為 [ef0ad31](https://github.com/changmonica02/ORDO-FICTIO/commit/ef0ad31afdb05f168a8c17307334be98d24503c1)。接續時重新核對遠端及適用正式規格。
+- [固定 Preview](https://ordo-fictio-test.vercel.app/) 指向 17aa98f 的 [READY 部署](https://ordo-fictio-ob0mnnzqp-lalala16.vercel.app)，部署 ID `dpl_EJFMmtXCZMky8zVcgnCUbiicXKqc`；已回讀別名確認。前版 ef7bde7 `dpl_6qU9zAT83fZsozcgyctqaW26gJrs` 保留供回復。ef0ad31 尚未部署，Production 未變更；完整瀏覽器與實機驗收待執行。
 - 部署依共用 AI 實作準則：產品分支 `vercel.json` 已停用 Git 自動部署，GitHub Actions 自動測試維持。使用者要求「部署」時，手動建立指定分支最新提交的 Preview，建置成功後直接更新 `ordo-fictio-test.vercel.app`；建置失敗保留原版本，不變更 Production 或其別名。最新部署與別名須回讀確認。
 - 正式切換、合併、OAuth 正式發布、實際資料清除及 Ready for Split 尚未放行。保護 ORDO 身分、其他產品資料、原圖與既有 Drive 綁定；可捨棄的測試創作及不建立舊素材遷移工具的範圍依 [Google Drive §4.5](../FICTIO/規格/Google%20Drive.md#45-效能及既有資料)，不等於授權清除。2026-12-10 使用者確認現有 FICTIO 資料均為可遺棄測試資料，不建立舊色票相容或遷移機制；遠端資料由使用者另行清理。
 - 正式規格見 [FICTIO 索引](../FICTIO/README.md)、[產品規格](../FICTIO/規格/產品規格.md)、[角色卡](../FICTIO/規格/角色卡.md)、[Google Drive](../FICTIO/規格/Google%20Drive.md)、[小說](../FICTIO/規格/小說.md)、[創作資源庫](../FICTIO/規格/創作資源庫.md)、[世界觀](../FICTIO/規格/世界觀.md)；NEXUS 僅供共用介面及移植參考。
