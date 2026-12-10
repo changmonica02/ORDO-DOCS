@@ -17,6 +17,8 @@
 
 驗收狀態：通過／失敗／未執行／受阻／延後／不適用。延後記錄依據，未知資料明示未核對。依實際需要使用表格或段落；既有區段於相關工程更新時依上述覆寫規則統一；交付前核對是否仍有過時指令、重複待辦或互相矛盾的狀態，不為排版刪除有效資訊。
 
+**永久開發分支制度（2026-12-10）**：依 [AI 實作準則](ai實作準則.md#分支測試與發布)。NEXUS `develop`（自 main `316c2e3` 建立，CI `9d3e9e1`、停用自動部署 `bf4af92`），固定 Preview [ordo-nexus-test.vercel.app](https://ordo-nexus-test.vercel.app) 指向 READY 的 `316c2e3`；FICTIO 沿用原分支與固定網址，CI `d61fe5e`；Desktop Companion 沿用 `feature/m0-technical-foundation`，CI `30ceaa0`，固定 Preview [ordo-creator-studio-test.vercel.app](https://ordo-creator-studio-test.vercel.app) 指向 `a5c90ae`。三者日常 CI 修改已提交、結果待核對；未合併或正式發布。NEXUS 自動刪除分支仍啟用；FICTIO、Desktop Companion 已停用。GitHub 管理權限限制阻礙分支保護設定。NEXUS Vercel Supabase 變數僅配置 Production，Preview 帳號與資料隔離尚未完成；Creator Studio 與 NEXUS 保留現有登入保護。Player 工程停止狀態不因本次 CI 設定而解除。
+
 ## 索引
 
 - [ORDO 與文件管理](#ordo)
