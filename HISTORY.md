@@ -2,6 +2,10 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-10
+
+- **FICTIO｜帳號與設定**：單欄分區、Drive 品牌圖示與連線狀態，保留備份／還原；修正兩處瀏覽器相對選取條件。[dda2081](https://github.com/changmonica02/ORDO-FICTIO/commit/dda208103fe51579f3573d384c511e32b397307c) 的 123 項測試、Chromium／WebKit CI 通過，固定 Preview 已更新；實際介面截圖及真人帳號待驗收。
+
 ## 2026-12-09
 
 - **ORDO-DOCS｜AI 實作準則**：強化雲端工程效率、既有成果還原、批次操作、變更範圍及提交差異檢查；保留必要測試、安全與驗收要求。
