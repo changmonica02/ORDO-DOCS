@@ -75,7 +75,7 @@
 ### 接續基準與授權
 
 - [儲存庫](https://github.com/changmonica02/ORDO-FICTIO)，分支 `feature/fictio-v1-product`、[Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)，最新已核對 head 為 [1f79869](https://github.com/changmonica02/ORDO-FICTIO/commit/1f798697224ccfcd5f05a108104129c7ed3953a8)。本次角色卡元件採用 ORDO-DOCS `377fdaa`，後續改版依最新正式規格；接續時重新核對遠端及適用正式規格。
-- [固定 Preview](https://ordo-fictio-test.vercel.app/) 已切換至 [READY 部署](https://vercel.com/lalala16/ordo-fictio-poc/J4tQJadgN7D5AakeXfxtXB7aQDdT)，對應 dda2081；Vercel 回傳 `source: git`、Preview 目標，已回讀固定網址對應部署 ID `dpl_J4tQJadgN7D5AakeXfxtXB7aQDdT`。首頁、app.mjs 與 style.css 回應 HTTP 200，含新版設定頁結構及樣式；尚未取得實際渲染截圖。先前 `incorrect_git_source_info` 不再阻礙本次部署，但未重新驗證手動 Git 部署 API。
+- [固定 Preview](https://ordo-fictio-test.vercel.app/) 已手動切換至 [READY 部署](https://ordo-fictio-pf1k0s5te-lalala16.vercel.app)，對應 1f79869，部署 ID `dpl_JDVgqHoiPLRUfpLQiP7CUrT55Lob`；已回讀別名確認。原 dda2081 部署 `dpl_J4tQJadgN7D5AakeXfxtXB7aQDdT` 保留供回復；Production 仍指向 `dpl_F6SGayAWhc4D9qxtF2j9tqD44umq`。停用自動部署後兩筆提交未產生自動部署，手動 Git 部署 API 已成功。最新 CI 瀏覽器回歸及實際畫面尚待驗收。
 - 部署依共用 AI 實作準則：產品分支 `vercel.json` 已停用 Git 自動部署，GitHub Actions 自動測試維持。使用者要求「部署」時，手動建立指定分支最新提交的 Preview，建置成功後直接更新 `ordo-fictio-test.vercel.app`；建置失敗保留原版本，不變更 Production 或其別名。最新部署與別名須回讀確認。
 - 正式切換、合併、OAuth 正式發布、實際資料清除及 Ready for Split 尚未放行。保護 ORDO 身分、其他產品資料、原圖與既有 Drive 綁定；可捨棄的測試創作及不建立舊素材遷移工具的範圍依 [Google Drive §4.5](../FICTIO/規格/Google%20Drive.md#45-效能及既有資料)，不等於授權清除。
 - 正式規格見 [FICTIO 索引](../FICTIO/README.md)、[產品規格](../FICTIO/規格/產品規格.md)、[角色卡](../FICTIO/規格/角色卡.md)、[Google Drive](../FICTIO/規格/Google%20Drive.md)、[小說](../FICTIO/規格/小說.md)、[創作資源庫](../FICTIO/規格/創作資源庫.md)、[世界觀](../FICTIO/規格/世界觀.md)；NEXUS 僅供共用介面及移植參考。
