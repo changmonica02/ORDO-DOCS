@@ -17,7 +17,7 @@
 
 驗收狀態：通過／失敗／未執行／受阻／延後／不適用。延後記錄依據，未知資料明示未核對。依實際需要使用表格或段落；既有區段於相關工程更新時依上述覆寫規則統一；交付前核對是否仍有過時指令、重複待辦或互相矛盾的狀態，不為排版刪除有效資訊。
 
-**永久開發分支制度（2026-12-10）**：依 [AI 實作準則](ai實作準則.md#分支測試與發布)。NEXUS `develop`（自 main `316c2e3` 建立，CI `9d3e9e1`、停用自動部署 `bf4af92`），固定 Preview [ordo-nexus-test.vercel.app](https://ordo-nexus-test.vercel.app) 指向 READY 的 `316c2e3`；FICTIO 沿用原分支與固定網址，CI `d61fe5e`；Desktop Companion 沿用 `feature/m0-technical-foundation`，CI `30ceaa0`，固定 Preview [ordo-creator-studio-test.vercel.app](https://ordo-creator-studio-test.vercel.app) 指向 `a5c90ae`。三者日常 CI 修改已提交、結果待核對；未合併或正式發布。NEXUS 自動刪除分支仍啟用；FICTIO、Desktop Companion 已停用。GitHub 管理權限限制阻礙分支保護設定。NEXUS Vercel Supabase 變數僅配置 Production，Preview 帳號與資料隔離尚未完成；Creator Studio 與 NEXUS 保留現有登入保護。Player 工程停止狀態不因本次 CI 設定而解除。
+**永久開發分支制度（2026-12-10）**：依 [AI 實作準則](ai實作準則.md#分支測試與發布)。NEXUS `develop`（自 main `316c2e3` 建立，CI `11179d3`（2026-12-11 精簡；前基準 `9d3e9e1`）、停用自動部署 `bf4af92`），固定 Preview [ordo-nexus-test.vercel.app](https://ordo-nexus-test.vercel.app) 指向 READY 的 `316c2e3`；FICTIO 沿用原分支與固定網址，CI `d61fe5e`；Desktop Companion 沿用 `feature/m0-technical-foundation`，CI `30ceaa0`，固定 Preview [ordo-creator-studio-test.vercel.app](https://ordo-creator-studio-test.vercel.app) 指向 `a5c90ae`。三者日常 CI 修改已提交、結果待核對；未合併或正式發布。NEXUS 自動刪除分支仍啟用；FICTIO、Desktop Companion 已停用。GitHub 管理權限限制阻礙分支保護設定。NEXUS Vercel Supabase 變數僅配置 Production，Preview 帳號與資料隔離尚未完成；Creator Studio 與 NEXUS 保留現有登入保護。Player 工程停止狀態不因本次 CI 設定而解除。
 
 ## 索引
 
@@ -44,6 +44,7 @@
 工程狀態：Life V3 已合併；後續工作待本輪指令授權。個別區段最後工程更新日期及當時採用的規格提交未記錄，接續時核對。
 
 ### 接續基準與交付
+- 日常開發分支 `develop` 最新 CI 提交 [11179d3](https://github.com/changmonica02/Nexus/commit/11179d3df0a8bef29eff8a094d2d28171a045fdc)：避免同分支 Draft PR synchronize 重複測試，瀏覽器快取及安裝按需執行，已知 CI 路由檔案僅執行必要工具驗證，Vercel 設定選取工作區測試；保留未知路徑、資料與安全相關保守擴大測試及合併前完整回歸，移除 #244 歷史例外。前基準 9d3e9e1 精簡 CI 已通過，最新 CI 待核對；未部署或修改正式環境。
 - [儲存庫](https://github.com/changmonica02/Nexus)；Life V3 [PR #244](https://github.com/changmonica02/Nexus/pull/244) 已合併，合併提交 5982df3de06c342b51ad65294a60a3e537ae5131。前序 #241、#242、#243 均已合併，不重啟舊分支或舊功能凍結。文件清理 [PR #245](https://github.com/changmonica02/Nexus/pull/245) 已獲授權合併，main 基準 `316c2e3113e10ed46347fc9a74c7632f83633f6b`；產品程式未更動，13 份驗證 SQL 保留於測試 fixture，完整 CI 16 組通過，未操作正式資料庫。
 - V3 已交付四入口生活導覽、共用標題切換與表單、行動版財務操作、自訂共同分攤、週期取消／刪除、結算撤銷及部分頁內草稿與返回狀態保存。最新 PR 補上日曆焦點、字典版本、地圖草稿衝突及財務偏好整合。正式要求見 [生活](../NEXUS/規格/生活.md)、[產品規格](../NEXUS/規格/產品規格.md)。
 
