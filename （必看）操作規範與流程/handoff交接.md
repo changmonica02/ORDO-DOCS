@@ -71,14 +71,14 @@
 
 ## FICTIO
 
-更新：2026-12-11（台灣時間）。本輪角色卡網格、元件預設、分數、偏向、音樂與工具面板調整已提交；跨瀏覽器專項測試已補充，CI 與固定 Preview 驗收尚未完成。
+更新：2026-12-11（台灣時間）。本輪角色卡改良已提交；依既有準則精簡日常 CI 及新增測試，最新 CI 與固定 Preview 驗收待核對。
 
 ### 接續基準
 
 | 項目 | 現況 |
 | --- | --- |
 | 程式 | [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)（未合併） |
-| 最新提交 | [b355242](https://github.com/changmonica02/ORDO-FICTIO/commit/b355242d85f03cb5b0abd65b26f153091cf14ae7)（本輪專項測試）；產品基準 [87d6666](https://github.com/changmonica02/ORDO-FICTIO/commit/87d6666451abbb79d43971e00479dfe412d841b9) |
+| 最新提交 | [e537a26](https://github.com/changmonica02/ORDO-FICTIO/commit/e537a2667f75738eb4be6de1715978802df66605)（CI 精簡）；產品基準 [87d6666](https://github.com/changmonica02/ORDO-FICTIO/commit/87d6666451abbb79d43971e00479dfe412d841b9) |
 | 固定 Preview | [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/)；最近核對 f91e521，READY，`dpl_4wDPaWKu33fGWwE6MzigKdJwu7hf` |
 | 文件基準 | [FICTIO 正式規格索引](../FICTIO/README.md)；本次精簡前基準 `34a6a349cc6e01fb9387f5e01463f23d1cb070f6` |
 
@@ -95,7 +95,7 @@
 
 ### 當前阻礙與驗收
 
-- 本輪改良：SVG 方格／點陣、三項預設外觀、分數間距、偏向十字軸、音樂三種排版及 Lucide、工具分頁 28px 與雷達圖示。87d6666 的語法、建置、單元測試已通過；b355242 新增 Chromium／WebKit 桌面與平板專項驗證，CI 結果待核對，不將模擬座標測試視為實機像素驗收。固定 Preview 尚未更新；待相關測試完成及明確部署授權。
+- 本輪改良：SVG 方格／點陣、預設外觀、分數、偏向、音樂與工具面板。87d6666 語法、建置、單元測試通過；e537a26 移除本輪過度細化的跨瀏覽器專項測試，保留既有回歸及功能單元測試，日常分支／Draft PR 不安裝或執行瀏覽器回歸，非 Draft PR、main push 或手動觸發保留既有完整流程，同一事件與分支的過期 CI 自動取消。最新 CI 待核對；固定 Preview 不須等待完整回歸，依必要驗證及明確授權部署。視覺與實機驗收仍待完成。
 
 - [2928c77 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48730487981)：程式檢查、建置、143/143 單元測試及六公開資訊頁通過；Chromium `checkSharedShell` 開啟角色卡等待分頁列逾時，WebKit 未執行。469ae8d 已補測試資料 `basicBlock.id` 與版本 3；[新 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48731337048) 查詢時執行中，尚未確認修復結果。不得以延長等待或停用測試代替修正。
 - 網格仍將 36 欄單位與可用寬度耦合，縮放初始化已調整但未完成邏輯尺寸／可視區／倍率分離。待驗面板開合、拖曳及縮放吸附、捲動保留、檢視切換、iPad 手勢及參考圖比對。
