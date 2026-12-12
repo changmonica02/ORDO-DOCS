@@ -72,15 +72,15 @@
 
 ## FICTIO
 
-更新：2026-12-12（台灣時間）。現行圖片直接引用 Drive File ID，改善匯入及重繪顯示；最新日常 CI 通過、固定 Preview READY，使用者回報可正常匯入與穩定顯示；完整回歸待完成。
+更新：2026-12-12（台灣時間）。角色卡排版、OC 兩頁、屬性欄與引用限制已更新並部署 428a603；日常 CI 通過，固定 Preview READY，實際介面及完整回歸待驗。圖片仍採 Drive File ID 直接引用。
 
 ### 接續基準
 
 | 項目 | 現況 |
 | --- | --- |
 | 程式 | [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)（未合併） |
-| 最新提交 | [d6aa370](https://github.com/changmonica02/ORDO-FICTIO/commit/d6aa3704820cd32b5269ef0bf14c1473a9ff77f1)（圖片顯示）；直接引用基準 [4e7584a](https://github.com/changmonica02/ORDO-FICTIO/commit/4e7584af229b3956cfd230500193a0eb567c8a35) |
-| 固定 Preview | [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/)；d6aa370，READY，`dpl_G2LTirGjs2bvGntFCtcTEEDmqpRC`；已回讀固定別名確認 |
+| 最新提交 | [428a603](https://github.com/changmonica02/ORDO-FICTIO/commit/428a603d81fb71bbdb6879dbb890d186f61e9be4)；圖片直接引用基準 [4e7584a](https://github.com/changmonica02/ORDO-FICTIO/commit/4e7584af229b3956cfd230500193a0eb567c8a35) |
+| 固定 Preview | [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/)；428a603，READY，`dpl_EDCvBvu7ww41b6Uj4wSP8Djx1vHD`；已回讀固定別名確認 |
 | 文件基準 | [FICTIO 正式規格索引](../FICTIO/README.md)；本次精簡前基準 `34a6a349cc6e01fb9387f5e01463f23d1cb070f6` |
 
 依共用準則接續永久分支；Git 自動部署已停用，CI 維持。明確授權後手動部署最新提交至固定 Preview，失敗保留原版並回讀別名。未授權合併、Production、正式拆分、OAuth 正式發布或遠端資料刪除。截至 2026-12-07 已確認的舊創作測試資料可捨棄，不須舊格式遷移；保護 ORDO 身分、其他產品、Drive 綁定及原圖。
@@ -89,19 +89,19 @@
 
 | 範圍 | 現行成果 |
 | --- | --- |
-| 角色卡 | 共用編輯／檢視網格、直接操作、分頁與衣櫃、圖片及模板；多欄位對齊組與分線、獨立色票、數值／四維圖／雷達、長文、緊湊屬性及快捷新增已調整。音樂三種樣式、曲目、封面及旋轉預覽；實際播放未接入。畫布獨立縮放、觸控拖曳與頂欄留白修正待實機驗證。 |
-| 資料與模板 | 移除關係／標籤與已淘汰遷移；保留現行欄位初始化、引用及驗證。OC 基本頁改為空立繪、基本資料、外貌、角色參考、雙色票五元件，其他分頁及衣櫃保留；模板座標與欄位見 [4ed2d77](https://github.com/changmonica02/ORDO-FICTIO/commit/4ed2d772a74b638e9f580361e013d4b599eb899d)。 |
+| 角色卡 | 36 欄網格、位置鎖定、群組選取、純文字、標籤、頁首／尾及獨立五色主題、分頁排版比例 75–125%、統一字級與內距、符合寬度縮放、偏向／評分／雷達視覺改善；多欄位選取程式錯誤修正、換行及三列標題屬性。平板側欄不改，不新增符合內容高度。音樂三種樣式與旋轉預覽，實際播放未接入。 |
+| 資料與模板 | 標籤恢復為通用元件，關係元件退役；創作內容不引用、不共用、公式拒絕私有欄位，僅計算類欄位可引用。OC 第一頁 11 元件、第二頁 10 元件（七區塊及三段純文字），第二頁 33 格高度、80% 排版比例；不覆蓋舊卡、不提供同步或升級。測試卡可捨棄，不保留舊引用相容性；未刪除遠端資料。 |
 | 帳號、Drive、共用介面 | 持久綁定及憑證更新、快取優先與背景核對、同步佇列及衝突保護、設定與同步異常入口；共用圖片集、衣櫃、備份還原、垃圾桶及公開撤權保護。Preview OAuth 憑證錯誤已修復。 |
 | 圖片引用與顯示 | 新圖片以 Drive File ID 直接引用，舊 Asset ID 對應唯讀相容；不寫入集中索引、不導入 Supabase 私人圖片索引。修正重繪網址生命週期及有限縮圖快取；圖片診斷、版本識別及 ETag 測試已接入。 |
 | 其他創作及公開 | 小說、世界觀地圖、人文條目、資源庫、私人模板、公開角色卡與檢舉歷程部分實作；六匿名資訊頁及第三方授權入口已建立，法律內容未核定。 |
 
 ### 當前阻礙與驗收
 
-- 最新 [日常 CI #906](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48943594551) 通過；固定 Preview 已確認 READY。使用者回報圖片可匯入及穩定顯示；真實跨裝置、舊引用、手動替換及公開圖片回歸未完整驗收。伺服器端 ETag 探測 T02 缺少 ETag（HTTP 200），暫時檔案已清除（204），不採集中索引寫入或 Supabase 移轉方案。後續依 [Google Drive 規格](../FICTIO/規格/Google%20Drive.md) 驗收。
+- 最新 [日常 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48966610994) 與 [PR CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48966614399) 均通過，428a603 已部署且固定網址回讀確認；完整 Chromium／WebKit 未執行。舊 [圖片日常 CI #906](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48943594551) 通過；固定 Preview 已確認 READY。使用者回報圖片可匯入及穩定顯示；真實跨裝置、舊引用、手動替換及公開圖片回歸未完整驗收。伺服器端 ETag 探測 T02 缺少 ETag（HTTP 200），暫時檔案已清除（204），不採集中索引寫入或 Supabase 移轉方案。後續依 [Google Drive 規格](../FICTIO/規格/Google%20Drive.md) 驗收。
 - 前輪改良：SVG 方格／點陣、預設外觀、分數、偏向、音樂與工具面板。87d6666 語法、建置、單元測試通過；e537a26 移除本輪過度細化的跨瀏覽器專項測試，保留既有回歸及功能單元測試，日常分支／Draft PR 不安裝或執行瀏覽器回歸，非 Draft PR、main push 或手動觸發保留既有完整流程，同一事件與分支的過期 CI 自動取消。最新 [精簡 CI #805](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48738011006) 通過；依使用者授權已部署 e537a26 至固定 Preview，READY 且別名已確認。完整瀏覽器回歸未作為本輪部署門檻，視覺與實機驗收仍待完成。
 
 - [2928c77 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48730487981)：程式檢查、建置、143/143 單元測試及六公開資訊頁通過；Chromium `checkSharedShell` 開啟角色卡等待分頁列逾時，WebKit 未執行。469ae8d 已補測試資料 `basicBlock.id` 與版本 3；[新 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48731337048) 查詢時執行中，尚未確認修復結果。不得以延長等待或停用測試代替修正。
-- 網格仍將 36 欄單位與可用寬度耦合，縮放初始化已調整但未完成邏輯尺寸／可視區／倍率分離。待驗面板開合、拖曳及縮放吸附、捲動保留、檢視切換、iPad 手勢及參考圖比對。
+- 36 欄定位與排版比例已分離；畫布縮放具符合寬度操作，雷達標籤字級完全獨立於 SVG 縮放尚未完成。待驗多欄位選取、三列屬性與收合、排版比例、OC 兩頁、側欄開合、拖曳吸附、檢視及 iPad 手勢；自動化通過不代表實機驗收。
 - 真實驗收仍缺 ORDO／原 Drive 授權、權杖更新與撤權、雙裝置同步／衝突／草稿復原、Picker 與外部異動、原圖及垃圾桶保護、衣櫃、小說返回、匿名含圖發布／更新／撤權及資源庫角色權限。使用固定 Preview 測試帳號與兩台實體裝置；歷史模擬與效能證據不視為新版驗收。
 - 公開角色卡／資源庫 migration 歷史已登錄，持久綁定與舊版解除保護已套用 Preview；正式環境須另核對 ledger。OAuth 仍 External／Testing，僅 `drive.appdata`、`drive.file`，更新權杖七天、測試者上限 100；正式品牌／網域驗證、法律公告與營運者資料待確認。既有 Preview 回呼及憑證不需重做。
 
@@ -111,7 +111,7 @@
 | --- | --- |
 | 三階段改版 | 依序獨立授權全站、角色卡、世界觀，按[產品規格](../FICTIO/規格/產品規格.md)、[角色卡](../FICTIO/規格/角色卡.md)、[世界觀](../FICTIO/規格/世界觀.md)及已收錄參考圖驗收。角色卡本輪已有部分成果；世界觀自然工具、河流、縮圖及快照效能待接續，人文不納入。 |
 | 角色卡後續 | MP3／串流／實際播放暫緩；公式與表格重構未授權（僅自訂表格及分數內嵌公式、其他相容元件引用，日後取消獨立公式與表格引用），現有功能保留。舊統計表格、重複包裝及世界觀轉換仍需依賴確認。OC 視覺、D&D／CoC 完整模板專項驗收待辦。 |
-| 規格同步 | 角色卡正式規格的舊多欄位色票、標籤／關係、富文字、屬性與網格／縮放條款尚未同步；依最新確認需求另行更新，不以 Handoff 代替正式規格。 |
+| 規格同步 | 本次已更新角色卡、產品規格、創作資源庫及 HISTORY；未完成視覺要求保留正式規格與待驗事項，不另立文件。 |
 | 其他暫緩 | 人文政治體／行政區／文化／宗教等既有待辦保留；球體／二十面體投影、海岸頂點、湖泊、六角地圖及局部高解析度維持暫緩或待確認，不任意改核心演算法。 |
 
 完整歷史證據、舊部署、效能量測、OAuth 設定候選與營運者法律欄位見[精簡前固定交接](https://github.com/changmonica02/ORDO-DOCS/blob/34a6a349cc6e01fb9387f5e01463f23d1cb070f6/%EF%BC%88%E5%BF%85%E7%9C%8B%EF%BC%89%E6%93%8D%E4%BD%9C%E8%A6%8F%E7%AF%84%E8%88%87%E6%B5%81%E7%A8%8B/handoff%E4%BA%A4%E6%8E%A5.md#fictio)、[HISTORY](../HISTORY.md) 及 PR #2。
