@@ -72,14 +72,14 @@
 
 ## FICTIO
 
-更新：2026-12-12（台灣時間）。角色卡排版、OC 三頁、屬性欄、快捷鍵及行動介面已更新並部署 a69965a；日常 CI 通過，固定 Preview READY，實際介面及完整回歸待驗。後續 432f54b 已提交 OC 人格識別預設對齊寬度及個人資源等高修正，未部署，日常 CI 查詢時執行中。圖片仍採 Drive File ID 直接引用。
+更新：2026-12-12（台灣時間）。角色卡排版、OC 三頁、屬性欄、快捷鍵及行動介面已更新並部署 a69965a；日常 CI 通過，固定 Preview READY，實際介面及完整回歸待驗。後續 432f54b 已提交 OC 人格識別預設對齊寬度及個人資源等高修正，7a59f6a 確定人格識別四欄及排列順序；均未部署，最新提交 CI 尚待核對。圖片仍採 Drive File ID 直接引用。
 
 ### 接續基準
 
 | 項目 | 現況 |
 | --- | --- |
 | 程式 | [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2)（未合併） |
-| 最新提交 | [432f54b](https://github.com/changmonica02/ORDO-FICTIO/commit/432f54b6a98f607f6d683d242890a366c4fa7f5f)；圖片直接引用基準 [4e7584a](https://github.com/changmonica02/ORDO-FICTIO/commit/4e7584af229b3956cfd230500193a0eb567c8a35) |
+| 最新提交 | [7a59f6a](https://github.com/changmonica02/ORDO-FICTIO/commit/7a59f6a06e52d5f05f48a9c418d1c89f265e4759)；圖片直接引用基準 [4e7584a](https://github.com/changmonica02/ORDO-FICTIO/commit/4e7584af229b3956cfd230500193a0eb567c8a35) |
 | 固定 Preview | [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app/)；a69965a，READY，`dpl_F8kpeYCQEJwz2yguB83rBWoZ1DdD`；已回讀固定別名確認 |
 | 文件基準 | [FICTIO 正式規格索引](../FICTIO/README.md)；本輪更新前基準 `fd96eb8422d3017ef353be4e23599db15207a27a` |
 
@@ -90,14 +90,14 @@
 | 範圍 | 現行成果 |
 | --- | --- |
 | 角色卡 | 36 欄網格、位置鎖定、群組選取、純文字、標籤、頁首／尾及獨立五色主題、分頁排版比例 75–125%、統一字級與內距、符合寬度縮放、偏向／評分／雷達視覺改善；多欄位選取、換行及三列標題屬性；恢復兩端對齊的群組分界拖曳與縮放換算，評分可單／雙欄、主題固定元件底色、畫布留白縮減與檢視捲軸隱藏／滑鼠拖曳／雙擊符合寬度、元件快捷鍵（同卡跨頁，不支援跨卡）。平板側欄不改，不新增符合內容高度。音樂三種樣式與旋轉預覽，實際播放未接入。 |
-| 資料與模板 | 標籤恢復為通用元件，關係元件退役；創作內容不引用、不共用、公式拒絕私有欄位，僅計算類欄位可引用。OC 第一頁自由發揮事項高 6 格；第二頁人物設定 10 個編號元件、第三頁能力與素質 11 個編號元件，性格特質雙欄合併、與價值觀同寬、生活能力雙欄；432f54b 人格識別預設名稱寬 5em，個人資源移除生活保障及資訊資源後剩八項，兩元件同高 15 格（待實機驗收）；不覆蓋舊卡、不提供同步或升級。測試卡可捨棄，不保留舊引用相容性；未刪除遠端資料。 |
+| 資料與模板 | 標籤恢復為通用元件，關係元件退役；創作內容不引用、不共用、公式拒絕私有欄位，僅計算類欄位可引用。OC 第一頁自由發揮事項高 6 格；第二頁人物設定 10 個編號元件、第三頁能力與素質 11 個編號元件，性格特質雙欄合併、與價值觀同寬、生活能力雙欄；人格識別為 MBTI、道德陣營、九型人格、五大人格四欄，預設名稱寬 5em，個人資源移除生活保障及資訊資源後剩八項，兩元件同高 15 格（待實機驗收）；不覆蓋舊卡、不提供同步或升級。測試卡可捨棄，不保留舊引用相容性；未刪除遠端資料。 |
 | 帳號、Drive、共用介面 | 持久綁定及憑證更新、快取優先與背景核對、同步佇列及衝突保護、設定與同步異常入口；共用圖片集、衣櫃、備份還原、垃圾桶及公開撤權保護。Preview OAuth 憑證錯誤已修復；手機底欄新增分頁固定右側、單排頂欄中央儲存狀態及單一編輯／檢視按鈕、右側屬性預留捲軸及無框箭頭、總覽精簡排序、標籤與私人模板圖示更新。 |
 | 圖片引用與顯示 | 新圖片以 Drive File ID 直接引用，舊 Asset ID 對應唯讀相容；不寫入集中索引、不導入 Supabase 私人圖片索引。修正重繪網址生命週期及有限縮圖快取；圖片診斷、版本識別及 ETag 測試已接入。 |
 | 其他創作及公開 | 小說、世界觀地圖、人文條目、資源庫、私人模板、公開角色卡與檢舉歷程部分實作；六匿名資訊頁及第三方授權入口已建立，法律內容未核定。 |
 
 ### 當前阻礙與驗收
 
-- 432f54b [日常 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48991442905) 查詢時執行中，待確認；未部署。已部署 a69965a [日常 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48990622882) 通過，[Vercel Preview](https://vercel.com/lalala16/ordo-fictio-poc/F8kpeYCQEJwz2yguB83rBWoZ1DdD) READY，固定網址回讀確認；正式別名維持原部署，Draft PR #2 未合併。完整 Chromium／WebKit 與新版實機操作未執行。舊 [圖片日常 CI #906](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48943594551) 通過；固定 Preview 已確認 READY。使用者回報圖片可匯入及穩定顯示；真實跨裝置、舊引用、手動替換及公開圖片回歸未完整驗收。伺服器端 ETag 探測 T02 缺少 ETag（HTTP 200），暫時檔案已清除（204），不採集中索引寫入或 Supabase 移轉方案。後續依 [Google Drive 規格](../FICTIO/規格/Google%20Drive.md) 驗收。
+- 7a59f6a 最新提交已推送，CI 尚待核對、未部署；432f54b [日常 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48991442905) 查詢時執行中，待確認；未部署。已部署 a69965a [日常 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48990622882) 通過，[Vercel Preview](https://vercel.com/lalala16/ordo-fictio-poc/F8kpeYCQEJwz2yguB83rBWoZ1DdD) READY，固定網址回讀確認；正式別名維持原部署，Draft PR #2 未合併。完整 Chromium／WebKit 與新版實機操作未執行。舊 [圖片日常 CI #906](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48943594551) 通過；固定 Preview 已確認 READY。使用者回報圖片可匯入及穩定顯示；真實跨裝置、舊引用、手動替換及公開圖片回歸未完整驗收。伺服器端 ETag 探測 T02 缺少 ETag（HTTP 200），暫時檔案已清除（204），不採集中索引寫入或 Supabase 移轉方案。後續依 [Google Drive 規格](../FICTIO/規格/Google%20Drive.md) 驗收。
 - 前輪改良：SVG 方格／點陣、預設外觀、分數、偏向、音樂與工具面板。87d6666 語法、建置、單元測試通過；e537a26 移除本輪過度細化的跨瀏覽器專項測試，保留既有回歸及功能單元測試，日常分支／Draft PR 不安裝或執行瀏覽器回歸，非 Draft PR、main push 或手動觸發保留既有完整流程，同一事件與分支的過期 CI 自動取消。最新 [精簡 CI #805](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48738011006) 通過；依使用者授權已部署 e537a26 至固定 Preview，READY 且別名已確認。完整瀏覽器回歸未作為本輪部署門檻，視覺與實機驗收仍待完成。
 
 - [2928c77 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48730487981)：程式檢查、建置、143/143 單元測試及六公開資訊頁通過；Chromium `checkSharedShell` 開啟角色卡等待分頁列逾時，WebKit 未執行。469ae8d 已補測試資料 `basicBlock.id` 與版本 3；[新 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/48731337048) 查詢時執行中，尚未確認修復結果。不得以延長等待或停用測試代替修正。
