@@ -6,6 +6,6 @@ Windows 主機負責 WebView2 視窗、音訊擷取及字幕。共用服務透�
 
 [固定 Preview](https://ordo-sonus-test.vercel.app) 提供網頁面板並使用 Vercel 存取驗證。頁面在未連接 Windows 主機時會顯示未連線。來源是完整移植的 LiveTranslator V2，保留 MIT 授權及著作權聲明。[上游固定來源](../SOURCES.md#sonus)
 
-預定的私人程式庫為 `changmonica02/sonus`。永久開發分支使用 `dev`，通過實機驗收及發布前回歸後，才可依授權合併至 `main`，且合併後保留 `dev`。日常驗證使用 Preview，程式操作與安裝依程式庫 README 維護。[目前交接](../（必看）操作規範與流程/handoff交接.md#sonus)
+私人程式庫已建立於 [changmonica02/sonus](https://github.com/changmonica02/sonus)。永久開發分支使用 `dev`，通過實機驗收及發布前回歸後，才可依授權合併至 `main`，且合併後保留 `dev`。日常驗證使用 Preview，程式操作與安裝依程式庫 README 維護。[目前交接](../（必看）操作規範與流程/handoff交接.md#sonus)
 
 M0 的範圍為本機即時翻譯與字幕。自行訓練、個人化口音訓練、大型訓練資料庫、訓練工作區、手機原生應用程式、現實環境雙向語音及完整雲端 GPU 服務留待後續。

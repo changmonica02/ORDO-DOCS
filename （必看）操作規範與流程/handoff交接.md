@@ -154,8 +154,8 @@
 
 ## Sonus
 
-2026-12-14（台灣時間）。規格見 [Sonus](../Sonus/README.md)。上游基準 `86b07ea3dee9afcd42c66370ac2944460bec9935`；工作環境中 `main` 指向上游移植基準，`dev` 指向 M0 實作 `e09063d`。目標私人程式庫 `changmonica02/sonus`，GitHub 連線對新建儲存庫缺少操作入口，瀏覽器要求登入。尚未推送或合併。
+2026-12-14（台灣時間）。規格見 [Sonus](../Sonus/README.md)。上游基準 `86b07ea3dee9afcd42c66370ac2944460bec9935`；工作環境中 `main` 指向上游移植基準，`dev` 指向 M0 實作 `e09063d`。[私人程式庫 changmonica02/sonus](https://github.com/changmonica02/sonus)已由使用者建立，遠端仍為空。GitHub 連線可讀取儲存庫，但 Git 參照 API 拒絕寫入空庫，工作環境也缺少能推送原 Git 物件的 GitHub 認證。原始 `main`、`dev` 及提交 `e09063d921fb1a180f66987bbf6ec2a04bea2ec7` 皆已保存，遠端分支尚未推送，M0 尚未合併。
 
-[固定 Preview](https://ordo-sonus-test.vercel.app)指向 READY 的 staging 部署，透過 Vercel 驗證可取得網頁及靜態資產。已使用原始靜態檔部署，待 GitHub 建立後將 Vercel 連結到 `web/`，並將固定網址綁定 `dev`。首次 API 送出的靜態版本被 Vercel 標為 Production，現已啟用涵蓋全部部署的驗證並確認起始正式網址回傳驗證要求。
+[固定 Preview](https://ordo-sonus-test.vercel.app)指向 READY 的 staging 部署，透過 Vercel 驗證可取得網頁及靜態資產。已使用原始靜態檔部署，Vercel 對已確認存在的私人儲存庫回傳 `repo_not_found`，待 Vercel 的 GitHub App 取得 `sonus` 存取權，再連結儲存庫與 `web/`，部署 `dev` 並將固定網址指向該分支。現有固定網址仍指向原 READY 的 staging 靜態部署。分支推送後，再核對 `main` 的合併門檻與 `dev` 的保留規則。首次 API 送出的靜態版本被 Vercel 標為 Production，現已啟用涵蓋全部部署的驗證並確認起始正式網址回傳驗證要求。
 
 Linux Python 測試涵蓋配對驗證、來源驗證、雙面板同步、字幕設定與位置保存、Chrome WebSocket PCM 轉換。Chromium 在 1366×850、768×1024、390×844 驗證配對、開始／停止、清除歷史與儲存字幕設定，翻譯事件使用測試替代。實際 faster-whisper tiny CPU 推論已辨識出合成英文及日文的語言，日文逐字稿有辨識錯字。Windows 11 的跨平台相依解析已通過，仍待主機實驗確認 RTX 5070 CUDA、WASAPI／應用程式音訊擷取、實際 Ollama 翻譯、WebView2、字幕拖曳／透明／穿透與實體行動裝置配對。上述驗收完成後才進行 `main` 合併。
