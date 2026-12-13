@@ -25,6 +25,7 @@
 - [NEXUS](#nexus)
 - [FICTIO](#fictio)
 - [Desktop Companion](#desktop-companion)
+- [Sonus](#sonus)
 
 <a id="ordo"></a>
 
@@ -149,3 +150,12 @@
 - 先核對最新提交與 Preview，完成桌面、實體平板的拖曳、收合、掛點、影格、返回來源、虛擬鍵盤與捲動。Photoshop、Clip Studio Paint、Procreate、愛筆思、Krita 實際輸出仍待逐項查證。
 - Windows Player 安裝及升級同識別碼商品、全域鍵盤、音訊、透明區域穿透、狀態復原及長時間資源量測仍待實機驗收。已有 30／60 FPS 短時量測不等於長期通過。
 - Live2D 本機測試曾有合法模型載入及動作驗證，完整新版製作流程仍需對應合法素材與實測；不得以靜態圖代替。維持 Draft，不自行合併或發布。
+<a id="sonus"></a>
+
+## Sonus
+
+2026-12-14（台灣時間）。規格見 [Sonus](../Sonus/README.md)。上游基準 `86b07ea3dee9afcd42c66370ac2944460bec9935`；工作環境中 `main` 指向上游移植基準，`dev` 指向 M0 實作 `e09063d`。目標私人程式庫 `changmonica02/sonus`，GitHub 連線對新建儲存庫缺少操作入口，瀏覽器要求登入。尚未推送或合併。
+
+[固定 Preview](https://ordo-sonus-test.vercel.app)指向 READY 的 staging 部署，透過 Vercel 驗證可取得網頁及靜態資產。已使用原始靜態檔部署，待 GitHub 建立後將 Vercel 連結到 `web/`，並將固定網址綁定 `dev`。首次 API 送出的靜態版本被 Vercel 標為 Production，現已啟用涵蓋全部部署的驗證並確認起始正式網址回傳驗證要求。
+
+Linux Python 測試涵蓋配對驗證、來源驗證、雙面板同步、字幕設定與位置保存、Chrome WebSocket PCM 轉換。Chromium 在 1366×850、768×1024、390×844 驗證配對、開始／停止、清除歷史與儲存字幕設定，翻譯事件使用測試替代。實際 faster-whisper tiny CPU 推論已辨識出合成英文及日文的語言，日文逐字稿有辨識錯字。Windows 11 的跨平台相依解析已通過，仍待主機實驗確認 RTX 5070 CUDA、WASAPI／應用程式音訊擷取、實際 Ollama 翻譯、WebView2、字幕拖曳／透明／穿透與實體行動裝置配對。上述驗收完成後才進行 `main` 合併。

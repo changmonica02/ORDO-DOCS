@@ -77,3 +77,7 @@
 ### NEXUS 生活規格整合來源
 
 [重整前完整生活文件](https://github.com/changmonica02/ORDO-DOCS/blob/d0302b562a45ba8100bbf11be001155c243330fc/NEXUS/規格/生活.md)（八份來源原文、歷史實作、遷移、截圖及補充契約；原文內附固定來源與 Blob SHA）。現行正式規格見 [生活](NEXUS/規格/生活.md)，實際狀態見 [handoff交接](（必看）操作規範與流程/handoff交接.md)。
+
+## Sonus
+
+[LiveTranslator V2 固定來源](https://github.com/LeeKaiXuan/LiveTranslator/tree/86b07ea3dee9afcd42c66370ac2944460bec9935)採用 MIT 授權，由 Luther Lee 持有上游著作權。Sonus 保留該版本的原始碼、擴充功能資產、Git 歷史及[上游聲明](https://github.com/LeeKaiXuan/LiveTranslator/blob/86b07ea3dee9afcd42c66370ac2944460bec9935/LICENSE)。相依套件與模型的授權索引隨程式源碼更新。

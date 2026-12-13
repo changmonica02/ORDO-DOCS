@@ -23,5 +23,6 @@ ORDO 生態系文件集中庫。按產品與功能分類；歷史及工程交接
 | [NEXUS](NEXUS/README.md) | [ordo-nexus-test.vercel.app](https://ordo-nexus-test.vercel.app) |
 | [FICTIO](FICTIO/README.md) | [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app) |
 | [Desktop Companion](Desktop-Companion/README.md) | [Creator Studio](https://ordo-creator-studio-test.vercel.app)（ordo-creator-studio-test.vercel.app） |
+| [Sonus](Sonus/README.md) | [ordo-sonus-test.vercel.app](https://ordo-sonus-test.vercel.app) |
 
 固定 Preview 為開發驗收入口，非正式發布版本；Player 使用開發環境或測試版套件。
