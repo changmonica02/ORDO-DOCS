@@ -55,11 +55,16 @@
 最後工程更新為 2026-12-14（台灣時間）。Life V3 維持已合併狀態，週期收支以開發分支接續。
 
 ### 接續基準與交付
-- 週期收支程式基準為 `develop` 的 [be6d2f0](https://github.com/changmonica02/Nexus/commit/be6d2f0711933a177dcb7bc19d18e47cbd222501)，起點為 [22b1a8c](https://github.com/changmonica02/Nexus/commit/22b1a8c685d821bcee493ef1d3761f34f377c9ec)。本輪規格基準為 ORDO-DOCS `fcc9b19`。固定 [Preview](https://ordo-nexus-test.vercel.app/) 尚未更新至本提交。
+- 週期收支程式基準為 `develop` 的 [be6d2f0](https://github.com/changmonica02/Nexus/commit/be6d2f0711933a177dcb7bc19d18e47cbd222501)，起點為 [22b1a8c](https://github.com/changmonica02/Nexus/commit/22b1a8c685d821bcee493ef1d3761f34f377c9ec)。本輪規格基準為 ORDO-DOCS `fcc9b19`。固定 [Preview](https://ordo-nexus-test.vercel.app/) 已部署 `be6d2f0`，Vercel READY、別名已回讀確認；使用者回報可接受並授權合併。
 - 已接通共同分攤雙向收付款、部分與預先結算、餘額調整、撤銷、單人及多人自動補登、計費方式顯示與同一方案內雙向轉換。舊分攤可續結，帳務保存原期費用與本人負擔，統計依個人費用、代收代付與現金流呈現。
 - 資料庫沿用 `life_finance_records` 與既有工作區 RPC。移除待套用遷移中的舊方案整批轉換，後續遷移驗證期別、異動、實際金流及舊條件保存。自動補登以同一版本及期別重用工作區操作識別碼，兩台離線測試裝置可各自完成同步。已保存的新異動須連同原事件與金流保留，回復前須先核對資料與客戶端相容性。
 - [儲存庫](https://github.com/changmonica02/Nexus)；Life V3 [PR #244](https://github.com/changmonica02/Nexus/pull/244) 已合併，合併提交 5982df3de06c342b51ad65294a60a3e537ae5131。前序 #241、#242、#243 均已合併，不重啟舊分支或舊功能凍結。文件清理 [PR #245](https://github.com/changmonica02/Nexus/pull/245) 已獲授權合併，main 基準 `316c2e3113e10ed46347fc9a74c7632f83633f6b`；產品程式未更動，13 份驗證 SQL 保留於測試 fixture，完整 CI 16 組通過，未操作正式資料庫。
 - V3 已交付四入口生活導覽、共用標題切換與表單、行動版財務操作、自訂共同分攤、週期取消／刪除、結算撤銷及部分頁內草稿與返回狀態保存。最新 PR 補上日曆焦點、字典版本、地圖草稿衝突及財務偏好整合。正式要求見 [生活](../NEXUS/規格/生活.md)、[產品規格](../NEXUS/規格/產品規格.md)。
+
+### 本次合併與遷移狀態（2026-12-14）
+- [PR #246](https://github.com/changmonica02/Nexus/pull/246) 已建立，範圍為 develop 全部 35 筆提交（含創作程式拆分及財務）；完整 CI 通過後方可合併，尚未合併。
+- 共用 Nexus Supabase 已依使用者授權套用財務 migration `20261214110000_life_finance_billing_and_settlement`，遠端 ledger `20261214075416`；前兩份共同分攤 migration 已存在，未重跑。驗證既有兩份共同分攤方案保留、付款約束與兩個新觸發器生效，既有共同分攤驗證通過。角色性格偏向 migration 未套用；無額外資料清理或正式前端發布。
+- Preview 部署 `dpl_3X2jX9469m2hrLVjbqemGwbo6Rr5`，共用資料庫操作會影響正式資料，新舊客戶端相容性仍需留意。
 
 ### 驗收與正式環境
 | 項目 | 最近可確認結果 |
@@ -68,7 +73,7 @@
 | 週期收支型別與建置 | `tsc --noEmit`、`npm run build` 通過 |
 | 週期收支及回歸 | 137 項生活與工作區同步測試通過。隔離 PostgreSQL（PGlite）執行實際 migrations 及 RPC，驗證舊帳務保留、轉換後繼續結算、權限隔離、偽造快照與重複期別拒絕、現金紀錄保留，以及兩台離線裝置補登後的同步 |
 | 瀏覽器驗收 | Chromium 財務流程與五組響應式尺寸通過，涵蓋手動扣款、收付款、雙向轉換、結清後隱藏、撤銷及日曆入口 |
-| 新版 Preview 與實機 | 待使用隔離測試資料庫及真實測試帳號驗收。檢查手機、iPad Safari、桌面及跨裝置同步，正式資料庫維持現狀 |
+| 新版 Preview 與實機 | 依使用者授權沿用正式 Supabase，固定 Preview 已部署 `be6d2f0`；使用者回報無問題並授權合併，未逐項回報手機、iPad Safari、桌面及跨裝置同步結果 |
 | #244 快速檢查 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452133649) |
 | #244 完整回歸 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452998534) |
 | #244 球面網格 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452133711) |
@@ -78,7 +83,7 @@
 
 ### 後續待辦（不自動授權）
 - 筆記與文件：核對紙張、長段落、超高合併格、長雙欄、手動分頁、預覽與列印一致。
-- 世界地圖創作能力接續移交 FICTIO，正式拆分前仍保護 NEXUS 現有資料與功能。
+- 世界地圖核心已移植至 FICTIO；核對 `feature/fictio-v1-product` 的 `d85f21b` 確認地圖引擎、編輯器、自然與人文工具、草稿及儲存接線仍存在。NEXUS develop 已移除對應核心程式；不再將重新移植列為合併前待辦。未逐項驗證所有舊實驗及功能等效性；正式資料庫清理、帳號與共用資源保護仍依拆分規格另行授權。
 - 小米手環與生活的連動規劃
 - 字卡的網路不穩時稍後上傳不影響作答
 - 字典與學習：核對 catalog 第一義項摘要及 Word 詞性、快速建立構詞舊文案、一般匯入容錯與 Exchange v2；Android Chrome／PWA、iPad Safari 的朗讀、組字、觸控、離線冷啟動、Session 與真實跨裝置驗收仍待核對（歷史人工驗收 #60、發音 #195）。舊差距先確認現況，不自動重做。
