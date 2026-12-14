@@ -1,6 +1,6 @@
 # handoff 交接 — ORDO 共用工程
 
-更新：2026-12-12（台灣時間）。依 [docs文件規範](docs文件規範.md) 及 [ai實作準則](ai實作準則.md) 維護。本文件記錄工程現況與接續資訊，不新增實作、合併或發布授權。歷史見 [HISTORY](../HISTORY.md)；[整理前固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/c358b84ff26a95b5a151ed78e551bf598cff4ce4/HANDOFF.md)。
+更新：2026-12-14（台灣時間）。依 [docs文件規範](docs文件規範.md) 及 [ai實作準則](ai實作準則.md) 維護。本文件記錄工程現況與接續資訊，不新增實作、合併或發布授權。歷史見 [HISTORY](../HISTORY.md)；[整理前固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/c358b84ff26a95b5a151ed78e551bf598cff4ce4/HANDOFF.md)。
 
 ## 共用交接須知與格式
 
@@ -31,12 +31,18 @@
 
 ## ORDO 與文件管理
 
-個別區段最後工程更新日期未記錄；本次規範整理不代表產品拆分或其他工程已重新授權。
+個別區段最後工程更新：2026-12-14（台灣時間）；官網本輪暫告一段落。既有產品拆分及其他工程授權不變。
 
 ### 接續基準
 - 文件庫 [ORDO-DOCS](https://github.com/changmonica02/ORDO-DOCS) main；整理前基準 c358b84ff26a95b5a151ed78e551bf598cff4ce4。產品規格見各產品索引；跨產品決策見 [生態系規格](../ORDO/生態系規格.md)、[拆分與遷移](../ORDO/產品拆分與遷移.md)。
 - FICTIO 已整合為八份文件，地圖補充及研究已歸入 [世界觀](../FICTIO/規格/世界觀.md)、歷史與來源；Desktop Companion 已完成 Creator Studio／Player 分離及 PSD 整合；生活已按功能重整；仍須核對其他 NEXUS 規格，全面排除文件中的技術架構、工程狀態及重複歷史，核對需求與相對連結。來源索引保留根目錄 [SOURCES](../SOURCES.md)；文件規範、AI 實作準則與交接集中於本資料夾。其他架構建議尚未確認或執行。已獲授權先移除確認收錄的重複規格及歷史截圖；其餘待完整性與依賴稽核後處理。
 - 保留既有 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊創作測試資料可捨棄，但正式拆分及清理尚未放行；先確認 FICTIO 完整功能、帳號、資料安全及遷移復原演練。不得直接切換正式環境。
+
+### ORDO 官網
+- 接續基準：[ORDO-WEB](https://github.com/changmonica02/ORDO-WEB)（私人庫），永久開發分支 `develop`，正式分支 `main`；Vercel Hobby 專案 `ordo-web`。正式入口 [ordo-web-sigma.vercel.app](https://ordo-web-sigma.vercel.app)，初始提交 `984aeb9`；固定 Preview [ordo-web-test.vercel.app](https://ordo-web-test.vercel.app)，最新提交 [41d6e0a](https://github.com/changmonica02/ORDO-WEB/commit/41d6e0ae25da9ad9f8842ef01d23f074f9f23604)，[部署紀錄](https://vercel.com/lalala16/ordo-web/ordo-jylryuwml-lalala16-vercel-app)。Vercel 已回報 READY 及固定 Preview 別名正常；未合併 main 或更新正式網站。
+- 已交付：輕量 HTML／CSS／SVG 首頁、確認的母品牌標誌及 favicon、四產品識別與功能示意、正式 NEXUS／FICTIO 網頁入口、未發布安裝檔提示、主題切換與記憶、響應式版面及頁尾。規格見 [生態系規格](../ORDO/生態系規格.md#ordo-官方網站)。未修改任何旗下產品或資料庫。
+- 驗收：建置及 Preview 綁定通過；實際瀏覽器、各裝置與主題操作、公開存取及入口完整驗收未執行。產品展示為 SVG 示意而非截圖，FICTIO 色碼依截圖近似，Sonus／桌寵識別暫定。
+- 剩餘及暫緩：實際畫面驗收、Git 持續性連結尚未確認（手動 Git 來源部署已成功）、獨立產品頁、正式安裝檔與版本資訊、真實展示素材、元件化與多語言等。使用者指示先維持現況；不自動續作、合併、正式發布、購買網域或更名。日常部署採授權後手動 Preview，避免推送自動部署。
 
 <a id="nexus"></a>
 
