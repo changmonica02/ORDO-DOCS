@@ -2,6 +2,11 @@
 
 本文件保存各產品固定來源及尚留在原程式庫的附屬資產入口。文件集中庫只維護產品要求、歷史、交接、工程管理、驗收與授權；不另建立重複原始文件區。
 
+## ORDO 官網
+
+- [初始正式版本](https://github.com/changmonica02/ORDO-WEB/tree/984aeb90afe398f941361eeffe9ac07c09453216)
+- [首頁及 SVG 品牌與展示素材固定來源](https://github.com/changmonica02/ORDO-WEB/blob/41d6e0ae25da9ad9f8842ef01d23f074f9f23604/index.html)；素材隨程式維護，不另複製。
+
 ## NEXUS
 
 [固定來源](https://github.com/changmonica02/Nexus/tree/5982df3de06c342b51ad65294a60a3e537ae5131)
