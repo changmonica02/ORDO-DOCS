@@ -52,16 +52,23 @@
 
 ## NEXUS
 
-工程狀態：Life V3 已合併；後續工作待本輪指令授權。個別區段最後工程更新日期及當時採用的規格提交未記錄，接續時核對。
+最後工程更新為 2026-12-14（台灣時間）。Life V3 維持已合併狀態，週期收支以開發分支接續。
 
 ### 接續基準與交付
-- 日常開發分支 `develop` 最新 CI 提交 [11179d3](https://github.com/changmonica02/Nexus/commit/11179d3df0a8bef29eff8a094d2d28171a045fdc)：避免同分支 Draft PR synchronize 重複測試，瀏覽器快取及安裝按需執行，已知 CI 路由檔案僅執行必要工具驗證，Vercel 設定選取工作區測試；保留未知路徑、資料與安全相關保守擴大測試及合併前完整回歸，移除 #244 歷史例外。前基準 9d3e9e1 精簡 CI 已通過，最新 CI 待核對；未部署或修改正式環境。
+- 週期收支程式基準為 `develop` 的 [be6d2f0](https://github.com/changmonica02/Nexus/commit/be6d2f0711933a177dcb7bc19d18e47cbd222501)，起點為 [22b1a8c](https://github.com/changmonica02/Nexus/commit/22b1a8c685d821bcee493ef1d3761f34f377c9ec)。本輪規格基準為 ORDO-DOCS `fcc9b19`。固定 [Preview](https://ordo-nexus-test.vercel.app/) 尚未更新至本提交。
+- 已接通共同分攤雙向收付款、部分與預先結算、餘額調整、撤銷、單人及多人自動補登、計費方式顯示與同一方案內雙向轉換。舊分攤可續結，帳務保存原期費用與本人負擔，統計依個人費用、代收代付與現金流呈現。
+- 資料庫沿用 `life_finance_records` 與既有工作區 RPC。移除待套用遷移中的舊方案整批轉換，後續遷移驗證期別、異動、實際金流及舊條件保存。自動補登以同一版本及期別重用工作區操作識別碼，兩台離線測試裝置可各自完成同步。已保存的新異動須連同原事件與金流保留，回復前須先核對資料與客戶端相容性。
 - [儲存庫](https://github.com/changmonica02/Nexus)；Life V3 [PR #244](https://github.com/changmonica02/Nexus/pull/244) 已合併，合併提交 5982df3de06c342b51ad65294a60a3e537ae5131。前序 #241、#242、#243 均已合併，不重啟舊分支或舊功能凍結。文件清理 [PR #245](https://github.com/changmonica02/Nexus/pull/245) 已獲授權合併，main 基準 `316c2e3113e10ed46347fc9a74c7632f83633f6b`；產品程式未更動，13 份驗證 SQL 保留於測試 fixture，完整 CI 16 組通過，未操作正式資料庫。
 - V3 已交付四入口生活導覽、共用標題切換與表單、行動版財務操作、自訂共同分攤、週期取消／刪除、結算撤銷及部分頁內草稿與返回狀態保存。最新 PR 補上日曆焦點、字典版本、地圖草稿衝突及財務偏好整合。正式要求見 [生活](../NEXUS/規格/生活.md)、[產品規格](../NEXUS/規格/產品規格.md)。
 
 ### 驗收與正式環境
 | 項目 | 最近可確認結果 |
 | --- | --- |
+| 週期收支 GitHub CI | [Development fast checks](https://github.com/changmonica02/Nexus/actions/runs/49238354674) |
+| 週期收支型別與建置 | `tsc --noEmit`、`npm run build` 通過 |
+| 週期收支及回歸 | 137 項生活與工作區同步測試通過。隔離 PostgreSQL（PGlite）執行實際 migrations 及 RPC，驗證舊帳務保留、轉換後繼續結算、權限隔離、偽造快照與重複期別拒絕、現金紀錄保留，以及兩台離線裝置補登後的同步 |
+| 瀏覽器驗收 | Chromium 財務流程與五組響應式尺寸通過，涵蓋手動扣款、收付款、雙向轉換、結清後隱藏、撤銷及日曆入口 |
+| 新版 Preview 與實機 | 待使用隔離測試資料庫及真實測試帳號驗收。檢查手機、iPad Safari、桌面及跨裝置同步，正式資料庫維持現狀 |
 | #244 快速檢查 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452133649) |
 | #244 完整回歸 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452998534) |
 | #244 球面網格 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452133711) |
@@ -75,7 +82,7 @@
 - 小米手環與生活的連動規劃
 - 字卡的網路不穩時稍後上傳不影響作答
 - 字典與學習：核對 catalog 第一義項摘要及 Word 詞性、快速建立構詞舊文案、一般匯入容錯與 Exchange v2；Android Chrome／PWA、iPad Safari 的朗讀、組字、觸控、離線冷啟動、Session 與真實跨裝置驗收仍待核對（歷史人工驗收 #60、發音 #195）。舊差距先確認現況，不自動重做。
-- Life 與共用介面：核對歷史原支出關聯、跨期／提前／部分結算與撤銷、刪除後不重生、手機財務子頁、自訂欄位、標題、草稿及返回狀態；依現行規格逐項驗收，不恢復舊凍結。
+- Life 與共用介面：用 Preview 測試帳號核對歷史原支出關聯、跨期／提前／部分結算與撤銷、終止後不重生、手機財務子頁及同步狀態。其他生活待辦包括自訂欄位、標題、草稿及返回狀態。
 - 正式遷移保護：歷史 B2 十份字典 Migration 已由 ledger `20261115054149` 合併套用；單例及例句約束對應 `20261115091246`／`20261115073017`／`20261115073539`。部分本機版本與正式 ledger 不同，生活清單舊 SQL 亦有未登錄情形；先核對實際 schema、RPC、權限與備份，不盲目補跑。其他歷史映射及回復限制見 [原 ARCHITECTURE](https://github.com/changmonica02/Nexus/blob/0b946681f2916e0d471463fe42fd14e7c986538b/docs/ARCHITECTURE.md) 與 [Life 正式遷移紀錄](https://github.com/changmonica02/Nexus/blob/0b946681f2916e0d471463fe42fd14e7c986538b/docs/life-release/production-migration-20261129.md)。
 
 
