@@ -80,4 +80,4 @@
 
 ## Sonus
 
-[LiveTranslator V2 固定來源](https://github.com/LeeKaiXuan/LiveTranslator/tree/86b07ea3dee9afcd42c66370ac2944460bec9935)採用 MIT 授權，由 Luther Lee 持有上游著作權。Sonus 保留該版本的原始碼、擴充功能資產、Git 歷史及[上游聲明](https://github.com/LeeKaiXuan/LiveTranslator/blob/86b07ea3dee9afcd42c66370ac2944460bec9935/LICENSE)。相依套件與模型的授權索引隨程式源碼更新。
+[LiveTranslator V2 固定來源](https://github.com/LeeKaiXuan/LiveTranslator/tree/86b07ea3dee9afcd42c66370ac2944460bec9935)採用 MIT 授權，由 Luther Lee 持有上游著作權。Sonus 遠端快照保留該版本的原始碼、擴充功能資產及[上游聲明](https://github.com/LeeKaiXuan/LiveTranslator/blob/86b07ea3dee9afcd42c66370ac2944460bec9935/LICENSE)。完整原始 Git 歷史保存在 Sonus-M0.bundle。相依套件與模型的授權索引隨原始碼更新。

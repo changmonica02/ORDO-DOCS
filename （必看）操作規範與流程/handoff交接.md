@@ -154,8 +154,8 @@
 
 ## Sonus
 
-2026-12-14（台灣時間）。規格見 [Sonus](../Sonus/README.md)。上游基準 `86b07ea3dee9afcd42c66370ac2944460bec9935`；工作環境中 `main` 指向上游移植基準，`dev` 指向 M0 實作 `e09063d`。[私人程式庫 changmonica02/sonus](https://github.com/changmonica02/sonus)已由使用者建立，遠端仍為空。GitHub 連線可讀取儲存庫，但 Git 參照 API 拒絕寫入空庫。使用者已完成 GitHub CLI 裝置授權，工作環境的網路政策封鎖 `api.github.com`，CLI 未能取得可用憑證。接續時可從完整 Git bundle 以已登入的 Git 以原始提交一次推送兩個分支。原始 `main`、`dev` 及提交 `e09063d921fb1a180f66987bbf6ec2a04bea2ec7` 皆已保存，遠端分支尚未推送，M0 尚未合併。
+2026-12-14（台灣時間）。規格見 [Sonus](../Sonus/README.md)。[私人程式庫](https://github.com/changmonica02/sonus)以原始碼快照初始化。預設 `main` 的 [`bd44ed6`](https://github.com/changmonica02/sonus/commit/bd44ed65d0d32afd975940aeefa01488260f694e) 對應上游 `86b07ea`，永久開發分支 `dev` 的 [`bcae6d5`](https://github.com/changmonica02/sonus/commit/bcae6d5ce7d5180b21e334ab85753b51cf7825f6) 對應原 M0 `e09063d`。GitHub 回傳的樹雜湊與原始 Git 備份完全相同。原始兩分支與完整歷史仍保存在 `Sonus-M0.zip` 內的 `Sonus-M0.bundle`。M0 尚未合併至 `main`。
 
-[固定 Preview](https://ordo-sonus-test.vercel.app)指向 READY 的 staging 部署，透過 Vercel 驗證可取得網頁及靜態資產。已使用原始靜態檔部署，使用者已完成 Vercel GitHub App 授權。授權後連線請求改為回傳 `409 Project already exists`，既有專案尚未連結 Git。分支推送後，從既有 Sonus 專案的 Git 設定連結儲存庫，現有專案使用 `web/` 作為建置根目錄，部署 `dev` 再將固定網址綁到該分支。現有固定網址仍指向原 READY 的 staging 靜態部署。分支推送後，再核對 `main` 的合併門檻與 `dev` 的保留規則。首次 API 送出的靜態版本被 Vercel 標為 Production，現已啟用涵蓋全部部署的驗證並確認起始正式網址回傳驗證要求。
+Vercel [固定 Preview](https://ordo-sonus-test.vercel.app)已綁定 `dev`，指向由遠端 `bcae6d5` 建置的 READY staging 部署 `dpl_B9BJRiA4MR5v8p7pMJnvo6hRrpCv`，授權後驗證首頁顯示真實未連線狀態。建置根目錄採 `web/`。既有專案的持續 Git 整合請求回傳 `409 Project already exists`，後續推送自動觸發尚未確認。長期規範要求保留 `dev`、經過 Windows 實機驗收和發布前回歸後才合併至 `main`。已確認 `main` 為預設分支。GitHub 遠端的分支保護與合併後自動刪除設定尚未驗證，現有連線沒有寫入相關設定的功能。
 
 Linux Python 測試涵蓋配對驗證、來源驗證、雙面板同步、字幕設定與位置保存、Chrome WebSocket PCM 轉換。Chromium 在 1366×850、768×1024、390×844 驗證配對、開始／停止、清除歷史與儲存字幕設定，翻譯事件使用測試替代。實際 faster-whisper tiny CPU 推論已辨識出合成英文及日文的語言，日文逐字稿有辨識錯字。Windows 11 的跨平台相依解析已通過，仍待主機實驗確認 RTX 5070 CUDA、WASAPI／應用程式音訊擷取、實際 Ollama 翻譯、WebView2、字幕拖曳／透明／穿透與實體行動裝置配對。上述驗收完成後才進行 `main` 合併。

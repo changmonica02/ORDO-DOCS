@@ -4,7 +4,7 @@
 
 ## 2026-12-14
 
-- **Sonus M0**：在工作環境移植 LiveTranslator V2，建立共用桌面與網頁面板、本機服務、區域網路配對與字幕設定。固定 Preview 已建立並確認可在驗證後載入。GitHub 儲存庫建立與 Windows GPU／音訊實機驗收仍待完成。
+- **Sonus M0**：在工作環境移植 LiveTranslator V2，建立共用桌面與網頁面板、本機服務、區域網路配對與字幕設定。GitHub 私人庫以相同原始碼快照建立 `main` 與 `dev`，固定 Preview 已綁定 `dev` 並驗證可載入。Windows GPU／音訊實機驗收仍待完成，M0 尚未合併。
 
 ## 2026-12-12
 
