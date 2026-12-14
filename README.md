@@ -20,6 +20,7 @@ ORDO 生態系文件集中庫。按產品與功能分類；歷史及工程交接
 
 | 產品文件 | 固定 Preview |
 | --- | --- |
+| [ORDO 官網](ORDO/生態系規格.md#ordo-官方網站) | [ordo-web-test.vercel.app](https://ordo-web-test.vercel.app) |
 | [NEXUS](NEXUS/README.md) | [ordo-nexus-test.vercel.app](https://ordo-nexus-test.vercel.app) |
 | [FICTIO](FICTIO/README.md) | [ordo-fictio-test.vercel.app](https://ordo-fictio-test.vercel.app) |
 | [Desktop Companion](Desktop-Companion/README.md) | [Creator Studio](https://ordo-creator-studio-test.vercel.app)（ordo-creator-studio-test.vercel.app） |
