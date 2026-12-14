@@ -17,7 +17,7 @@
 
 驗收狀態：通過／失敗／未執行／受阻／延後／不適用。延後記錄依據，未知資料明示未核對。依實際需要使用表格或段落；既有區段於相關工程更新時依上述覆寫規則統一；交付前核對是否仍有過時指令、重複待辦或互相矛盾的狀態，不為排版刪除有效資訊。
 
-**永久開發分支制度（2026-12-10）**：依 [AI 實作準則](ai實作準則.md#分支測試與發布)。NEXUS `develop`（自 main `316c2e3` 建立，CI `11179d3`（2026-12-11 精簡；前基準 `9d3e9e1`）、停用自動部署 `bf4af92`），固定 Preview [ordo-nexus-test.vercel.app](https://ordo-nexus-test.vercel.app) 指向 READY 的 `316c2e3`；FICTIO 沿用原分支與固定網址，CI `d61fe5e`；Desktop Companion 沿用 `feature/m0-technical-foundation`，CI `30ceaa0`，固定 Preview [ordo-creator-studio-test.vercel.app](https://ordo-creator-studio-test.vercel.app) 指向 `a5c90ae`。三者日常 CI 修改已提交、結果待核對；未合併或正式發布。NEXUS 自動刪除分支仍啟用；FICTIO、Desktop Companion 已停用。GitHub 管理權限限制阻礙分支保護設定。NEXUS Vercel Supabase 變數僅配置 Production，Preview 帳號與資料隔離尚未完成；Creator Studio 與 NEXUS 保留現有登入保護。Player 工程停止狀態不因本次 CI 設定而解除。
+**永久開發分支制度（2026-12-10）**：依 [AI 實作準則](ai實作準則.md#分支測試與發布)。NEXUS `develop`（自 main `316c2e3` 建立，CI `11179d3`（2026-12-11 精簡；前基準 `9d3e9e1`）、停用自動部署 `bf4af92`），固定 Preview [ordo-nexus-test.vercel.app](https://ordo-nexus-test.vercel.app) 最近已核對為 READY 的 `be6d2f0`；NEXUS 已完成 #246 合併、同步及正式部署；FICTIO 沿用原分支與固定網址，CI `d61fe5e`；Desktop Companion 沿用 `feature/m0-technical-foundation`，CI `30ceaa0`，固定 Preview [ordo-creator-studio-test.vercel.app](https://ordo-creator-studio-test.vercel.app) 指向 `a5c90ae`。NEXUS 最新完整 CI 通過，FICTIO 與 Desktop Companion 的個別現況見下方。NEXUS 自動刪除分支仍啟用；FICTIO、Desktop Companion 已停用。GitHub 管理權限限制阻礙分支保護設定。NEXUS Vercel Supabase 變數僅配置 Production，Preview 帳號與資料隔離尚未完成；Creator Studio 與 NEXUS 保留現有登入保護。Player 工程停止狀態不因本次 CI 設定而解除。
 
 ## 索引
 
@@ -36,7 +36,7 @@
 ### 接續基準
 - 文件庫 [ORDO-DOCS](https://github.com/changmonica02/ORDO-DOCS) main；整理前基準 c358b84ff26a95b5a151ed78e551bf598cff4ce4。產品規格見各產品索引；跨產品決策見 [生態系規格](../ORDO/生態系規格.md)、[拆分與遷移](../ORDO/產品拆分與遷移.md)。
 - FICTIO 已整合為八份文件，地圖補充及研究已歸入 [世界觀](../FICTIO/規格/世界觀.md)、歷史與來源；Desktop Companion 已完成 Creator Studio／Player 分離及 PSD 整合；生活已按功能重整；仍須核對其他 NEXUS 規格，全面排除文件中的技術架構、工程狀態及重複歷史，核對需求與相對連結。來源索引保留根目錄 [SOURCES](../SOURCES.md)；文件規範、AI 實作準則與交接集中於本資料夾。其他架構建議尚未確認或執行。已獲授權先移除確認收錄的重複規格及歷史截圖；其餘待完整性與依賴稽核後處理。
-- 保留既有 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊創作測試資料可捨棄，但正式拆分及清理尚未放行；先確認 FICTIO 完整功能、帳號、資料安全及遷移復原演練。不得直接切換正式環境。
+- 保留既有 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊 NEXUS 創作測試資料已依明確授權銷毀並正式退役；FICTIO 本身的正式發布、資料操作及完整實機驗收仍依各自授權與驗收條件，不得將 NEXUS 的授權擴張至 FICTIO。
 
 - 2026-12-14 已依授權清理 GitHub Actions 歷史成品。Desktop Companion 移除 45 份已被取代的封裝（3,995,614,366 bytes），由 47 份降至 2 份。保留 [Electron x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15907513893) 與 [Tauri x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15909341097)，兩份均對應成功執行的提交 `075606c`，已實際下載並通過 ZIP 完整性檢查，合計 168,684,398 bytes，台灣時間 2026-12-19 上午到期。Windows 實機驗收沿用既有待辦。
 - NEXUS 移除 54 份可由原始碼重建的 `nexus-map-core`（884,363,928 bytes），來源工作流程均已結束，現行工作流程無該成品下載依賴。API 回查剩餘 1,333 份、1,220,601,491 bytes，含 46 份獨立地圖預覽與 1,287 份各類驗收或診斷證據。證據是否已被取代或具獨立追溯價值仍待逐組核對。ORDO-FICTIO、Sonus、ORDO-WEB 與 ORDO-DOCS 清理前後均為 0 份。
@@ -52,21 +52,21 @@
 
 ## NEXUS
 
-最後工程更新為 2026-12-14（台灣時間）。Life V3 維持已合併狀態，週期收支以開發分支接續。
+最後工程更新為 2026-12-14（台灣時間）。週期收支與 NEXUS 創作退役已合併、套用正式資料庫並部署；後續實機驗收尚未執行。
 
 ### 接續基準與交付
-- 週期收支程式基準為 `develop` 的 [be6d2f0](https://github.com/changmonica02/Nexus/commit/be6d2f0711933a177dcb7bc19d18e47cbd222501)，起點為 [22b1a8c](https://github.com/changmonica02/Nexus/commit/22b1a8c685d821bcee493ef1d3761f34f377c9ec)。本輪規格基準為 ORDO-DOCS `fcc9b19`。固定 [Preview](https://ordo-nexus-test.vercel.app/) 已部署 `be6d2f0`，Vercel READY、別名已回讀確認；使用者回報可接受並授權合併。
+- 週期收支原驗證基準為 [be6d2f0](https://github.com/changmonica02/Nexus/commit/be6d2f0711933a177dcb7bc19d18e47cbd222501)，起點為 [22b1a8c](https://github.com/changmonica02/Nexus/commit/22b1a8c685d821bcee493ef1d3761f34f377c9ec)。本輪規格基準為 ORDO-DOCS `fcc9b19`。固定 [Preview](https://ordo-nexus-test.vercel.app/) 已部署 `be6d2f0`，Vercel READY、別名已回讀確認；使用者回報可接受並授權合併。
 - 已接通共同分攤雙向收付款、部分與預先結算、餘額調整、撤銷、單人及多人自動補登、計費方式顯示與同一方案內雙向轉換。舊分攤可續結，帳務保存原期費用與本人負擔，統計依個人費用、代收代付與現金流呈現。
 - 資料庫沿用 `life_finance_records` 與既有工作區 RPC。移除待套用遷移中的舊方案整批轉換，後續遷移驗證期別、異動、實際金流及舊條件保存。自動補登以同一版本及期別重用工作區操作識別碼，兩台離線測試裝置可各自完成同步。已保存的新異動須連同原事件與金流保留，回復前須先核對資料與客戶端相容性。
 - [儲存庫](https://github.com/changmonica02/Nexus)；Life V3 [PR #244](https://github.com/changmonica02/Nexus/pull/244) 已合併，合併提交 5982df3de06c342b51ad65294a60a3e537ae5131。前序 #241、#242、#243 均已合併，不重啟舊分支或舊功能凍結。文件清理 [PR #245](https://github.com/changmonica02/Nexus/pull/245) 已獲授權合併，main 基準 `316c2e3113e10ed46347fc9a74c7632f83633f6b`；產品程式未更動，13 份驗證 SQL 保留於測試 fixture，完整 CI 16 組通過，未操作正式資料庫。
 - V3 已交付四入口生活導覽、共用標題切換與表單、行動版財務操作、自訂共同分攤、週期取消／刪除、結算撤銷及部分頁內草稿與返回狀態保存。最新 PR 補上日曆焦點、字典版本、地圖草稿衝突及財務偏好整合。正式要求見 [生活](../NEXUS/規格/生活.md)、[產品規格](../NEXUS/規格/產品規格.md)。
 
 ### 本次合併與遷移狀態（2026-12-14）
-- 使用者已授權永久銷毀 NEXUS 退役創作資料；正式資料庫已刪除 8 筆 creative、4 筆 novel_chapter，建立 12 筆 tombstone；回查筆記 9、學習集 2、附件 15、帳號 5 均保留。FICTIO 未操作。
-- develop `907b653` 已提交 RPC 退役收據、本機清除、備份排除及 Workspace 退役回歸。新 migration 尚未套用正式資料庫；先前已建立的 12 筆 tombstone 尚需可靠地標記為退役創作，勿將一般頁面 tombstone 誤標。完整 CI 未確認，尚未合併。共用附件、創作專用欄位及其他依賴尚未清除。
-- [PR #246](https://github.com/changmonica02/Nexus/pull/246) 已建立，範圍為 develop 全部 35 筆提交（含創作程式拆分及財務）；完整 CI 通過後方可合併，尚未合併。
-- 共用 Nexus Supabase 已依使用者授權套用財務 migration `20261214110000_life_finance_billing_and_settlement`，遠端 ledger `20261214075416`；前兩份共同分攤 migration 已存在，未重跑。驗證既有兩份共同分攤方案保留、付款約束與兩個新觸發器生效，既有共同分攤驗證通過。角色性格偏向 migration 未套用；財務遷移當時無額外資料清理或正式前端發布。
-- Preview 部署 `dpl_3X2jX9469m2hrLVjbqemGwbo6Rr5`，共用資料庫操作會影響正式資料，新舊客戶端相容性仍需留意。
+- 現行唯一程式基準為 main 與 develop 的 [e06df27](https://github.com/changmonica02/Nexus/commit/e06df27c054a92832f7fbd5f985d3b8ff5f4cf43)；[PR #246](https://github.com/changmonica02/Nexus/pull/246) 已依授權以 Merge Commit 合併，永久開發分支同步完成（ahead／behind 均為 0）。合併前提交 [3ce34c1](https://github.com/changmonica02/Nexus/commit/3ce34c1dc2f2269b295f50d458b9f772f67098a5) 的 [完整 CI](https://github.com/changmonica02/Nexus/actions/runs/49255394041) 14／14 組成功。
+- Vercel Production [部署紀錄](https://vercel.com/lalala16/nexus/FKw7tC4isEAR4BjC82TCknhEcCzR)（dpl_FKw7tC4isEAR4BjC82TCknhEcCzR）已回查 READY，Git main SHA 與合併提交一致。固定 Preview 最近已核對的版本仍為 be6d2f0（dpl_3X2jX9469m2hrLVjbqemGwbo6Rr5），未宣稱已更新至正式版；Preview 與 Production 共用 Supabase，資料操作須注意正式環境影響。
+- 正式 Supabase 已套用共同分攤與週期收支三份 migration（20261214090000、20261214100000、20261214110000；最後一份 ledger 20261214075416），既有兩份共同分攤方案保留，付款約束與兩個新觸發器已核對。角色性格偏向 20261211211000 未套用，屬退役範圍，不補跑。
+- 依明確授權永久銷毀 8 筆 creative、4 筆 novel_chapter，12 筆 owner-scoped tombstone 已精確標記 retired_creation。正式 migration 20261214120000_retire_creative_page_writes 與 20261214130000_remove_retired_creation_columns 均先回滾試行、再正式套用；後者已確認 ledger 登錄。RPC 保留舊操作指紋與退役攔截，頁面約束阻止創作復生；三個創作欄位 creative_type、character_data、novel_settings 及 RPC 欄位依賴已移除，assistant_blocks、共用附件、筆記、學習及帳號保留。回查筆記 9、學習集 2、附件 15、帳號 5、退役頁面 0、退役標記 12。未操作 FICTIO 或 Drive 原始檔。
+- 本機初始化、儲存及備份排除退役創作資料及欄位；歷史已送出或待傳操作保留原始指紋以安全確認收據。共用瀏覽器 fixture 移除退役創作資料初始化，導覽測試恢復通過；獨立退役測試及 CI 清單覆蓋保留。歷史 migration 保留追溯，不當成現行創作功能。
 
 ### 驗收與正式環境
 | 項目 | 最近可確認結果 |
@@ -80,12 +80,13 @@
 | #244 完整回歸 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452998534) |
 | #244 球面網格 | [通過](https://github.com/changmonica02/Nexus/actions/runs/47452133711) |
 | 人工操作 | 使用者將 Preview 登入及手機、平板、桌面真實帳號驗收移出合併條件，略過／延後，不是通過 |
-| 正式資料庫 | 歷史紀錄確認九份生活遷移及提前結算、期別條款遷移已登錄；#244 無新增遷移，合併前僅唯讀核對 |
-| 正式前端 | 本次未重新核對部署及真實同步，不以合併推定已上線 |
+| 正式資料庫 | 本輪財務與退役 migration 已套用；正式 schema、資料筆數、RPC 退役條件及刪除標記回查通過；未執行正式真實帳號同步 |
+| #246 最新完整回歸 | [14／14 組通過](https://github.com/changmonica02/Nexus/actions/runs/49255394041)，涵蓋 Workspace、Life、學習、字典、筆記、樂譜、共用、清單及建置 |
+| 正式前端 | Vercel Production READY，提交 e06df27 一致；正式登入後操作與真實跨裝置同步未驗收 |
 
 ### 後續待辦（不自動授權）
 - 筆記與文件：核對紙張、長段落、超高合併格、長雙欄、手動分頁、預覽與列印一致。
-- 世界地圖核心已移植至 FICTIO；核對 `feature/fictio-v1-product` 的 `d85f21b` 確認地圖引擎、編輯器、自然與人文工具、草稿及儲存接線仍存在。NEXUS develop 已移除對應核心程式；不再將重新移植列為合併前待辦。未逐項驗證所有舊實驗及功能等效性；正式創作頁面已依後續授權銷毀；帳號及共用資源保護仍有效。
+- 世界地圖核心已移植至 FICTIO；核對 `feature/fictio-v1-product` 的 `d85f21b` 確認地圖引擎、編輯器、自然與人文工具、草稿及儲存接線仍存在。NEXUS main 與 develop 已移除對應核心程式；不再將重新移植列為合併前待辦。未逐項驗證所有舊實驗及功能等效性；正式創作頁面已依後續授權銷毀；帳號及共用資源保護仍有效。
 - 小米手環與生活的連動規劃
 - 字卡的網路不穩時稍後上傳不影響作答
 - 字典與學習：核對 catalog 第一義項摘要及 Word 詞性、快速建立構詞舊文案、一般匯入容錯與 Exchange v2；Android Chrome／PWA、iPad Safari 的朗讀、組字、觸控、離線冷啟動、Session 與真實跨裝置驗收仍待核對（歷史人工驗收 #60、發音 #195）。舊差距先確認現況，不自動重做。
