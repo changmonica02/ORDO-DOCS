@@ -38,6 +38,10 @@
 - FICTIO 已整合為八份文件，地圖補充及研究已歸入 [世界觀](../FICTIO/規格/世界觀.md)、歷史與來源；Desktop Companion 已完成 Creator Studio／Player 分離及 PSD 整合；生活已按功能重整；仍須核對其他 NEXUS 規格，全面排除文件中的技術架構、工程狀態及重複歷史，核對需求與相對連結。來源索引保留根目錄 [SOURCES](../SOURCES.md)；文件規範、AI 實作準則與交接集中於本資料夾。其他架構建議尚未確認或執行。已獲授權先移除確認收錄的重複規格及歷史截圖；其餘待完整性與依賴稽核後處理。
 - 保留既有 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊創作測試資料可捨棄，但正式拆分及清理尚未放行；先確認 FICTIO 完整功能、帳號、資料安全及遷移復原演練。不得直接切換正式環境。
 
+- 2026-12-14 已依授權清理 GitHub Actions 歷史成品。Desktop Companion 移除 45 份已被取代的封裝（3,995,614,366 bytes），由 47 份降至 2 份。保留 [Electron x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15907513893) 與 [Tauri x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15909341097)，兩份均對應成功執行的提交 `075606c`，已實際下載並通過 ZIP 完整性檢查，合計 168,684,398 bytes，台灣時間 2026-12-19 上午到期。Windows 實機驗收沿用既有待辦。
+- NEXUS 移除 54 份可由原始碼重建的 `nexus-map-core`（884,363,928 bytes），來源工作流程均已結束，現行工作流程無該成品下載依賴。API 回查剩餘 1,333 份、1,220,601,491 bytes，含 46 份獨立地圖預覽與 1,287 份各類驗收或診斷證據。證據是否已被取代或具獨立追溯價值仍待逐組核對。ORDO-FICTIO、Sonus、ORDO-WEB 與 ORDO-DOCS 清理前後均為 0 份。
+- API 確認共移除 99 份、4,879,978,294 bytes。清理前後的 [GitHub Billing](https://github.com/settings/billing) 仍顯示 Actions 儲存 0.5 GB／0.5 GB。Sonus Windows 成品上傳仍待配額恢復後驗證。本輪無新增或重跑 Workflow。
+
 ### ORDO 官網
 - 接續基準：[ORDO-WEB](https://github.com/changmonica02/ORDO-WEB)（私人庫），永久開發分支 `develop`，正式分支 `main`；Vercel Hobby 專案 `ordo-web`。正式入口 [ordo-web-sigma.vercel.app](https://ordo-web-sigma.vercel.app)，初始提交 `984aeb9`；固定 Preview [ordo-web-test.vercel.app](https://ordo-web-test.vercel.app)，最新提交 [41d6e0a](https://github.com/changmonica02/ORDO-WEB/commit/41d6e0ae25da9ad9f8842ef01d23f074f9f23604)，[部署紀錄](https://vercel.com/lalala16/ordo-web/ordo-jylryuwml-lalala16-vercel-app)。Vercel 已回報 READY 及固定 Preview 別名正常；未合併 main 或更新正式網站。
 - 已交付：輕量 HTML／CSS／SVG 首頁、確認的母品牌標誌及 favicon、四產品識別與功能示意、正式 NEXUS／FICTIO 網頁入口、未發布安裝檔提示、主題切換與記憶、響應式版面及頁尾。規格見 [生態系規格](../ORDO/生態系規格.md#ordo-官方網站)。未修改任何旗下產品或資料庫。
