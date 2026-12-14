@@ -36,11 +36,11 @@ AI 自主決定一般技術實作，重要技術決策（如有實質影響的�
 
 ### 分支、測試與發布
 
-FICTIO、NEXUS 與 Desktop Companion（含 Creator Studio、Player）採永久開發分支；日常工作接續既有指定分支，不任意另建、刪除或強制推送。尚無指定分支時先核對遠端並確立永久分支。PR 可依發布批次建立及關閉，合併後保留開發分支並同步 main；原則上採 Merge Commit，禁止自動刪除開發分支。
+FICTIO、NEXUS、Desktop Companion（含 Creator Studio、Player）與 Sonus 採永久開發分支；日常工作接續既有指定分支，不任意另建、刪除或強制推送。尚無指定分支時先核對遠端並確立永久分支。PR 可依發布批次建立及關閉，合併後保留開發分支並同步 main；原則上採 Merge Commit，禁止自動刪除開發分支。
 
 日常修改執行建置、型別及變更相關測試，無須等待完整 CI 回歸即可依授權部署固定 Preview。安全性、資料完整性及跨元件相容性仍須執行對應驗證，不刪減既有測試。完整 CI 回歸集中於合併 main 前，須對應最新待合併版本並通過；日常完整回歸可依風險或使用者要求執行。未執行的測試不得記為通過。
 
-FICTIO、NEXUS、Creator Studio 的「部署」預設指固定 Preview；Player 依修改範圍使用開發環境或測試版套件，原生功能、安裝／升級及角色套件相容性須進行適用驗證。未經明確授權不得合併 main 或正式發布；網頁正式部署仍依既有授權流程，Player 正式版本發布與 main 合併分開管理。
+FICTIO、NEXUS、Creator Studio、Sonus 的「部署」預設指經明確授權後手動部署固定 Preview，不因提交或推送自動部署；Sonus 的 Windows 原生功能、GPU、音訊擷取、翻譯與跨裝置配對須進行適用實機驗收，網頁 Preview 不代替實機驗收；Player 依修改範圍使用開發環境或測試版套件，原生功能、安裝／升級及角色套件相容性須進行適用驗證。未經明確授權不得合併 main 或正式發布；網頁正式部署仍依既有授權流程，Player 正式版本發布與 main 合併分開管理。
 
 GitHub Actions、分支保護及部署設定應配合上述制度，保留 main 的完整 CI 合併門檻與正式環境隔離。本制度不適用於 ORDO-DOCS 的直接提交規則。
 
