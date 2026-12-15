@@ -4,19 +4,19 @@ Sonus 在 Windows 電腦擷取應用程式音訊，自動辨識日文與英文�
 
 Windows 主機負責 WebView2 視窗、音訊擷取及字幕。共用服務透過 HTTP 與 WebSocket 提供狀態和控制介面，保留語音辨識、PCM 前處理及翻譯模型的替換位置。RTX 5070 是本機 GPU 驗收目標。手機和平板可用同一區域網路上的瀏覽器配對。主機預設僅開放本機連線，啟用區域網路時以本次執行的配對碼驗證，並使用信任的區域網路。
 
-[固定 Preview](https://ordo-sonus-test.vercel.app) 提供網頁面板並使用 Vercel 存取驗證。頁面在未連接 Windows 主機時會顯示未連線。來源是完整移植的 LiveTranslator V2，保留 MIT 授權及著作權聲明。[上游固定來源](../SOURCES.md#sonus)
+網頁面板未連接 Windows 主機時須顯示未連線。第三方授權及著作權聲明依實際散布內容保留；來源見 [SOURCES](../SOURCES.md#sonus)。
 
-私人程式庫為 [changmonica02/sonus](https://github.com/changmonica02/sonus)。`main` 保存上游基準快照，`dev` 保存現有 M0 實作並對應固定 Preview。永久開發分支使用 `dev`，通過實機驗收及發布前回歸後，才可依授權合併至 `main`，且合併後保留 `dev`。日常開發、CI、授權後手動部署固定 Preview 與合併流程依 [AI 實作準則](../（必看）操作規範與流程/ai實作準則.md#分支測試與發布)，不啟用推送自動部署。程式操作與安裝依程式庫 README 維護。[目前交接](../（必看）操作規範與流程/handoff交接.md#sonus)
+程式庫、永久開發分支、固定 Preview、發布基準與當前驗收見 [Sonus 交接](../（必看）操作規範與流程/handoff交接.md#sonus)；工程及發布制度依 [AI 實作準則](../（必看）操作規範與流程/ai實作準則.md)。程式操作及下載依[程式庫 README](https://github.com/changmonica02/sonus/blob/dev/README.md) 維護。
 
-M0 的範圍為本機即時翻譯與字幕。自行訓練、個人化口音訓練、大型訓練資料庫、訓練工作區、手機原生應用程式、現實環境雙向語音及完整雲端 GPU 服務留待後續。
+現階段產品範圍為本機即時翻譯與字幕。自行訓練、個人化口音訓練、大型訓練資料庫、訓練工作區、手機原生應用程式、現實環境雙向語音及完整雲端 GPU 服務留待後續。
 
 ## Windows 安裝與資料保留
 
-Windows x64 測試版以 `Sonus-Setup-x64.exe` 交付。安裝限目前 Windows 使用者，預設位置為 `%LOCALAPPDATA%\Programs\Sonus`，提供開始功能表捷徑、選用桌面捷徑及 Windows 解除安裝。設定、校正資料與記錄存於 `%LOCALAPPDATA%\Sonus`。更新、重裝和解除安裝均須保留使用者資料及 Whisper／Ollama 的既有模型快取。
+Windows x64 安裝套件以 `Sonus-Setup-x64.exe` 交付。安裝限目前 Windows 使用者，預設位置為 `%LOCALAPPDATA%\Programs\Sonus`，提供開始功能表捷徑、選用桌面捷徑及 Windows 解除安裝。設定、校正資料與記錄存於 `%LOCALAPPDATA%\Sonus`。更新、重裝和解除安裝均須保留使用者資料及 Whisper／Ollama 的既有模型快取。
 
 首次啟動檢查 WebView2、Ollama 及所選模型。缺少 WebView2 或 Ollama 時，使用者可從引導開啟官方圖形安裝程式，回到 Sonus 重新檢查並確認下載模型。基本安裝及使用由圖形介面操作，無需手動執行終端機指令。
 
-測試安裝檔與 SHA-256 透過私人 GitHub Actions 成品提供給有儲存庫讀取權限的測試者。當前可下載狀態見交接。免安裝 ZIP 僅供開發驗證。下載與操作見 [Sonus 安裝說明](https://github.com/changmonica02/sonus/blob/dev/README.md#windows-安裝與免安裝測試版)。
+測試安裝檔須附 SHA-256 校驗資訊，僅供有權限的測試者取得；實際交付來源與可下載狀態見交接。免安裝 ZIP 僅供開發驗證。下載與操作見 [Sonus 安裝說明](https://github.com/changmonica02/sonus/blob/dev/README.md#windows-安裝與免安裝測試版)。
 
 ## 翻譯情境與遊戲術語庫
 
