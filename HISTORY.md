@@ -4,6 +4,8 @@
 
 ## 2026-12-16
 
+- **ORDO-DOCS｜規格同步**：補充 NEXUS 多使用者帳密隔離、FICTIO 筆記與簡報及共用素材集、Sonus 操作面板與問題紀錄；釐清跨產品筆記及簡報邊界。FICTIO 不保留段落縮排、局部行距及段後間距專用控制；桌寵規格不變。本次僅更新文件，不代表新功能已驗收。
+
 - **FICTIO｜筆記排版**加入通用文字自動寬度、段落縮排和局部行距，並補齊共用色盤及可編輯數學範例。最新開發分支 CI 通過，固定 Preview 回查仍是前一版。 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49607936423)
 - **NEXUS｜帳密保管庫**完成登入使用者與環境的資料隔離，接上加密與權限隔離測試。開發分支快速 CI 已通過，完整回歸仍在執行。 [提交](https://github.com/changmonica02/Nexus/commit/5cd9c277f5300c550d0d344c9e3bc5a2bcc0389e) · [完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49607381574)
 - **Sonus｜操作面板**完成桌面面板緊湊化及主題控制的可及性調整，已提交至 `dev`。固定 Preview 回查仍指向先前版本。 [提交](https://github.com/changmonica02/sonus/commit/2d8f9325)
