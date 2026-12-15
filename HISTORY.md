@@ -2,7 +2,20 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-16
+
+- **FICTIO｜筆記排版**加入通用文字自動寬度、段落縮排和局部行距，並補齊共用色盤及可編輯數學範例。最新開發分支 CI 通過，固定 Preview 回查仍是前一版。 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49607936423)
+- **NEXUS｜帳密保管庫**完成登入使用者與環境的資料隔離，接上加密與權限隔離測試。開發分支快速 CI 已通過，完整回歸仍在執行。 [提交](https://github.com/changmonica02/Nexus/commit/5cd9c277f5300c550d0d344c9e3bc5a2bcc0389e) · [完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49607381574)
+- **Sonus｜操作面板**完成桌面面板緊湊化及主題控制的可及性調整，已提交至 `dev`。固定 Preview 回查仍指向先前版本。 [提交](https://github.com/changmonica02/sonus/commit/2d8f9325)
+
+## 2026-12-15
+
+- **NEXUS｜工具、同步及財務回歸**將工具導覽、計數器與計時器、快速抽選及標籤組合、帳密保管庫初版、工作區增量同步與週期收支修正納入 #248。合併前完整回歸 14 組通過，並改善 Playwright 瀏覽器快取的重用。 [PR #248](https://github.com/changmonica02/Nexus/pull/248) · [完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49505784037)
+- **FICTIO｜筆記與簡報**建立獨立筆記與簡報工作區。筆記加入就地文字與公式編輯、KaTeX、合併儲存格、手繪標記、可編輯圖表及五頁數學參考範例。固定 Preview 已更新至筆記字級與符合寬度修正版，Vercel 回查 READY。 [Preview](https://ordo-fictio-7ot8xofg1-lalala16.vercel.app/)
+
 ## 2026-12-14
+
+- **Desktop Companion｜Windows 封裝 CI**改為手動指定架構與成品保存天數，日常驗證通過。 [CI](https://github.com/changmonica02/desktop-companion/actions/runs/49231859615)
 
 - **NEXUS｜第二輪 Actions 成品清理**：經 API 回查已移除 1,313 份歷史成品，釋放約 1.169 GB。20 份受瀏覽器網址政策限制，Billing 仍顯示儲存配額用滿。AI 實作準則已更新保存政策，待辦沿用 Issues 與 Handoff，後續依最新版重新驗收。
 
@@ -12,7 +25,7 @@
 
 - **ORDO｜Actions 歷史成品清理**：移除 Desktop Companion 舊封裝及 NEXUS 可重建地圖核心共 99 份，API 回查釋放約 4.880 GB。兩種最新桌面封裝皆已下載並檢查完整性，GitHub Billing 回查仍顯示儲存配額已用滿。
 
-- **Sonus｜Windows 安裝測試版**：Windows CI 已編譯 Sonus 0.2.0 安裝檔，通過安裝、重裝、解除安裝與測試資料保留檢查。Actions 成品配額及草稿權限阻擋交付，無可下載成品，實機驗收仍待完成。
+- **Sonus｜Windows 安裝測試版**完成 Sonus 0.2.0 的編譯、安裝、重裝、解除安裝及測試資料保留檢查。Actions 成品配額曾阻擋上傳，後續 Windows CI 通過，已將 x64 安裝檔及 SHA-256 校驗檔上傳至私人 Release 草稿。Windows 實機驗收待確認。 [CI](https://github.com/changmonica02/sonus/actions/runs/49229158908) · [私人草稿](https://github.com/changmonica02/sonus/releases/tag/untagged-2aa4787cdc1c44bb07b5)
 
 - **ORDO 官網**：確認母品牌獨立核心儲存庫及選用式官方入口，各產品程式仍獨立；保留 ORDO-WEB 名稱並採免費網域。完成指定品牌標誌、四產品 SVG 功能展示、網頁入口、桌面下載預留及主題切換，固定 Preview 建置 READY；新版實際瀏覽器驗收、安裝檔發布及正式部署尚未完成，使用者指示暫告一段落。
 
@@ -21,6 +34,10 @@
 - **ORDO-DOCS｜Sonus 工程制度**：正式納入共用永久開發分支、日常精簡 CI、授權後手動固定 Preview、合併前完整回歸及分支保留制度；修正自動部署待辦，實際 CI 與分支管理設定仍待核對。
 
 - **Sonus M0**：在工作環境移植 LiveTranslator V2，建立共用桌面與網頁面板、本機服務、區域網路配對與字幕設定。GitHub 私人庫以相同原始碼快照建立 `main` 與 `dev`，固定 Preview 已綁定 `dev` 並驗證可載入。Windows GPU／音訊實機驗收仍待完成，M0 尚未合併。
+
+## 2026-12-13
+
+- **FICTIO｜Drive 素材與影音**將圖片集改為素材集，加入私人 Drive 音訊與影片的分段串流，並接通角色卡音樂元件。曲目僅引用 Drive 素材，範本會移除私人來源。 [串流提交](https://github.com/changmonica02/ORDO-FICTIO/commit/84fa019668ec2681e581515be8cda0d0a3b1b2b4) · [角色卡接線](https://github.com/changmonica02/ORDO-FICTIO/commit/01b26557bc96298d7ddc45389a7df1737c391d65)
 
 ## 2026-12-12
 
