@@ -15,10 +15,8 @@
 
 - [Azgaar-LICENSE.txt](授權/Azgaar-LICENSE.txt)：原 NEXUS 與 FICTIO 地形範本共用之完整 MIT 授權。原程式及商品依法隨附的授權不受本集中庫合併影響。
 
-## 共用文件
+## 相關入口
 
+- [FICTIO 交接](../（必看）操作規範與流程/handoff交接.md#fictio)
 - [ORDO 生態系規格](../ORDO/生態系規格.md)
-- [共用歷史](../HISTORY.md)
-- [共用交接](../（必看）操作規範與流程/handoff交接.md)
-- [原始來源](../SOURCES.md)
-- [文件管理規範](../（必看）操作規範與流程/docs文件規範.md)
+- [共用文件及工程入口](../README.md)

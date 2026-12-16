@@ -17,10 +17,8 @@
 - [Tauri-Windows-third-party.txt](授權/Tauri-Windows-third-party.txt)
 - [Web-third-party.txt](授權/Web-third-party.txt)
 
-## 共用文件
+## 相關入口
 
+- [Desktop Companion 交接](../（必看）操作規範與流程/handoff交接.md#desktop-companion)
 - [ORDO 生態系規格](../ORDO/生態系規格.md)
-- [共用歷史](../HISTORY.md)
-- [共用交接](../（必看）操作規範與流程/handoff交接.md)
-- [原始來源](../SOURCES.md)
-- [文件管理規範](../（必看）操作規範與流程/docs文件規範.md)
+- [共用文件及工程入口](../README.md)

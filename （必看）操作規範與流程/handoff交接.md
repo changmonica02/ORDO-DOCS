@@ -1,12 +1,12 @@
 # handoff 交接 — ORDO 共用工程
 
-整理：2026-12-16（台灣時間）。本文件僅記錄當前接續資訊，不授權實作、合併、部署或資料操作。依 [文件規範](docs文件規範.md) 及 [AI 實作準則](ai實作準則.md) 維護；每輪以現行狀態覆寫相關區段，不追加流水帳。歷史見 [HISTORY](../HISTORY.md) 及 [本次整理前完整交接](https://github.com/changmonica02/ORDO-DOCS/blob/76614194830acd97a1ab82ce2149f717b79b6b0c/（必看）操作規範與流程/handoff交接.md)。
+文件結構整理：2026-12-16（台灣時間）；各產品最後工程核對日期見各區段。本文件僅記錄當前接續資訊，不授權實作、合併、部署或資料操作。依 [文件規範](docs文件規範.md) 及 [AI 實作準則](ai實作準則.md) 維護；每輪以現行狀態覆寫相關區段，不追加流水帳。歷史見 [HISTORY](../HISTORY.md) 及 [本次整理前完整交接](https://github.com/changmonica02/ORDO-DOCS/blob/76614194830acd97a1ab82ce2149f717b79b6b0c/（必看）操作規範與流程/handoff交接.md)。
 
 ## 共用接續方式
 
-各產品保留工程狀態、更新日期、分支／PR、程式及規格提交、適用環境、當前成果、有效待辦、驗收及特殊限制。按需要記錄本輪目標、優先順序、排除事項及完成條件。驗收區分通過／失敗／未執行／受阻／延後／不適用；延後說明依據，未知明示未核對，證據連結須對應版本與環境。舊證據僅供接續參考，不視為最新驗收。正式規格以連結引用。
+各產品依工作狀態、最後核對日期、工程基準、部署與驗收基準、有效待辦、特殊限制維護；已完成成果僅保留接續有用的部分。按需要記錄本輪目標、優先順序、排除事項及完成條件。驗收區分通過／失敗／未執行／受阻／延後／不適用；延後說明依據，未知明示未核對，證據連結須對應版本與環境。舊證據僅供接續參考，不視為最新驗收。正式規格以連結引用。
 
-本次僅核對各開發分支 HEAD、既有文件與近期歷史，不重新執行 CI、核對 Vercel 即時別名或正式資料庫。規格基準為本次重構前 ORDO-DOCS `7661419`；後續工程採開工時最新規格。各產品原有授權及停止狀態不變。
+前次工程核對（2026-12-16）僅確認各開發分支 HEAD、既有文件與近期歷史；本次僅整理文件，未重新查詢產品 HEAD、CI、部署或資料庫。採用最新正式規格，開工時記錄實際規格提交；舊核對不等於當前結果。原授權及停止狀態不變。
 
 - [ORDO 與文件管理](#ordo)
 - [NEXUS](#nexus)
@@ -18,23 +18,35 @@
 
 ## ORDO 與文件管理
 
-**當前工作：** 維持統一文件庫及各獨立產品，依 [生態系規格](../ORDO/生態系規格.md) 與 [NEXUS 退役創作資料保護](../NEXUS/規格/產品規格.md#退役創作資料保護) 保護 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊 NEXUS 創作測試資料已授權銷毀並退役，不擴張授權至 FICTIO。其餘 NEXUS 規格仍待按需核對技術架構、工程狀態、重複歷史及連結；其他文件清理須先確認收錄完整及依賴。
+**當前工作：** 維持統一文件庫及各獨立產品，依 [生態系規格](../ORDO/生態系規格.md) 與 [NEXUS 退役創作資料保護](../NEXUS/規格/產品規格.md#退役創作資料保護) 保護 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊 NEXUS 創作測試資料已授權銷毀並退役，不擴張授權至 FICTIO。文件維護依文件規範；已完成本輪結構、引用及拆分文件整理，後續按需查核。
 
-**共用阻礙：** 舊紀錄顯示 GitHub 分支保護寫入受限、NEXUS 自動刪除分支曾啟用；FICTIO、Desktop Companion 曾已停用，Sonus 尚待核對。接續相關工程前確認現況。Actions 歷史成品已依授權批次清理，NEXUS 尚有 20 份曾受網址政策限制，Billing 曾顯示 0.5 GB／0.5 GB；本次未重新查詢，不將舊數值視為目前結果。依現行保存政策處理，保留最新必要安裝檔；待辦沿用 Issues 與本交接，不保留全部歷史驗收成品。
+**共用阻礙：** 舊紀錄顯示 GitHub 分支保護寫入受限、NEXUS 自動刪除分支曾啟用；FICTIO、Desktop Companion 曾已停用，Sonus 尚待核對。接續相關工程前確認現況。Actions 歷史成品已依授權批次清理；尚未確認剩餘成品及配額是否解除阻礙。涉及封裝或清理時再查實際配額及可下載性；歷史數字見 HISTORY。依現行保存政策處理，保留最新必要安裝檔；待辦沿用 Issues 與本交接，不保留全部歷史驗收成品。
 
-### ORDO 官網
+### ORDO 官方網站
 
-**狀態：** 使用者指示暫告一段落。 [ORDO-WEB](https://github.com/changmonica02/ORDO-WEB) · `develop` · [41d6e0a](https://github.com/changmonica02/ORDO-WEB/commit/41d6e0ae25da9ad9f8842ef01d23f074f9f23604)。[正式入口](https://ordo-web-sigma.vercel.app)；[固定 Preview](https://ordo-web-test.vercel.app) 最近確認 READY 為 41d6e0a，尚未合併或更新正式網站。Vercel 專案 ordo-web。
+**工作狀態：** 暫停，待重新授權。
 
-**成果與待驗：** 四產品 SVG 示意、品牌識別、網頁入口、未發布安裝檔提示、主題及響應式版面已實作；實際瀏覽器、裝置、公開存取、入口及主題操作待驗。Git 持續性連結未確認；獨立產品頁、下載版本、真實展示素材、元件化及多語言暫緩。Sonus／桌寵圖標暫定。不自行續作、購買網域、更名或發布。
+**最後工程核對：** 2026-12-16，開發分支 HEAD；部署未重新核對。
+
+**工程基準：** [ORDO-WEB](https://github.com/changmonica02/ORDO-WEB) · `develop` · [41d6e0a](https://github.com/changmonica02/ORDO-WEB/commit/41d6e0ae25da9ad9f8842ef01d23f074f9f23604)。
+
+**部署基準：** [正式入口](https://ordo-web-sigma.vercel.app)；[固定 Preview](https://ordo-web-test.vercel.app) 最近確認 READY 為 41d6e0a，尚未合併或更新正式網站。Vercel 專案 ordo-web。
+
+**接續及驗收：** 四產品 SVG、品牌及主要入口已實作；實際瀏覽器、裝置、公開存取、入口及主題操作待驗。Git 持續性連結未確認；獨立產品頁、下載版本、真實展示素材、元件化及多語言暫緩。Sonus／桌寵圖標暫定。不自行續作、購買網域、更名或發布。
 
 <a id="nexus"></a>
 
 ## NEXUS
 
-**接續基準：** [儲存庫](https://github.com/changmonica02/Nexus) · `develop` [5cd9c27](https://github.com/changmonica02/Nexus/commit/5cd9c277f5300c550d0d344c9e3bc5a2bcc0389e)（12-16 回查） · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。最近完整發布紀錄 #246 已合併及正式部署；後續 #248 完整回歸 14 組通過，帳密隔離核心 API、加密及 migration 已於前輪核對 main／develop 檔案 SHA 相同，分支提交歷史仍需同步確認。最新正式部署、Preview、PR 與 migration ledger 本次未重新查詢。舊 Preview be6d2f0、正式 e06df27 僅為 12-14 歷史基準，不當作當前版本。
+**工作狀態：** 開發接續，限本輪授權。
 
-**當前成果：** 生活四入口、財務共同分攤及週期收支（雙向結算、部分／提前付款、撤銷、自動補登與轉換）、工具導覽、計數／計時、快速抽選、增量同步及帳密保管庫已實作。帳密按使用者及環境隔離；12-16 快速 CI 曾通過，[完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49607381574) 最新結果待核對，實際安全驗收未重新執行。未確認正式環境安全前不輸入真實帳密。
+**最後工程核對：** 2026-12-16，開發分支 HEAD；其他工程現況未重新查詢。
+
+**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · `develop` [5cd9c27](https://github.com/changmonica02/Nexus/commit/5cd9c277f5300c550d0d344c9e3bc5a2bcc0389e)（12-16 回查） · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
+
+**部署與驗收基準：** 最近完整發布紀錄 #246 已合併及正式部署；後續 #248 完整回歸 14 組通過，帳密隔離核心 API、加密及 migration 已於前輪核對 main／develop 檔案 SHA 相同，分支提交歷史仍需同步確認。最新正式部署、Preview、PR 與 migration ledger 本次未重新查詢。舊 Preview be6d2f0、正式 e06df27 僅為 12-14 歷史基準，不當作當前版本。
+
+**帳密安全接續：** 已實作使用者及環境隔離；12-16 快速 CI 曾通過，[完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49607381574) 最新結果待核對，實際安全驗收未重新執行。未確認正式環境安全前不輸入真實帳密。
 
 **待辦及驗收：**
 - 筆記／文件：紙張、長段落、超高合併格、長雙欄、手動分頁及預覽列印一致性。
@@ -48,9 +60,15 @@
 
 ## FICTIO
 
-**接續基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [3680c07](https://github.com/changmonica02/ORDO-FICTIO/commit/3680c0781302261ce65ced53d1360e0f5a022ac5)（12-16 回查） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。12-15 歷史記載筆記字級及符合寬度版 Preview READY，12-16 新版 CI 曾通過，最新 HEAD、部署與 CI 對應尚待核對；不將前版證據視為最新通過。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
+**工作狀態：** 開發接續，限本輪授權。
 
-**當前成果：** 角色卡 36 欄網格、獨立排版比例與縮放、位置鎖定、多選、快捷鍵、五色主題、標題／多欄位／評分及 OC 三頁模板已實作；規格保存於角色卡文件。Drive 持久綁定、版本衝突、草稿、快取、素材集與圖片 File ID 引用已接線，舊 Asset ID 唯讀相容，不寫集中索引或導入 Supabase 私人圖片索引。私人影音串流及音樂元件已接線，實機待驗，不再列為尚未實作。小說、世界觀、資源庫、公開角色卡與匿名資訊頁部分實作。筆記與簡報獨立工作區、可編輯公式、表格、圖表、手繪及五頁數學範例已有實作；最新排版與預覽成果仍須按正式規格核對。
+**最後工程核對：** 2026-12-16，開發分支 HEAD；部署與完整驗收未重新核對。
+
+**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [3680c07](https://github.com/changmonica02/ORDO-FICTIO/commit/3680c0781302261ce65ced53d1360e0f5a022ac5)（12-16 回查） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
+
+**部署與驗收基準：** 12-15 歷史記載筆記字級及符合寬度版 Preview READY，12-16 新版 CI 曾通過，最新 HEAD、部署與 CI 對應尚待核對；不將前版證據視為最新通過。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
+
+**接續成果及相容性：** 角色卡依正式規格核對；Drive 持久綁定、版本衝突、草稿、快取、素材集與圖片 File ID 引用已接線，舊 Asset ID 唯讀相容，不寫集中索引或導入 Supabase 私人圖片索引。私人影音串流及音樂元件已接線，實機待驗，不再列為尚未實作。小說、世界觀、資源庫、公開角色卡與匿名資訊頁部分實作。筆記與簡報獨立工作區、可編輯公式、表格、圖表、手繪及五頁數學範例已有實作；最新排版與預覽成果仍須按正式規格核對。
 
 **待辦及驗收：**
 - 筆記：固定紙面比例、文字自動寬度、共用色盤及講義成果；依最新規格移除段落縮排、局部行距、段後間距專用控制與屬性，維持函數圖像。簡報依獨立工作區規格接續。
@@ -64,9 +82,15 @@
 
 ## Desktop Companion
 
-**狀態：已停止，待重新授權。** [儲存庫](https://github.com/changmonica02/desktop-companion) · `feature/m0-technical-foundation` [00f61c9](https://github.com/changmonica02/desktop-companion/commit/00f61c920056861bf1a1a03dedaac6b51dd591c4)（12-16 回查） · [Draft PR #1](https://github.com/changmonica02/desktop-companion/pull/1) · [固定 Preview](https://ordo-creator-studio-test.vercel.app) · [規格](../Desktop-Companion/README.md)。舊 Preview a5c90ae 曾受登入保護；最新部署未核對。12-14 曾保留並下載驗證 075606c 的 [Electron x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15907513893) 與 [Tauri x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15909341097)，原記錄 12-19 上午到期；接續時核對可下載性。封裝 CI 12-14 已改手動指定架構及保存天數。
+**工作狀態：已停止，待重新授權。**
 
-**成果：** Creator Studio 五工作區、面板、元件與動畫編輯、互動、狀態、引用、復原、商品發布及 PSD 分層匯入已實作；既有專案與晚安水獺 1.0.0 相容性曾驗證。保持既有資料與商品相容。
+**最後工程核對：** 2026-12-16，開發分支 HEAD；封裝與部署未重新核對。
+
+**工程基準：** [儲存庫](https://github.com/changmonica02/desktop-companion) · `feature/m0-technical-foundation` [00f61c9](https://github.com/changmonica02/desktop-companion/commit/00f61c920056861bf1a1a03dedaac6b51dd591c4)（12-16 回查） · [Draft PR #1](https://github.com/changmonica02/desktop-companion/pull/1) · [固定 Preview](https://ordo-creator-studio-test.vercel.app) · [規格](../Desktop-Companion/README.md)。
+
+**部署與封裝基準：** 舊 Preview a5c90ae 曾受登入保護；最新部署未核對。12-14 曾保留並下載驗證 075606c 的 [Electron x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15907513893) 與 [Tauri x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15909341097)，原記錄 12-19 上午到期；接續時核對可下載性。封裝 CI 12-14 已改手動指定架構及保存天數。
+
+**相容基準：** 既有專案與晚安水獺 1.0.0 相容性曾驗證；保持既有資料與商品相容。
 
 | 優先 | 未完成事項（不自動授權） |
 | --- | --- |
@@ -80,9 +104,15 @@
 
 ## Sonus
 
-**接續基準：** [私人儲存庫](https://github.com/changmonica02/sonus) · `dev` [c570125](https://github.com/changmonica02/sonus/commit/c57012527d14fefc3fd054bbab3b84b6d1f43f8e)（12-16 回查） · main 保存上游基準 bd44ed6；[固定 Preview](https://ordo-sonus-test.vercel.app)／[介面驗收](https://ordo-sonus-test.vercel.app/preview.html) · [規格](../Sonus/README.md)。Vercel 建置根目錄 web/，原始 Git 備份 Sonus-M0.zip 內 Sonus-M0.bundle。最新 Preview、CI 及 Git 連線未重新核對；12-16 歷史記載緊湊化面板已提交、Preview 當時仍為前版。不得將前版部署視為最新版。M0 未合併。
+**工作狀態：** M0 開發接續，限本輪授權。
 
-**成果：** 本機服務、WebView2／共用面板、區域網路配對、音訊來源、語音辨識／翻譯及浮動字幕、三種翻譯情境與術語庫、問題紀錄及延遲量測、首次啟動與 Windows 封裝、全域快捷鍵及更新模組已有實作。近期重點為介面直覺性、緊湊配置、深色文字可讀性、首次啟動、遊戲快捷鍵、終端機隱藏；需以最新版核對實際成果。翻譯延遲等技術問題依使用者優先順序後續處理。
+**最後工程核對：** 2026-12-16，開發分支 HEAD；安裝、部署與 CI 未重新核對。
+
+**工程基準：** [私人儲存庫](https://github.com/changmonica02/sonus) · `dev` [c570125](https://github.com/changmonica02/sonus/commit/c57012527d14fefc3fd054bbab3b84b6d1f43f8e)（12-16 回查） · main 保存上游基準 bd44ed6；[固定 Preview](https://ordo-sonus-test.vercel.app)／[介面驗收](https://ordo-sonus-test.vercel.app/preview.html) · [規格](../Sonus/README.md)。Vercel 建置根目錄 web/，原始 Git 備份 Sonus-M0.zip 內 Sonus-M0.bundle。
+
+**部署基準：** 最新 Preview、CI 及 Git 連線未重新核對；12-16 歷史記載緊湊化面板已提交、Preview 當時仍為前版。不得將前版部署視為最新版。M0 未合併。
+
+**接續事項：** 近期重點為介面直覺性、緊湊配置、深色文字可讀性、首次啟動、遊戲快捷鍵、終端機隱藏；需以最新版核對實際成果。翻譯延遲等技術問題依使用者優先順序後續處理。
 
 **安裝交付：** 12-14 Windows Server 2022 曾通過 56 項單元測試、封裝、安裝、重裝、解除安裝及測試資料保留；部分 Inno Setup 訊息回退英文。早期 Actions 配額及草稿上傳失敗已被後續 HISTORY 記錄的 [成功 CI](https://github.com/changmonica02/sonus/actions/runs/49229158908) 與 [私人 Release 草稿](https://github.com/changmonica02/sonus/releases/tag/untagged-2aa4787cdc1c44bb07b5) 取代；0.2.0 安裝檔及 SHA-256 已曾上傳，當前可下載性與最新版封裝待核對，不宣稱正式發布。
 
