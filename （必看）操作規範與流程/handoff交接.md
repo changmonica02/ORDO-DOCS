@@ -64,15 +64,17 @@
 
 **工作狀態：** 開發接續，限本輪授權。
 
-**最後工程核對：** 2026-12-17，新增回饋入口的開發分支提交已核對；前次筆記側欄版的 CI 與 Preview 曾通過，最新版本未部署及重新驗收。
+**最後工程核對：** 2026-12-17，幾何圖形變換、吸附、工具區、圖層管理及面板狀態接續已提交開發分支；25 項相關單元測試通過，最新草稿 PR 快速 CI 通過，尚未部署。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [8fd7256](https://github.com/changmonica02/ORDO-FICTIO/commit/8fd725611c037818f8e9de6a2c63aa644e769e6d)（新增共用回饋入口）（12-17 提交；規格基準 ORDO-DOCS `bb0f5d7`） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [e23d639](https://github.com/changmonica02/ORDO-FICTIO/commit/e23d639a974b9b9afc7bc669ff72868cc0d4d7e5)（幾何編輯重整；規格基準 ORDO-DOCS 25e1a89 及 12-17 使用者新規格） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
 
 **部署與驗收基準：** 12-15 歷史記載筆記字級及符合寬度版 Preview READY。前次修正筆記側欄欄位及頂欄重複操作，JavaScript 語法檢查通過，開發分支快速 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49960837692) 通過（型別／語法檢查、建置、單元測試；瀏覽器步驟依草稿 PR／開發分支規則略過）；新增側欄開合及跨寬窄版瀏覽器回歸，雲端工作環境 Chromium 未能啟動，待執行完整回歸與實機驗收。依授權手動部署固定 Preview，Vercel READY，固定網址已回查指向本輪提交 `a4b157b`；未合併 main、未部署 Production。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
 
 **接續成果及相容性：** 角色卡依正式規格核對；Drive 持久綁定、版本衝突、草稿、快取、素材集與圖片 File ID 引用已接線，舊 Asset ID 唯讀相容，不寫集中索引或導入 Supabase 私人圖片索引。私人影音串流及音樂元件已接線，實機待驗，不再列為尚未實作。小說、世界觀、資源庫、公開角色卡與匿名資訊頁部分實作。筆記與簡報獨立工作區、可編輯公式、表格、圖表、手繪及五頁數學範例已有實作；最新排版與預覽成果仍須按正式規格核對。
 
 **待辦及驗收：**
+- 幾何編輯：P0/P1 及多選、對齊、群組已接線，保留既有資料契約和復原／重做儲存入口；25 項相關測試通過，最新 [草稿 PR 快速 CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49995966297) 通過。新增真實指標縮放與側欄、吸附選單、圖層、站內刪除確認瀏覽器回歸，雲端環境缺 Chromium/WebKit 執行檔且 GitHub 手動執行入口未顯示，尚未執行；需驗收觸控、真實 Drive 跨裝置同步、復原／重做與讀取舊圖形。旋轉及非等比例變換後的特殊路徑使用取樣輪廓，曲線交點與任意位置吸附以取樣近似，須驗證極端縮放精度。未部署或合併。
+
 - 筆記：側欄四種開合狀態、連續縮放及元件保留待瀏覽器與平板驗收；固定紙面比例、文字自動寬度、共用色盤及講義成果；依最新規格移除段落縮排、局部行距、段後間距專用控制與屬性，維持函數圖像。簡報依獨立工作區規格接續。
 - 三階段改版（全站、角色卡、世界觀）依個別授權；角色卡多欄位、標題、縮放、主題、快捷鍵、拖曳、手機頂底欄、平板手勢、OC／D&D／CoC 模板及雷達標籤獨立字級待驗；平板側欄不改、不新增符合內容高度。公式與表格重構尚未授權，保留現行功能；舊統計表格、重複包裝及世界觀轉換先核對依賴。
 - 世界觀自然工具、河流、縮圖與快照效能待接續；人文政治體／行政區／文化／宗教暫緩，球體／二十面體投影、海岸頂點、湖泊、六角地圖、局部高解析度待確認，不任意改核心演算法。
