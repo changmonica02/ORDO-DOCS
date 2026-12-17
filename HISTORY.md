@@ -4,6 +4,8 @@
 
 ## 2026-12-17
 
+- **FICTIO｜函數圖與多邊形節點**：公式欄集中在右側清單上方，顯示範圍與座標外觀各有入口。節點數可逐一加減，0 至 2 顯示圓形，3 顯示三角形。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/24d349615dd1c8b70fed0157c9c76da67c1840d0)
+
 - **FICTIO｜筆記頁面標記**：標記共用幾何圖形的頂欄、變換及節點拖曳。線條提供四種線型及可獨立開關的起終點箭頭，右側改用單列圖層。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/0c8072eb5cbdad3cb28ca4abc502bc472f1d84ab)
 
 - **FICTIO｜筆記側欄與幾何圖層**：側欄開合、切換圖形選取時固定紙面與頂欄位置，移除重複選取外框，圖層改為單列及更多操作。相關 Chromium 回歸通過，iPad 實機仍待驗。 [提交](https://github.com/changmonica02/ORDO-FICTIO/commit/663c7b0511e882af2020faa0311638bacd51d5f5)
