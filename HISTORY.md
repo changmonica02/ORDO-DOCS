@@ -4,7 +4,7 @@
 
 ## 2026-12-17
 
-- **FICTIO｜幾何圖形編輯重整**：新增圖形實際範圍、內部座標變換、像素吸附、情境工具列及圖層管理，接續既有儲存與復原架構；25 項相關單元測試及快速 CI 通過，完整瀏覽器和跨裝置驗收未完成，未部署。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/e23d639a974b9b9afc7bc669ff72868cc0d4d7e5)
+- **FICTIO｜幾何圖形編輯重整**：新增圖形實際範圍、內部座標變換、像素吸附、情境工具列及圖層管理，接續既有儲存與復原架構；25 項相關單元測試及快速 CI 通過，完整瀏覽器和跨裝置驗收未完成，固定 Preview 已手動部署並回查 READY，指向 e23d639。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/e23d639a974b9b9afc7bc669ff72868cc0d4d7e5)
 
 - **ORDO 意見回饋**：中央管理中心分為問題回報、Sonus 翻譯回報、功能提案及使用意見。共用表單與 Sonus 既有問題紀錄的文字送出已提交開發分支，Nexus、FICTIO 與 Sonus 已連至共用入口。Web 及 Sonus 回饋單元測試通過，中央資料庫遷移、部署與真實帳號驗收尚未執行。
 
