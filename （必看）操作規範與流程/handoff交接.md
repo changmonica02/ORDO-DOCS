@@ -64,11 +64,11 @@
 
 **工作狀態：** 開發接續，限本輪授權。
 
-**最後工程核對：** 2026-12-17，開發分支 HEAD、相關程式、CI 及規格基準；固定 Preview 已回查為本輪提交。
+**最後工程核對：** 2026-12-17，新增回饋入口的開發分支提交已核對；前次筆記側欄版的 CI 與 Preview 曾通過，最新版本未部署及重新驗收。
 
 **工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [8fd7256](https://github.com/changmonica02/ORDO-FICTIO/commit/8fd725611c037818f8e9de6a2c63aa644e769e6d)（新增共用回饋入口）（12-17 提交；規格基準 ORDO-DOCS `bb0f5d7`） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
 
-**部署與驗收基準：** 12-15 歷史記載筆記字級及符合寬度版 Preview READY。本輪修正筆記側欄欄位及頂欄重複操作，JavaScript 語法檢查通過，開發分支快速 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49960837692) 通過（型別／語法檢查、建置、單元測試；瀏覽器步驟依草稿 PR／開發分支規則略過）；新增側欄開合及跨寬窄版瀏覽器回歸，雲端工作環境 Chromium 未能啟動，待執行完整回歸與實機驗收。依授權手動部署固定 Preview，Vercel READY，固定網址已回查指向本輪提交 `a4b157b`；未合併 main、未部署 Production。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
+**部署與驗收基準：** 12-15 歷史記載筆記字級及符合寬度版 Preview READY。前次修正筆記側欄欄位及頂欄重複操作，JavaScript 語法檢查通過，開發分支快速 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49960837692) 通過（型別／語法檢查、建置、單元測試；瀏覽器步驟依草稿 PR／開發分支規則略過）；新增側欄開合及跨寬窄版瀏覽器回歸，雲端工作環境 Chromium 未能啟動，待執行完整回歸與實機驗收。依授權手動部署固定 Preview，Vercel READY，固定網址已回查指向本輪提交 `a4b157b`；未合併 main、未部署 Production。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
 
 **接續成果及相容性：** 角色卡依正式規格核對；Drive 持久綁定、版本衝突、草稿、快取、素材集與圖片 File ID 引用已接線，舊 Asset ID 唯讀相容，不寫集中索引或導入 Supabase 私人圖片索引。私人影音串流及音樂元件已接線，實機待驗，不再列為尚未實作。小說、世界觀、資源庫、公開角色卡與匿名資訊頁部分實作。筆記與簡報獨立工作區、可編輯公式、表格、圖表、手繪及五頁數學範例已有實作；最新排版與預覽成果仍須按正式規格核對。
 
