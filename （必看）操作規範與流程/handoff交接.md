@@ -24,15 +24,17 @@
 
 ### ORDO 官方網站
 
-**工作狀態：** 暫停，待重新授權。
+**工作狀態：** 官網一般開發暫停。本輪已完成中央意見回饋的開發分支實作。
 
-**最後工程核對：** 2026-12-16，開發分支 HEAD；部署未重新核對。
+**最後工程核對：** 2026-12-17，回饋程式與開發分支提交；部署未重新核對。
 
-**工程基準：** [ORDO-WEB](https://github.com/changmonica02/ORDO-WEB) · `develop` · [41d6e0a](https://github.com/changmonica02/ORDO-WEB/commit/41d6e0ae25da9ad9f8842ef01d23f074f9f23604)。
+**工程基準：** [ORDO-WEB](https://github.com/changmonica02/ORDO-WEB) · `develop` · [2f16901](https://github.com/changmonica02/ORDO-WEB/commit/2f16901379152d72f18978168d8e9640a735063c)。
 
 **部署基準：** [正式入口](https://ordo-web-sigma.vercel.app)；[固定 Preview](https://ordo-web-test.vercel.app) 最近確認 READY 為 41d6e0a，尚未合併或更新正式網站。Vercel 專案 ordo-web。
 
 **接續及驗收：** 四產品 SVG、品牌及主要入口已實作；實際瀏覽器、裝置、公開存取、入口及主題操作待驗。Git 持續性連結未確認；獨立產品頁、下載版本、真實展示素材、元件化及多語言暫緩。Sonus／桌寵圖標暫定。不自行續作、購買網域、更名或發布。
+
+**回饋接續：** 共用表單及四個管理分頁已實作，文字回報使用中央帳號與管理權限。Web 單元測試 6 項通過；中央資料庫遷移僅提交來源，尚未套用。真實登入、資料庫權限及部署驗收待完成。Nexus、FICTIO 已加入共用入口連結，桌寵維持停止狀態。部署、合併及資料庫操作須另行授權。
 
 <a id="nexus"></a>
 
@@ -42,7 +44,7 @@
 
 **最後工程核對：** 2026-12-17，PR、CI、合併及分支同步。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main／develop [e953052](https://github.com/changmonica02/Nexus/commit/e953052187e320f814ccdc28bfaa0922b53eaf4b) · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main／develop [ee180e0](https://github.com/changmonica02/Nexus/commit/ee180e0c496b0e29cae3672b19b5b7cc26173362)（develop；新增共用回饋入口，main 維持 e953052） · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
 
 **部署與驗收基準：** [PR #251](https://github.com/changmonica02/Nexus/pull/251) 已合併；[完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49967491084) 於 f9814e9 全部 14 組通過。PR 記載資料簿 migration 已套用及 Preview READY；本輪未獨立回查部署或 ledger，未執行正式部署切換。真實帳號與跨裝置驗收未重新執行。
 
@@ -64,7 +66,7 @@
 
 **最後工程核對：** 2026-12-17，開發分支 HEAD、相關程式、CI 及規格基準；固定 Preview 已回查為本輪提交。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [a4b157b](https://github.com/changmonica02/ORDO-FICTIO/commit/a4b157b022e83d7d3898e4bd6dcae87d8d184b9e)（12-17 提交；規格基準 ORDO-DOCS `bb0f5d7`） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [8fd7256](https://github.com/changmonica02/ORDO-FICTIO/commit/8fd725611c037818f8e9de6a2c63aa644e769e6d)（新增共用回饋入口）（12-17 提交；規格基準 ORDO-DOCS `bb0f5d7`） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
 
 **部署與驗收基準：** 12-15 歷史記載筆記字級及符合寬度版 Preview READY。本輪修正筆記側欄欄位及頂欄重複操作，JavaScript 語法檢查通過，開發分支快速 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49960837692) 通過（型別／語法檢查、建置、單元測試；瀏覽器步驟依草稿 PR／開發分支規則略過）；新增側欄開合及跨寬窄版瀏覽器回歸，雲端工作環境 Chromium 未能啟動，待執行完整回歸與實機驗收。依授權手動部署固定 Preview，Vercel READY，固定網址已回查指向本輪提交 `a4b157b`；未合併 main、未部署 Production。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
 
@@ -106,14 +108,17 @@
 
 **工作狀態：** M0 開發接續，限本輪授權。
 
-**最後工程核對：** 2026-12-16，開發分支 HEAD；安裝、部署與 CI 未重新核對。
+**最後工程核對：** 2026-12-17，回饋程式與開發分支提交；安裝、部署與 CI 未重新核對。
 
-**工程基準：** [私人儲存庫](https://github.com/changmonica02/sonus) · `dev` [c570125](https://github.com/changmonica02/sonus/commit/c57012527d14fefc3fd054bbab3b84b6d1f43f8e)（12-16 回查） · main 保存上游基準 bd44ed6；[固定 Preview](https://ordo-sonus-test.vercel.app)／[介面驗收](https://ordo-sonus-test.vercel.app/preview.html) · [規格](../Sonus/README.md)。Vercel 建置根目錄 web/，原始 Git 備份 Sonus-M0.zip 內 Sonus-M0.bundle。
+**工程基準：** [私人儲存庫](https://github.com/changmonica02/sonus) · `dev` [1e1d246](https://github.com/changmonica02/sonus/commit/1e1d246be2728fbaaad46ddbe740eb286f8dce5d)（12-16 回查） · main 保存上游基準 bd44ed6；[固定 Preview](https://ordo-sonus-test.vercel.app)／[介面驗收](https://ordo-sonus-test.vercel.app/preview.html) · [規格](../Sonus/README.md)。Vercel 建置根目錄 web/，原始 Git 備份 Sonus-M0.zip 內 Sonus-M0.bundle。
 
 **部署基準：** 最新 Preview、CI 及 Git 連線未重新核對；12-16 歷史記載緊湊化面板已提交、Preview 當時仍為前版。不得將前版部署視為最新版。M0 未合併。
+
+**回饋接續：** 沿用原有問題標記及紀錄，新增明確確認後送出文字至中央管理中心，音訊保留本機。回饋單元測試 3 項通過，Windows 實機及中央服務尚待驗收。
 
 **接續事項：** 近期重點為介面直覺性、緊湊配置、深色文字可讀性、首次啟動、遊戲快捷鍵、終端機隱藏；需以最新版核對實際成果。翻譯延遲等技術問題依使用者優先順序後續處理。
 
 **安裝交付：** 12-14 Windows Server 2022 曾通過 56 項單元測試、封裝、安裝、重裝、解除安裝及測試資料保留；部分 Inno Setup 訊息回退英文。早期 Actions 配額及草稿上傳失敗已被後續 HISTORY 記錄的 [成功 CI](https://github.com/changmonica02/sonus/actions/runs/49229158908) 與 [私人 Release 草稿](https://github.com/changmonica02/sonus/releases/tag/untagged-2aa4787cdc1c44bb07b5) 取代；0.2.0 安裝檔及 SHA-256 已曾上傳，當前可下載性與最新版封裝待核對，不宣稱正式發布。
 
 **待驗：** Windows 11 真實安裝及跨版本升級、WebView2、首次啟動及真實模型快取／下載、RTX 5070 CUDA、WASAPI／指定應用程式／Chrome、Ollama 與其他後端、遊戲快捷鍵、字幕拖曳／透明／穿透、多螢幕及實體行動裝置配對；問題紀錄、更新及回復、面板操作與主題。舊 Linux／Chromium 使用替代翻譯事件，tiny CPU 合成語音曾辨識日英但日文有錯字，不代表真實 GPU 或新版通過。合併前完成適用實機及最新完整回歸；訓練、手機原生 App、雙向語音、完整雲端 GPU 不納入 M0。
+
