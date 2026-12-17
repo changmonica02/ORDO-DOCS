@@ -62,16 +62,16 @@
 
 **工作狀態：** 開發接續，限本輪授權。
 
-**最後工程核對：** 2026-12-16，開發分支 HEAD；部署與完整驗收未重新核對。
+**最後工程核對：** 2026-12-17，開發分支 HEAD、相關程式、CI 及規格基準；固定 Preview 未重新核對。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [3680c07](https://github.com/changmonica02/ORDO-FICTIO/commit/3680c0781302261ce65ced53d1360e0f5a022ac5)（12-16 回查） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [a4b157b](https://github.com/changmonica02/ORDO-FICTIO/commit/a4b157b022e83d7d3898e4bd6dcae87d8d184b9e)（12-17 提交；規格基準 ORDO-DOCS `bb0f5d7`） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
 
-**部署與驗收基準：** 12-15 歷史記載筆記字級及符合寬度版 Preview READY，12-16 新版 CI 曾通過，最新 HEAD、部署與 CI 對應尚待核對；不將前版證據視為最新通過。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
+**部署與驗收基準：** 12-15 歷史記載筆記字級及符合寬度版 Preview READY。本輪修正筆記側欄欄位及頂欄重複操作，JavaScript 語法檢查通過，開發分支快速 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49960837692) 執行中；新增側欄開合及跨寬窄版瀏覽器回歸，雲端工作環境 Chromium 未能啟動，待執行完整回歸與實機驗收。本輪未部署。未授權合併、正式拆分、Production、OAuth 正式發布或遠端資料刪除。
 
 **接續成果及相容性：** 角色卡依正式規格核對；Drive 持久綁定、版本衝突、草稿、快取、素材集與圖片 File ID 引用已接線，舊 Asset ID 唯讀相容，不寫集中索引或導入 Supabase 私人圖片索引。私人影音串流及音樂元件已接線，實機待驗，不再列為尚未實作。小說、世界觀、資源庫、公開角色卡與匿名資訊頁部分實作。筆記與簡報獨立工作區、可編輯公式、表格、圖表、手繪及五頁數學範例已有實作；最新排版與預覽成果仍須按正式規格核對。
 
 **待辦及驗收：**
-- 筆記：固定紙面比例、文字自動寬度、共用色盤及講義成果；依最新規格移除段落縮排、局部行距、段後間距專用控制與屬性，維持函數圖像。簡報依獨立工作區規格接續。
+- 筆記：側欄四種開合狀態、連續縮放及元件保留待瀏覽器與平板驗收；固定紙面比例、文字自動寬度、共用色盤及講義成果；依最新規格移除段落縮排、局部行距、段後間距專用控制與屬性，維持函數圖像。簡報依獨立工作區規格接續。
 - 三階段改版（全站、角色卡、世界觀）依個別授權；角色卡多欄位、標題、縮放、主題、快捷鍵、拖曳、手機頂底欄、平板手勢、OC／D&D／CoC 模板及雷達標籤獨立字級待驗；平板側欄不改、不新增符合內容高度。公式與表格重構尚未授權，保留現行功能；舊統計表格、重複包裝及世界觀轉換先核對依賴。
 - 世界觀自然工具、河流、縮圖與快照效能待接續；人文政治體／行政區／文化／宗教暫緩，球體／二十面體投影、海岸頂點、湖泊、六角地圖、局部高解析度待確認，不任意改核心演算法。
 - 完整 Chromium／WebKit、新版實機及真實 ORDO／Drive 雙裝置授權、權杖更新／撤權、衝突／草稿復原、Picker／外部異動、原圖與垃圾桶、影音純音訊及跨裝置、衣櫃、小說返回、匿名發布／更新／撤權、資源庫權限待驗。舊 ETag 探測缺 ETag，測試檔已清除；依 Drive 規格驗證，不擴張權限。

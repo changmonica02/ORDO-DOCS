@@ -2,6 +2,10 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-17
+
+- **FICTIO｜筆記側欄與畫布**：獨立配置筆記側欄及畫布欄位，修正收合導致畫布與屬性欄重疊及左欄壓縮，移除重複的頂欄「編輯內容」，新增側欄開合與連續縮放回歸；已提交開發分支，未部署，瀏覽器及實機待驗。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/a4b157b022e83d7d3898e4bd6dcae87d8d184b9e)
+
 ## 2026-12-16
 
 - **ORDO-DOCS｜索引與接續效率**：統一產品索引及工程入口，按任務界定閱讀範圍，整理 Handoff 的逐產品基準、待驗與限制，精簡 SOURCES 歷史資產入口；未變更產品規格、授權、停止狀態或工程驗收結果。
