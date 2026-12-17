@@ -4,7 +4,7 @@
 
 ## 2026-12-17
 
-- **FICTIO｜筆記側欄與畫布**：獨立配置筆記側欄及畫布欄位，修正收合導致畫布與屬性欄重疊及左欄壓縮，移除重複的頂欄「編輯內容」，新增側欄開合與連續縮放回歸；已提交開發分支，未部署，瀏覽器及實機待驗。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/a4b157b022e83d7d3898e4bd6dcae87d8d184b9e)
+- **FICTIO｜筆記側欄與畫布**：獨立配置筆記側欄及畫布欄位，修正收合導致畫布與屬性欄重疊及左欄壓縮，移除重複的頂欄「編輯內容」，新增側欄開合與連續縮放回歸；已提交開發分支，快速 CI 通過，手動部署固定 Preview 並回查 READY，瀏覽器及實機待驗。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/a4b157b022e83d7d3898e4bd6dcae87d8d184b9e)
 
 ## 2026-12-16
 
