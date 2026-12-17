@@ -4,6 +4,8 @@
 
 ## 2026-12-17
 
+- **FICTIO｜筆記側欄與幾何圖層**：側欄開合、切換圖形選取時固定紙面與頂欄位置，移除重複選取外框，圖層改為單列及更多操作。相關 Chromium 回歸通過，iPad 實機仍待驗。 [提交](https://github.com/changmonica02/ORDO-FICTIO/commit/663c7b0511e882af2020faa0311638bacd51d5f5)
+
 - **FICTIO｜幾何圖形編輯重整**：新增圖形實際範圍、內部座標變換、像素吸附、情境工具列及圖層管理，接續既有儲存與復原架構；25 項相關單元測試及快速 CI 通過，完整瀏覽器和跨裝置驗收未完成，固定 Preview 已手動部署並回查 READY，指向 e23d639。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/e23d639a974b9b9afc7bc669ff72868cc0d4d7e5)
 
 - **ORDO 意見回饋**：中央管理中心分為問題回報、Sonus 翻譯回報、功能提案及使用意見。共用表單與 Sonus 既有問題紀錄的文字送出已提交開發分支，Nexus、FICTIO 與 Sonus 已連至共用入口。Web 及 Sonus 回饋單元測試通過，中央資料庫遷移、部署與真實帳號驗收尚未執行。
