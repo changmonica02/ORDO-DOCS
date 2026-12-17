@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+- **NEXUS 資料簿與中央管理權限**：一般資料簿取代帳密入口，保留舊加密保管庫；字典管理改用 ORDO 中央權限。[PR #251](https://github.com/changmonica02/Nexus/pull/251) 完整回歸 14 組通過並合併，develop 已同步；正式部署及實機未重新驗證。
+
+
 - **FICTIO｜筆記側欄與畫布**：獨立配置筆記側欄及畫布欄位，修正收合導致畫布與屬性欄重疊及左欄壓縮，移除重複的頂欄「編輯內容」，新增側欄開合與連續縮放回歸；已提交開發分支，快速 CI 通過，手動部署固定 Preview 並回查 READY，瀏覽器及實機待驗。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/a4b157b022e83d7d3898e4bd6dcae87d8d184b9e)
 
 ## 2026-12-16

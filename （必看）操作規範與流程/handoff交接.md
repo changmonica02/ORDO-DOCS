@@ -38,15 +38,15 @@
 
 ## NEXUS
 
-**工作狀態：** 開發接續，限本輪授權。
+**工作狀態：** PR #251 已合併，develop 已同步 main；正式部署切換另行授權。
 
-**最後工程核對：** 2026-12-16，開發分支 HEAD；其他工程現況未重新查詢。
+**最後工程核對：** 2026-12-17，PR、CI、合併及分支同步。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · `develop` [5cd9c27](https://github.com/changmonica02/Nexus/commit/5cd9c277f5300c550d0d344c9e3bc5a2bcc0389e)（12-16 回查） · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main／develop [e953052](https://github.com/changmonica02/Nexus/commit/e953052187e320f814ccdc28bfaa0922b53eaf4b) · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
 
-**部署與驗收基準：** 最近完整發布紀錄 #246 已合併及正式部署；後續 #248 完整回歸 14 組通過，帳密隔離核心 API、加密及 migration 已於前輪核對 main／develop 檔案 SHA 相同，分支提交歷史仍需同步確認。最新正式部署、Preview、PR 與 migration ledger 本次未重新查詢。舊 Preview be6d2f0、正式 e06df27 僅為 12-14 歷史基準，不當作當前版本。
+**部署與驗收基準：** [PR #251](https://github.com/changmonica02/Nexus/pull/251) 已合併；[完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49967491084) 於 f9814e9 全部 14 組通過。PR 記載資料簿 migration 已套用及 Preview READY；本輪未獨立回查部署或 ledger，未執行正式部署切換。真實帳號與跨裝置驗收未重新執行。
 
-**帳密安全接續：** 已實作使用者及環境隔離；12-16 快速 CI 曾通過，[完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49607381574) 最新結果待核對，實際安全驗收未重新執行。未確認正式環境安全前不輸入真實帳密。
+**資料簿接續：** 一般資料整理取代帳密入口，不提供專用加密；既有加密保管庫保留，不遷移或刪除。資料簿使用 owner RLS 及 revision 防止舊版本覆寫。字典管理入口使用 ORDO 中央權限 RPC，相關測試已更新。
 
 **待辦及驗收：**
 - 筆記／文件：紙張、長段落、超高合併格、長雙欄、手動分頁及預覽列印一致性。
