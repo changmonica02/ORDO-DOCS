@@ -64,9 +64,9 @@
 
 **工作狀態：** 開發接續，限本輪授權。
 
-**最後工程核對：** 2026-12-17，完成筆記側欄與頂欄固定、幾何選取外框及單列圖層管理，已提交開發分支。建置、檢查、251 項單元測試與筆記／幾何相關 Chromium 測試通過。完整 Chromium 回歸停於角色卡總覽的「排列方向」選擇器，舊版同樣可重現；iPad 實機待驗。
+**最後工程核對：** 2026-12-17，頁面標記共用幾何頂欄、畫布拖曳與圖層列，已提交開發分支並核對差異。iPad 實機待驗。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [663c7b0](https://github.com/changmonica02/ORDO-FICTIO/commit/663c7b0511e882af2020faa0311638bacd51d5f5)（筆記畫布、固定頂欄及圖層修正；規格基準 ORDO-DOCS aa2c0b8 及 12-17 使用者回饋） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [0c8072e](https://github.com/changmonica02/ORDO-FICTIO/commit/0c8072eb5cbdad3cb28ca4abc502bc472f1d84ab)（頁面標記編輯，規格基準 ORDO-DOCS f91f956 與 12-17 使用者回饋） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
 
 **部署與驗收基準：** 2026-12-17 依授權手動部署 `e23d639` 至 [固定 Preview](https://ordo-fictio-test.vercel.app)，Vercel READY，固定網址已回查指向該版本。該預覽提交的開發分支快速 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49995959531) 通過（型別／語法檢查、建置、單元測試；瀏覽器步驟按規則略過）。完整瀏覽器回歸及實機驗收待完成。未合併 main、未部署 Production；未授權正式拆分、OAuth 正式發布或遠端資料刪除。
 
