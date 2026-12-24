@@ -53,10 +53,9 @@
 **資料簿接續：** 一般資料整理取代帳密入口，不提供專用加密；既有加密保管庫保留，不遷移或刪除。資料簿使用 owner RLS 及 revision 防止舊版本覆寫。字典管理入口使用 ORDO 中央權限 RPC，相關測試已更新。
 
 **待辦及驗收：**
-- 筆記／文件：紙張、長段落、超高合併格、長雙欄、手動分頁及預覽列印一致性。
 - 字卡網路不穩時延後上傳、不影響作答；字典 catalog 第一義項及 Word 詞性、構詞舊文案、一般匯入容錯及 V3 真實操作驗收。Android Chrome／PWA、iPad Safari 朗讀、組字、觸控、離線冷啟動、Session 及真實跨裝置待驗。
 - Life：小米手環連動規劃；歷史原支出關聯、跨期／提前／部分結算及撤銷、終止後不重生、手機財務子頁、同步、自訂欄位、標題、草稿及返回狀態待驗。舊隔離 PostgreSQL 與 Chromium 測試通過不代表最新真實帳號驗收；此前使用者將實機登入驗收延後、移出當次合併條件。
-- 創作已退役，世界地圖已移植 FICTIO，不重新移植；舊操作指紋及退役攔截須保留。
+- 創作、筆記、文件、簡報、製譜及網頁功能已退役，世界地圖已移植 FICTIO，不重新移植；舊操作指紋及退役攔截須保留。
 
 **資料與環境限制：** Preview 與 Production 曾共用 Supabase、瀏覽器本機資料獨立；帳密另有環境隔離，不將測試操作擴張為正式資料授權。正式週期收支 migration 20261214090000／100000／110000 曾套用（最後 ledger 20261214075416）；退役 migration 20261214120000／130000 已套用，12 筆 owner-scoped retired_creation tombstone、creative_type／character_data／novel_settings 欄位已移除，保護 assistant_blocks、共用附件、學習、筆記、帳號及原操作指紋。角色性格偏向 20261211211000 屬退役，不補跑。舊字典十份 B2 migration ledger 20261115054149，單例及例句約束 20261115091246／20261115073017／20261115073539；部分舊 SQL 與 ledger 不一致。核對實際 schema、RPC、權限及備份，不盲目補跑。財務回復須保留原事件、金流及新異動。詳見 [原架構](https://github.com/changmonica02/Nexus/blob/0b946681f2916e0d471463fe42fd14e7c986538b/docs/ARCHITECTURE.md) 與 [Life 遷移紀錄](https://github.com/changmonica02/Nexus/blob/0b946681f2916e0d471463fe42fd14e7c986538b/docs/life-release/production-migration-20261129.md)。
 
