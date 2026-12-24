@@ -2,6 +2,12 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-24
+
+- **NEXUS｜V3 字典交換與發布基準**：完整交換改為 V3，採預覽及明確確認後的交易套用，退役 V1/V2 寫入 RPC 並保留人工審核資料。構詞資料、筆記及派生分類更新納入 [PR #256](https://github.com/changmonica02/Nexus/pull/256)，完整回歸 8 組通過，正式資料庫遷移及 Vercel 正式建置完成；真實帳號與實機操作仍待驗收。
+
+- **NEXUS｜測試維護與資源管理**：精簡重複及退役格式測試，依功能分組執行日常與發布檢查，大型效能測試改為手動入口；保留必要資料完整性、權限與交易驗證，未量測資源節省幅度。
+
 ## 2026-12-17
 
 - **FICTIO｜五頁數學範例**：依參考圖調整方格紙、雙欄與分區配置，補齊可編輯的公式與註記，保留五張函數圖。[提交](https://github.com/changmonica02/ORDO-FICTIO/commit/f81acd41d319d97bd5bd65b3d17ec054b1c3b32b)
