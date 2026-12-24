@@ -40,19 +40,21 @@
 
 ## NEXUS
 
-**工作狀態：** PR #251 已合併，develop 已同步 main；正式部署切換另行授權。
+**工作狀態：** 2026-12-24 發布基準已建立；PR #256 已合併、正式建置 READY、正式資料庫本輪遷移完成。下一階段需求待使用者指定。
 
-**最後工程核對：** 2026-12-17，PR、CI、合併及分支同步。
+**最後工程核對：** 2026-12-24，分支、完整 CI、Preview、PR 合併、Production 與正式 migration ledger／RPC 權限。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main／develop [ee180e0](https://github.com/changmonica02/Nexus/commit/ee180e0c496b0e29cae3672b19b5b7cc26173362)（develop；新增共用回饋入口，main 維持 e953052） · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main [3a6ee3c](https://github.com/changmonica02/Nexus/commit/3a6ee3cf1edb379a741844306074344c8de7b06a) · develop 最後核對 [d971a32](https://github.com/changmonica02/Nexus/commit/d971a329070c86718ca2a08882c5a95bd4ef0f0d)，合併後分支同步未核對 · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
 
-**部署與驗收基準：** [PR #251](https://github.com/changmonica02/Nexus/pull/251) 已合併；[完整回歸](https://github.com/changmonica02/Nexus/actions/runs/49967491084) 於 f9814e9 全部 14 組通過。PR 記載資料簿 migration 已套用及 Preview READY；本輪未獨立回查部署或 ledger，未執行正式部署切換。真實帳號與跨裝置驗收未重新執行。
+**部署與驗收基準：** [PR #256](https://github.com/changmonica02/Nexus/pull/256) 已合併；[完整回歸 #942](https://github.com/changmonica02/Nexus/actions/runs/51489457326) 對應 d971a32，8/8 jobs 通過。[Preview](https://nexus-ntl6n4m8l-lalala16.vercel.app) 同提交 READY，固定別名未回查；[Production](https://vercel.com/lalala16/nexus/2HQKLmHkEwPhCcF72mcEkNjCBQG6) 對應 main 3a6ee3c，READY。真實登入、實機與正式環境操作尚未驗收。PR #257 為獨立 targeted workflow 草稿，未合併。
+
+**字典與測試接續：** 完整交換僅支援 V3；V1/V2 寫入 RPC 退役，保留既有人工審核資料及 review context。V3 預覽不寫入，確認後以交易套用；正式 ledger 已核對本輪七份 migration，最後兩份退役遷移已成功套用（ledger 20261224022722／20261224022726）。回查 V3 baseline、確認交易及 review context RPC 存在且 anon 無執行權。測試依功能分組，日常精簡檢查、發布完整回歸、大型效能手動執行；不因節省資源削弱資料完整性或權限驗證，未量測節省幅度。
 
 **資料簿接續：** 一般資料整理取代帳密入口，不提供專用加密；既有加密保管庫保留，不遷移或刪除。資料簿使用 owner RLS 及 revision 防止舊版本覆寫。字典管理入口使用 ORDO 中央權限 RPC，相關測試已更新。
 
 **待辦及驗收：**
 - 筆記／文件：紙張、長段落、超高合併格、長雙欄、手動分頁及預覽列印一致性。
-- 字卡網路不穩時延後上傳、不影響作答；字典 catalog 第一義項及 Word 詞性、構詞舊文案、匯入容錯與 Exchange v2。Android Chrome／PWA、iPad Safari 朗讀、組字、觸控、離線冷啟動、Session 及真實跨裝置待驗。
+- 字卡網路不穩時延後上傳、不影響作答；字典 catalog 第一義項及 Word 詞性、構詞舊文案、一般匯入容錯及 V3 真實操作驗收。Android Chrome／PWA、iPad Safari 朗讀、組字、觸控、離線冷啟動、Session 及真實跨裝置待驗。
 - Life：小米手環連動規劃；歷史原支出關聯、跨期／提前／部分結算及撤銷、終止後不重生、手機財務子頁、同步、自訂欄位、標題、草稿及返回狀態待驗。舊隔離 PostgreSQL 與 Chromium 測試通過不代表最新真實帳號驗收；此前使用者將實機登入驗收延後、移出當次合併條件。
 - 創作已退役，世界地圖已移植 FICTIO，不重新移植；舊操作指紋及退役攔截須保留。
 
