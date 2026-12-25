@@ -46,9 +46,9 @@
 
 **最後工程核對：** 2026-12-26，develop HEAD、快速 CI、固定測試站 Preview 部署及瀏覽器新版 CSS；正式資料庫未重新核對。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main 前次 [1a02a5f](https://github.com/changmonica02/Nexus/commit/1a02a5f391b39e31804773f02df90eaaae67d884) · develop [30676793](https://github.com/changmonica02/Nexus/commit/30676793f3f4659335382f1f8efe427b2a91cdea)，保留永久分支 · [本輪固定 Preview](https://o-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main 前次 [1a02a5f](https://github.com/changmonica02/Nexus/commit/1a02a5f391b39e31804773f02df90eaaae67d884) · develop [30676793](https://github.com/changmonica02/Nexus/commit/30676793f3f4659335382f1f8efe427b2a91cdea)，保留永久分支 · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
 
-**部署與驗收基準：** [快速 CI](https://github.com/changmonica02/Nexus/actions/runs/51814637715) 通過；[完整回歸 #948](https://github.com/changmonica02/Nexus/actions/runs/51814741581) 8/8 工作群組通過（含跨瀏覽器、隔離資料庫與正式建置 PWA）。本輪固定 Preview 指向 30676793 的 Vercel READY 部署，正常重新整理已載入新版 CSS，登入畫面可開啟；登入後首頁、字卡及各功能全站視覺仍待實際帳號驗收。先前 [PR #259](https://github.com/changmonica02/Nexus/pull/259) 已合併且 [完整回歸](https://github.com/changmonica02/Nexus/actions/runs/51735569378) 8/8 通過；前次確認 Production 為 [3a6ee3c](https://vercel.com/lalala16/nexus/2HQKLmHkEwPhCcF72mcEkNjCBQG6) READY。本輪未改正式站、資料庫或使用者資料。
+**部署與驗收基準：** [快速 CI](https://github.com/changmonica02/Nexus/actions/runs/51814637715) 通過；[完整回歸 #948](https://github.com/changmonica02/Nexus/actions/runs/51814741581) 8/8 工作群組通過（含跨瀏覽器、隔離資料庫與正式建置 PWA）。固定 Preview ordo-nexus-test.vercel.app 已由舊提交 7c276f5 改指 30676793 的 Vercel READY 部署；Vercel 授權存取回傳 HTTP 200 並確認新版 CSS（3hn-esjn3d0sc.css），保留部署登入保護。日後以 README 固定網址為準，勿另建近似名稱的網址；登入後首頁、字卡及各功能全站視覺仍待實際帳號驗收。先前 [PR #259](https://github.com/changmonica02/Nexus/pull/259) 已合併且 [完整回歸](https://github.com/changmonica02/Nexus/actions/runs/51735569378) 8/8 通過；前次確認 Production 為 [3a6ee3c](https://vercel.com/lalala16/nexus/2HQKLmHkEwPhCcF72mcEkNjCBQG6) READY。本輪未改正式站、資料庫或使用者資料。
 
 **字典與測試接續：** 完整交換僅支援 V3；V1/V2 寫入 RPC 退役，保留既有人工審核資料及 review context。V3 預覽不寫入，確認後以交易套用；正式 ledger 已核對本輪七份 migration，最後兩份退役遷移已成功套用（ledger 20261224022722／20261224022726）。回查 V3 baseline、確認交易及 review context RPC 存在且 anon 無執行權。測試依功能分組，日常精簡檢查、發布完整回歸、大型效能手動執行；不因節省資源削弱資料完整性或權限驗證，未量測節省幅度。
 
