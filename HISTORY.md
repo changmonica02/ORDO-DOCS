@@ -4,7 +4,7 @@
 
 ## 2026-12-26
 
-- **NEXUS｜全域主題架構整合**：將十款全域覆寫色票整合至既有註冊表、合併實際／預覽的重複規則，保留已確認主題造型及經典樣式；develop [30676793](https://github.com/changmonica02/Nexus/commit/30676793f3f4659335382f1f8efe427b2a91cdea) 已部署指定固定 Preview。隔離首頁與字卡 126 組視覺測試通過；完整回歸及登入後全站實際驗收待完成，未合併 Nexus main。
+- **NEXUS｜全域主題架構整合**：將十款全域覆寫色票整合至既有註冊表、合併實際／預覽的重複規則，保留已確認主題造型及經典樣式；develop [30676793](https://github.com/changmonica02/Nexus/commit/30676793f3f4659335382f1f8efe427b2a91cdea) 已部署指定固定 Preview。隔離首頁與字卡 126 組視覺測試通過，正式建置產物隔離登入後以偏好設定實際切換 14 款 × 3 尺寸全部成功；[完整回歸 #948](https://github.com/changmonica02/Nexus/actions/runs/51814741581) 8/8 通過。固定站確認新版 CSS 與登入畫面，仍待真實帳號登入後全站視覺及實機驗收；未合併 Nexus main。
 
 ## 2026-12-25
 
