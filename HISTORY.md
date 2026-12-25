@@ -2,6 +2,10 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-26
+
+- **NEXUS｜全域主題架構整合**：將十款全域覆寫色票整合至既有註冊表、合併實際／預覽的重複規則，保留已確認主題造型及經典樣式；develop [30676793](https://github.com/changmonica02/Nexus/commit/30676793f3f4659335382f1f8efe427b2a91cdea) 已部署指定固定 Preview。隔離首頁與字卡 126 組視覺測試通過；完整回歸及登入後全站實際驗收待完成，未合併 Nexus main。
+
 ## 2026-12-25
 
 - **NEXUS｜主題、多語言與發布回歸**：調整全域主題與六款字卡背面樣式，保留經典字卡；新增日文、韓文及西班牙文介面選項，修正金額欄位可及性及舊版字典、學習、工作區測試契約。[PR #259](https://github.com/changmonica02/Nexus/pull/259) 已合併 main，完整回歸 8/8 組通過；最新部署、正式資料庫及實機外觀尚未核對。

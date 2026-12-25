@@ -40,15 +40,15 @@
 
 ## NEXUS
  
-**主題改版接續：** 全域主題美學及新增主題契約見 [產品規格](../NEXUS/規格/產品規格.md#全域主題美學)。本輪已實作主題調整及六款字卡背面樣式修正，經典字卡維持原樣；手機、平板及桌面實際外觀仍由使用者驗收，不將 CI 通過視為視覺驗收。
+**主題改版接續：** 全域主題美學及新增主題契約見 [產品規格](../NEXUS/規格/產品規格.md#全域主題美學)。2026-12-26 在 develop 整合全域色票與實際／預覽選擇器，保留已確認美學、裝飾及經典字卡；工程契約見 [主題註冊規格](https://github.com/changmonica02/Nexus/blob/30676793f3f4659335382f1f8efe427b2a91cdea/docs/theme-registry.md)。隔離 Chromium fixture 已驗證手機／平板／桌面 14 款首頁（42 組）及字卡正反面（84 組），所有預覽跨主題切換的受測樣式無污染。這是工程檢查，尚非真實帳號、全頁面或實機驗收。
 
-**工作狀態：** 2026-12-25，PR #259 已合併 main，第四次完整回歸全部通過；下一階段需求待使用者指定。
+**工作狀態：** 2026-12-26，主題整合已提交 develop，未合併 Nexus main；完整回歸已啟動，最終結果待核對。
 
-**最後工程核對：** 2026-12-25，完整 CI、PR 合併及 develop HEAD；最新部署及正式資料庫未重新核對。
+**最後工程核對：** 2026-12-26，develop HEAD、快速 CI、固定測試站 Preview 部署及瀏覽器新版 CSS；正式資料庫未重新核對。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main [1a02a5f](https://github.com/changmonica02/Nexus/commit/1a02a5f391b39e31804773f02df90eaaae67d884) · develop [3612ed8](https://github.com/changmonica02/Nexus/commit/3612ed82bd478cb50688cf98576ead5478a2717f)，保留永久分支，尚未同步合併提交 · [固定 Preview](https://ordo-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/Nexus) · main 前次 [1a02a5f](https://github.com/changmonica02/Nexus/commit/1a02a5f391b39e31804773f02df90eaaae67d884) · develop [30676793](https://github.com/changmonica02/Nexus/commit/30676793f3f4659335382f1f8efe427b2a91cdea)，保留永久分支 · [本輪固定 Preview](https://o-nexus-test.vercel.app) · [規格](../NEXUS/README.md)。
 
-**部署與驗收基準：** [PR #259](https://github.com/changmonica02/Nexus/pull/259) 已合併；[完整回歸](https://github.com/changmonica02/Nexus/actions/runs/51735569378) 對應 3612ed8，8/8 jobs 通過。前次確認的 Production 為 [3a6ee3c](https://vercel.com/lalala16/nexus/2HQKLmHkEwPhCcF72mcEkNjCBQG6) READY；本輪未另行觸發部署，最新 Preview／Production 狀態未核對。真實登入、實機與正式環境操作仍待驗收。
+**部署與驗收基準：** [快速 CI](https://github.com/changmonica02/Nexus/actions/runs/51814637715) 通過；[完整回歸 #948](https://github.com/changmonica02/Nexus/actions/runs/51814741581) 尚待最終結果。本輪固定 Preview 指向 30676793 的 Vercel READY 部署，正常重新整理已載入新版 CSS，登入畫面可開啟；登入後首頁、字卡及各功能全站視覺仍待實際帳號驗收。先前 [PR #259](https://github.com/changmonica02/Nexus/pull/259) 已合併且 [完整回歸](https://github.com/changmonica02/Nexus/actions/runs/51735569378) 8/8 通過；前次確認 Production 為 [3a6ee3c](https://vercel.com/lalala16/nexus/2HQKLmHkEwPhCcF72mcEkNjCBQG6) READY。本輪未改正式站、資料庫或使用者資料。
 
 **字典與測試接續：** 完整交換僅支援 V3；V1/V2 寫入 RPC 退役，保留既有人工審核資料及 review context。V3 預覽不寫入，確認後以交易套用；正式 ledger 已核對本輪七份 migration，最後兩份退役遷移已成功套用（ledger 20261224022722／20261224022726）。回查 V3 baseline、確認交易及 review context RPC 存在且 anon 無執行權。測試依功能分組，日常精簡檢查、發布完整回歸、大型效能手動執行；不因節省資源削弱資料完整性或權限驗證，未量測節省幅度。
 
