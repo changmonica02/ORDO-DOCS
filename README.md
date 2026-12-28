@@ -19,6 +19,7 @@ ORDO 生態系集中維護的產品規格、工程交接、歷史與來源。依
 | [FICTIO](FICTIO/README.md) | [ORDO-FICTIO](https://github.com/changmonica02/ORDO-FICTIO) | [FICTIO](（必看）操作規範與流程/handoff交接.md#fictio) | [FICTIO](https://ordo-fictio-test.vercel.app) |
 | [Desktop Companion](Desktop-Companion/README.md) | [desktop-companion](https://github.com/changmonica02/desktop-companion) | [桌寵](（必看）操作規範與流程/handoff交接.md#desktop-companion) | [Creator Studio](https://ordo-creator-studio-test.vercel.app) |
 | [Sonus](Sonus/README.md) | [sonus](https://github.com/changmonica02/sonus) | [Sonus](（必看）操作規範與流程/handoff交接.md#sonus) | [Sonus](https://ordo-sonus-test.vercel.app) |
+| [Commons](ORDO/生態系規格.md#commons) | [Commons](https://github.com/changmonica02/Commons) | 尚待建立 | 尚未確認 |
 
 固定 Preview 是開發驗收入口，非正式發布版本；Player 使用開發環境或測試套件。分支、發布及停止狀態由交接維護，不由索引推定。
 
