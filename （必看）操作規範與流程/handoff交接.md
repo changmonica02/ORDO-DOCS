@@ -26,17 +26,17 @@
 
 **工作狀態：** 官網一般開發暫停；依授權接續中央開發資源與意見回饋。
 
-**最後工程核對：** 2026-12-28，核對 Nexus、FICTIO、Sonus 回饋入口及中央程式，修正重複提交與狀態更新結果；部署與資料庫未重新核對。
+**最後工程核對：** 2026-12-28，核對 Nexus、FICTIO、Sonus 回饋入口及中央程式，修正重複提交與狀態更新結果；中央回饋 Migration 已套用，固定 Preview 已回查 READY。
 
 **工程基準：** [ORDO-WEB](https://github.com/changmonica02/ORDO-WEB) · `develop` · [96fd401](https://github.com/changmonica02/ORDO-WEB/commit/96fd401a05d7956a184de7da51ddb675bce33993)。
 
-**部署基準：** [正式入口](https://ordo-web-sigma.vercel.app)；[固定 Preview](https://ordo-web-test.vercel.app) 最近確認 READY 為 41d6e0a，尚未合併或更新正式網站。Vercel 專案 ordo-web。
+**部署基準：** [正式入口](https://ordo-web-sigma.vercel.app)；[固定 Preview](https://ordo-web-test.vercel.app) 2026-12-28 確認 READY 為 96fd401，尚未合併或更新正式網站。Vercel 專案 ordo-web。
 
 **接續及驗收：** 四產品 SVG、品牌及主要入口已實作；實際瀏覽器、裝置、公開存取、入口及主題操作待驗。Git 持續性連結未確認；獨立產品頁、下載版本、真實展示素材、元件化及多語言暫緩。Sonus／桌寵圖標暫定。不自行續作、購買網域、更名或發布。
 
-**回饋接續：** 共用表單及四個管理分頁已實作，文字回報使用中央帳號與管理權限。舊版 Web 單元測試 6 項曾通過，本輪未重跑；中央資料庫遷移僅提交來源，尚未套用。真實登入、資料庫權限及部署驗收待完成。Nexus、FICTIO、Sonus 共用入口及 Sonus 明確確認文字送出已核對，桌寵維持停止狀態。部署、合併及資料庫操作須另行授權。
+**回饋接續：** 共用表單及四個管理分頁已實作，文字回報使用中央帳號與管理權限。舊版 Web 單元測試 6 項曾通過，本輪未重跑；中央回饋 Migration 已套用（ledger 20261228000451，來源 20261217000000_ordo_feedback.sql）；RLS 已啟用，anon 無 RPC 執行權，authenticated 無直接讀取或新增權限，三個 RPC 已建立。真實登入、管理員與 Windows 實機驗收待完成。Nexus、FICTIO、Sonus 共用入口及 Sonus 明確確認文字送出已核對，桌寵維持停止狀態。部署、合併及資料庫操作須另行授權。
 
-**開發資源接續：** 管理員 API 及介面已接入 GitHub／Vercel 有限範圍統計與 JSON 快照匯出；完整歷史、持久保存、計費用量、伺服器端唯讀憑證及實際驗證待完成。未部署、未套用資料庫遷移。
+**開發資源接續：** 管理員 API 及介面已接入 GitHub／Vercel 有限範圍統計與 JSON 快照匯出；完整歷史、持久保存、計費用量、伺服器端唯讀憑證及實際驗證待完成。已隨 96fd401 部署固定 Preview；資源快照持久化尚未套用資料庫遷移。
 
 <a id="nexus"></a>
 
