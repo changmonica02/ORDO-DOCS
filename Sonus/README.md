@@ -6,7 +6,7 @@ Windows 主機負責 WebView2 視窗、音訊擷取及字幕。共用服務透�
 
 網頁面板未連接 Windows 主機時須顯示未連線。第三方授權及著作權聲明依實際散布內容保留；來源見 [SOURCES](../SOURCES.md#sonus)。
 
-程式庫、永久開發分支、固定 Preview、發布基準與當前驗收見 [Sonus 交接](../（必看）操作規範與流程/handoff交接.md#sonus)；工程及發布制度依 [AI 實作準則](../（必看）操作規範與流程/ai實作準則.md)。程式操作及下載依[程式庫 README](https://github.com/changmonica02/sonus/blob/dev/README.md) 維護。
+程式庫、永久開發分支、固定 Preview、發布基準與當前驗收見 [Sonus 交接](../（必看）操作規範與流程/handoff交接.md#sonus)；工程及發布制度依 [AI 實作準則](../（必看）操作規範與流程/ai實作準則.md)。程式操作及下載依[程式庫 README](https://github.com/changmonica02/sonus/blob/develop/README.md) 維護。
 
 現階段產品範圍為本機即時翻譯與字幕。自行訓練、個人化口音訓練、大型訓練資料庫、訓練工作區、手機原生應用程式、現實環境雙向語音及完整雲端 GPU 服務留待後續。
 
@@ -16,7 +16,7 @@ Windows x64 安裝套件以 `Sonus-Setup-x64.exe` 交付。安裝限目前 Windo
 
 首次啟動檢查 WebView2、Ollama 及所選模型。缺少 WebView2 或 Ollama 時，使用者可從引導開啟官方圖形安裝程式，回到 Sonus 重新檢查並確認下載模型。基本安裝及使用由圖形介面操作，無需手動執行終端機指令。
 
-測試安裝檔須附 SHA-256 校驗資訊，僅供有權限的測試者取得；實際交付來源與可下載狀態見交接。免安裝 ZIP 僅供開發驗證。下載與操作見 [Sonus 安裝說明](https://github.com/changmonica02/sonus/blob/dev/README.md#windows-安裝與免安裝測試版)。
+測試安裝檔須附 SHA-256 校驗資訊，僅供有權限的測試者取得；實際交付來源與可下載狀態見交接。免安裝 ZIP 僅供開發驗證。下載與操作見 [Sonus 安裝說明](https://github.com/changmonica02/sonus/blob/develop/README.md#windows-安裝與免安裝測試版)。
 
 ## 翻譯情境與遊戲術語庫
 

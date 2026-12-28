@@ -55,7 +55,7 @@ ORDO-WEB、FICTIO、NEXUS、Desktop Companion（Creator Studio、Player）及 So
 
 ### 暫存工作分支與 Preview 交付
 
-NEXUS（`develop`）、FICTIO（`feature/fictio-v1-product`）、Creator Studio（`feature/m0-technical-foundation`，與 Player 共用儲存庫）採 main、永久開發分支及 `work/*` 三級制度；本段優先於一般開發分支提交規則。每輪開發自最新永久開發分支建立一個工作分支，接續同一未完成工作時沿用原分支；依需要多次 Commit、Push 保存進度，不為小修改另建分支或 PR。工作分支不自動觸發 CI 或 Vercel 部署，不向 main 建立工作分支 PR。可在工程執行環境完成的必要檢查優先在該環境執行，不要求使用者電腦開機。
+NEXUS（`develop`）、FICTIO（`develop`）、Creator Studio（`develop`，與 Player 共用儲存庫）採 main、永久開發分支及 `work/*` 三級制度；本段優先於一般開發分支提交規則。每輪開發自最新永久開發分支建立一個工作分支，接續同一未完成工作時沿用原分支；依需要多次 Commit、Push 保存進度，不為小修改另建分支或 PR。工作分支不自動觸發 CI 或 Vercel 部署，不向 main 建立工作分支 PR。可在工程執行環境完成的必要檢查優先在該環境執行，不要求使用者電腦開機。
 
 收到 Preview 部署授權後，核對遠端 HEAD、工作分支差異及其他工作成果，處理同步與衝突，以原生 Git squash merge 或等效單父提交將本輪實質變更整理成永久開發分支一筆提交，禁止強制推送。執行既有必要快速 CI，沿用同提交成功檢查及建置，手動部署並更新既有固定 Preview；確認 READY、網址對應提交及成果完整保存後，才刪除本輪工作分支。失敗時保留工作分支與紀錄；已完成 Squash 者沿用原提交，不重複提交或無理由重建。無實質差異不製造空提交。接續時辨識尚未部署的既有提交，避免覆寫或重複整合。
 

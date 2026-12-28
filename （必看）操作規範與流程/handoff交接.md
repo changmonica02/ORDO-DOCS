@@ -71,7 +71,7 @@
 
 **最後工程核對：** 2026-12-17，依五張參考圖更新數學範例的版面、公式和標記，已提交開發分支並核對差異。既有函數圖編輯、幾何節點與標記操作保留，iPad 實機待驗。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `feature/fictio-v1-product` [f81acd4](https://github.com/changmonica02/ORDO-FICTIO/commit/f81acd41d319d97bd5bd65b3d17ec054b1c3b32b)（五頁數學範例，規格基準 ORDO-DOCS 4b1609c 與 12-17 參考圖） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/ORDO-FICTIO) · `develop` [f81acd4](https://github.com/changmonica02/ORDO-FICTIO/commit/f81acd41d319d97bd5bd65b3d17ec054b1c3b32b)（五頁數學範例，規格基準 ORDO-DOCS 4b1609c 與 12-17 參考圖） · [Draft PR #2](https://github.com/changmonica02/ORDO-FICTIO/pull/2) · [固定 Preview](https://ordo-fictio-test.vercel.app) · [規格](../FICTIO/README.md)。
 
 **部署與驗收基準：** 2026-12-17 依授權手動部署 `e23d639` 至 [固定 Preview](https://ordo-fictio-test.vercel.app)，Vercel READY，固定網址已回查指向該版本。該預覽提交的開發分支快速 [CI](https://github.com/changmonica02/ORDO-FICTIO/actions/runs/49995959531) 通過（型別／語法檢查、建置、單元測試；瀏覽器步驟按規則略過）。完整瀏覽器回歸及實機驗收待完成。未合併 main、未部署 Production；未授權正式拆分、OAuth 正式發布或遠端資料刪除。
 
@@ -95,7 +95,7 @@
 
 **最後工程核對：** 2026-12-16，開發分支 HEAD；封裝與部署未重新核對。
 
-**工程基準：** [儲存庫](https://github.com/changmonica02/desktop-companion) · `feature/m0-technical-foundation` [00f61c9](https://github.com/changmonica02/desktop-companion/commit/00f61c920056861bf1a1a03dedaac6b51dd591c4)（12-16 回查） · [Draft PR #1](https://github.com/changmonica02/desktop-companion/pull/1) · [固定 Preview](https://ordo-creator-studio-test.vercel.app) · [規格](../Desktop-Companion/README.md)。
+**工程基準：** [儲存庫](https://github.com/changmonica02/desktop-companion) · `develop` [00f61c9](https://github.com/changmonica02/desktop-companion/commit/00f61c920056861bf1a1a03dedaac6b51dd591c4)（12-16 回查） · [Draft PR #1](https://github.com/changmonica02/desktop-companion/pull/1) · [固定 Preview](https://ordo-creator-studio-test.vercel.app) · [規格](../Desktop-Companion/README.md)。
 
 **部署與封裝基準：** 舊 Preview a5c90ae 曾受登入保護；最新部署未核對。12-14 曾保留並下載驗證 075606c 的 [Electron x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15907513893) 與 [Tauri x64](https://github.com/changmonica02/desktop-companion/actions/runs/47464584201/artifacts/15909341097)，原記錄 12-19 上午到期；接續時核對可下載性。封裝 CI 12-14 已改手動指定架構及保存天數。
 
@@ -117,7 +117,7 @@
 
 **最後工程核對：** 2026-12-17，回饋程式與開發分支提交；安裝、部署與 CI 未重新核對。
 
-**工程基準：** [私人儲存庫](https://github.com/changmonica02/sonus) · `dev` [1e1d246](https://github.com/changmonica02/sonus/commit/1e1d246be2728fbaaad46ddbe740eb286f8dce5d)（12-16 回查） · main 保存上游基準 bd44ed6；[固定 Preview](https://ordo-sonus-test.vercel.app)／[介面驗收](https://ordo-sonus-test.vercel.app/preview.html) · [規格](../Sonus/README.md)。Vercel 建置根目錄 web/，原始 Git 備份 Sonus-M0.zip 內 Sonus-M0.bundle。
+**工程基準：** [私人儲存庫](https://github.com/changmonica02/sonus) · `develop` [1e1d246](https://github.com/changmonica02/sonus/commit/1e1d246be2728fbaaad46ddbe740eb286f8dce5d)（12-16 回查） · main 保存上游基準 bd44ed6；[固定 Preview](https://ordo-sonus-test.vercel.app)／[介面驗收](https://ordo-sonus-test.vercel.app/preview.html) · [規格](../Sonus/README.md)。Vercel 建置根目錄 web/，原始 Git 備份 Sonus-M0.zip 內 Sonus-M0.bundle。
 
 **部署基準：** 最新 Preview、CI 及 Git 連線未重新核對；12-16 歷史記載緊湊化面板已提交、Preview 當時仍為前版。不得將前版部署視為最新版。M0 未合併。
 
