@@ -4,6 +4,8 @@
 
 ## 2026-12-28
 
+- **ORDO｜固定測試站核對**：六個產品固定 Preview 均指向 READY 部署；Commons 新增固定網址 `ordo-commons-test.vercel.app`，沿用既有 develop 提交 `9758015`，正式網址不變。Nexus、Commons 與核對時 develop HEAD 一致，其餘四站仍為舊版；Sonus 舊 dev 網域綁定尚未調整。中央管理接線已更新原始碼，尚未部署或進行瀏覽器驗收。
+
 - **ORDO｜永久開發分支統一**：FICTIO、Sonus、Desktop Companion 已重新命名為 `develop`，原提交歷史保留；CI、程式設定及中央管理引用已更新，Sonus 固定測試網域綁定仍待調整，未正式發布。
 
 - **FICTIO｜舊 POC 文件核對**：核對 11 份架構與驗收文件，現行規格及交接取代舊候選方案，原始證據由 SOURCES 固定版本追溯；依使用者決定略過 Tag，PR #1 已關閉、舊分支已刪除；未重新驗收。
