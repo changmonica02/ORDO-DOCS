@@ -2,6 +2,10 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-28
+
+- **FICTIO｜舊 POC 文件核對**：核對 11 份架構與驗收文件，現行規格及交接取代舊候選方案，原始證據由 SOURCES 固定版本追溯；Tag、PR 關閉及分支清理尚待完成，未重新驗收。
+
 ## 2026-12-26
 
 - **NEXUS｜全域主題架構整合**：將十款全域覆寫色票整合至既有註冊表、合併實際／預覽的重複規則，保留已確認主題造型及經典樣式；develop [30676793](https://github.com/changmonica02/Nexus/commit/30676793f3f4659335382f1f8efe427b2a91cdea) 已部署指定固定 Preview。隔離首頁與字卡 126 組視覺測試通過，正式建置產物隔離登入後以偏好設定實際切換 14 款 × 3 尺寸全部成功；[完整回歸 #948](https://github.com/changmonica02/Nexus/actions/runs/51814741581) 8/8 通過。固定站確認新版 CSS 與登入畫面，仍待真實帳號登入後全站視覺及實機驗收；未合併 Nexus main。
