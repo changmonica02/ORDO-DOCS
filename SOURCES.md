@@ -32,6 +32,8 @@
 
 [固定來源](https://github.com/changmonica02/ORDO-FICTIO/tree/65b358c48101b4fded97f77d7b60602c776840b3)
 
+- [2026-12-04 Auth／Drive POC 原始文件（11 份）](https://github.com/changmonica02/ORDO-FICTIO/tree/43f95f97688271afa8a68ee376f479798aeda4a4/docs)；[完整程式與驗證資產](https://github.com/changmonica02/ORDO-FICTIO/tree/43f95f97688271afa8a68ee376f479798aeda4a4)。僅供歷史追溯，舊中央 Auth 搬移候選與驗收清單不作現行規格；永久封存 Tag 尚待建立。
+
 ## Desktop Companion
 
 [固定來源](https://github.com/changmonica02/desktop-companion/tree/a5c90aea146ffe702a4da6cbb979f2b5fe7ae471)
