@@ -20,6 +20,8 @@
 
 **當前工作：** 維持統一文件庫及各獨立產品，依 [生態系規格](../ORDO/生態系規格.md) 與 [NEXUS 退役創作資料保護](../NEXUS/規格/產品規格.md#退役創作資料保護) 保護 ORDO 身分、非創作資料、共用附件及原始 Drive 素材。舊 NEXUS 創作測試資料已授權銷毀並退役，不擴張授權至 FICTIO。文件維護依文件規範；已完成本輪結構、引用及拆分文件整理，後續按需查核。
 
+**合併制度稽核（2026-12-30）：** 已唯讀核對 Nexus、FICTIO、Sonus、Commons、ORDO-WEB 與 ORDO-DOCS 的合併設定，均允許 Squash 與 Merge Commit；除 Nexus 外亦允許 Rebase。自動刪除設定及分支保護現況尚未確認。ORDO-WEB 八個工作分支中五個已納入 develop 祖先歷史，另三個（engineering-detail-simplification、users-interface、engineering-interface）須比對內容；FICTIO 三個工作分支中 unified-character-table、world-map-sidebar 已納入祖先歷史，world-map-toolbars 領先 17 筆須核對；world-map-sidebar 另有 PR #3 須確認狀態。ORDO-DOCS 已合併 PR #1 的來源分支仍存在。清理前須核對交付、未整合成果與 PR，不因本次稽核自行刪除。Desktop Companion 尚待核對。本次未修改產品設定、分支或部署；依 AI 實作準則接續。
+
 **共用阻礙：** 舊紀錄顯示 GitHub 分支保護寫入受限、NEXUS 自動刪除分支曾啟用；FICTIO、Desktop Companion 曾已停用，Sonus 尚待核對。接續相關工程前確認現況。Actions 歷史成品已依授權批次清理；尚未確認剩餘成品及配額是否解除阻礙。涉及封裝或清理時再查實際配額及可下載性；歷史數字見 HISTORY。依現行保存政策處理，保留最新必要安裝檔；待辦沿用 Issues 與本交接，不保留全部歷史驗收成品。
 
 ### ORDO 官方網站
@@ -129,3 +131,10 @@
 
 **待驗：** Windows 11 真實安裝及跨版本升級、WebView2、首次啟動及真實模型快取／下載、RTX 5070 CUDA、WASAPI／指定應用程式／Chrome、Ollama 與其他後端、遊戲快捷鍵、字幕拖曳／透明／穿透、多螢幕及實體行動裝置配對；問題紀錄、更新及回復、面板操作與主題。舊 Linux／Chromium 使用替代翻譯事件，tiny CPU 合成語音曾辨識日英但日文有錯字，不代表真實 GPU 或新版通過。合併前完成適用實機及最新完整回歸；訓練、手機原生 App、雙向語音、完整雲端 GPU 不納入 M0。
 
+
+
+## Commons
+
+**最後工程核對：** 2026-12-30，僅核對 GitHub 分支及 develop HEAD，未重新驗證 CI、部署或資料庫。
+
+**工程基準：** [儲存庫](https://github.com/changmonica02/Commons) · develop [fd011a2](https://github.com/changmonica02/Commons/commit/fd011a228789badd599f003057e4c471094b9412)，M5.1 獨立資源與資料庫路由提交；遠端僅 main、develop。固定 Preview：https://ordo-commons-test.vercel.app；實際部署 SHA 與驗收結果待核對。後續依 [生態系規格](../ORDO/生態系規格.md) 及使用者授權接續。
