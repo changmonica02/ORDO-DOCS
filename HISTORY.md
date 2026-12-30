@@ -2,6 +2,10 @@
 
 依台灣日期由新至舊記錄重要決策、成果及驗收概況。整理前完整紀錄：[固定版本](https://github.com/changmonica02/ORDO-DOCS/blob/f23b88f7f2bc743d3377cca46737ee00dd2610ee/HISTORY.md)。
 
+## 2026-12-30
+
+- **工程合併制度**：釐清 work/* 至 develop 採單筆 Squash、develop 至 main 採 Merge Commit，補足提交、部署及分支清理核對；唯讀稽核發現殘留工作分支，實際設定調整與清理尚待授權。
+
 ## 2026-12-28
 
 - **ORDO｜固定測試站核對**：六個產品固定 Preview 均指向 READY 部署；Commons 新增固定網址 `ordo-commons-test.vercel.app`，沿用既有 develop 提交 `9758015`，正式網址不變。Nexus、Commons 與核對時 develop HEAD 一致，其餘四站仍為舊版；Sonus 舊 dev 網域綁定尚未調整。中央管理接線已更新原始碼，尚未部署或進行瀏覽器驗收。
