@@ -49,7 +49,7 @@
 
 ### 分支測試與發布
 
-ORDO-WEB、FICTIO、NEXUS、Desktop Companion（Creator Studio、Player）、Sonus 及 Commons 統一使用 `develop` 作為永久開發分支。不得任意另建、刪除或強制推送。PR 依發布批次管理，原則採 Merge Commit，合併後保留開發分支並同步 main，禁止自動刪除開發分支。main 保留完整 CI 合併門檻及正式環境隔離。
+ORDO-WEB、FICTIO、NEXUS、Desktop Companion（Creator Studio、Player）、Sonus 及 Commons 統一使用 `develop` 作為永久開發分支。不得任意另建、刪除或強制推送。工作整合（work/* → develop）一律採 Squash Merge 或等效單父提交；正式發布（develop → main）才採 Merge Commit，合併後保留永久開發分支並依需要同步 main。禁止自動刪除永久開發分支。main 保留完整 CI 合併門檻及正式環境隔離。
 
 程式修改、提交、測試、部署與正式發布是不同交付階段。網頁產品及 Sonus 的「部署」預設為授權後手動部署固定 Preview，不因推送自動部署；建置失敗保留原可用版本。Preview 部署範圍依預設交付規則及本輪授權。Player 使用開發環境或測試套件，原生功能、安裝升級及角色套件相容性須驗證，正式發布與 main 合併分開。Sonus 的 Windows 原生功能、GPU、音訊、翻譯與跨裝置配對須實機驗收，Preview 不代替實機。ORDO-DOCS 不適用產品分支制度。
 
@@ -60,6 +60,12 @@ NEXUS、FICTIO、Creator Studio（與 Player 共用儲存庫）、Sonus、Common
 收到 Preview 部署授權後，核對遠端 HEAD、工作分支差異及其他工作成果，處理同步與衝突，以原生 Git squash merge 或等效單父提交將本輪實質變更整理成永久開發分支一筆提交，禁止強制推送。執行既有必要快速 CI，沿用同提交成功檢查及建置，手動部署並更新既有固定 Preview；確認 READY、網址對應提交及成果完整保存後，才刪除本輪工作分支。失敗時保留工作分支與紀錄；已完成 Squash 者沿用原提交，不重複提交或無理由重建。無實質差異不製造空提交。接續時辨識尚未部署的既有提交，避免覆寫或重複整合。
 
 正式合併 main 須使用者授權，完整回歸須對應最新待合併內容；永久開發分支以 Merge Commit 合併，保留分支，禁止對 main 與永久開發分支 Force Push。保留既有桌面獨立封裝、手動建置及發布流程，不因 Creator Studio 工程制度恢復停止的 Player 功能開發。不新增管理此制度的 Actions，不削弱既有安全檢查。分支保護或部署設定受工具／方案限制時明示尚未落實，不宣稱已強制執行。
+
+### 合併與交付核對
+
+儲存庫保留 Squash Merge 與 Merge Commit，原則停用 Rebase Merge 及全儲存庫自動刪除來源分支；保護 main、develop 不被刪除或強制推送。不得以儲存庫層級合併設定取代各目標分支的合併規則。設定變更須另獲授權。
+
+每輪整合前記錄工作分支及 develop HEAD；整合後確認新提交只有一個父提交，且相對整合前 HEAD 僅新增一筆本輪提交，核對完整差異及其他工作成果。無實質差異時沿用既有提交。交付時核對必要快速 CI（或適用既有檢查）、固定 Preview READY 與實際部署 SHA；成功後確認來源工作分支未有新增未整合成果，再刪除並重新查詢遠端確認不存在。回報工作分支、整合前後 SHA、新增提交數、檢查結果、部署 SHA 及分支清理結果。未授權部署、交付失敗或尚有未整合成果時保留分支並說明原因。不得僅以分支領先／落後數判定 Squash 後內容是否完整，不追溯改寫既有歷史，不新增管理此制度的 Actions。
 
 ### CI 觸發與資源管理
 
